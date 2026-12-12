@@ -1,0 +1,1982 @@
+{
+  "timezone": "Asia/Ho_Chi_Minh",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "30s",
+  "annotations": {
+    "list": []
+  },
+  "uid": "olist-platform",
+  "title": "Olist Platform",
+  "description": "Platform resources of the lakehouse tools: CPU, memory, network, throughput, object store and data lake file layout.",
+  "tags": [
+    "lakehouse",
+    "olist",
+    "dataops",
+    "platform"
+  ],
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "links": [
+    {
+      "title": "Olist Overview",
+      "type": "link",
+      "url": "/d/olist-overview/olist-overview",
+      "icon": "dashboard",
+      "keepTime": true,
+      "targetBlank": false,
+      "asDropdown": false,
+      "includeVars": false,
+      "tags": [],
+      "tooltip": "At-a-glance health (Tier 1)"
+    },
+    {
+      "title": "Olist Pipeline",
+      "type": "link",
+      "url": "/d/olist-pipeline/olist-pipeline",
+      "icon": "dashboard",
+      "keepTime": true,
+      "targetBlank": false,
+      "asDropdown": false,
+      "includeVars": false,
+      "tags": [],
+      "tooltip": "Pipeline health (Tier 1 and 2)"
+    }
+  ],
+  "panels": [
+    {
+      "id": 101,
+      "type": "row",
+      "title": "Resources",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 39,
+      "type": "timeseries",
+      "title": "CPU / RAM Usage",
+      "description": "All containers together as a percentage of what Docker/WSL may use (RAM limit = memory of the Docker VM, CPU limit = its cores). Not the RAM of the whole computer. Needs cAdvisor (profile `resources`).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 14,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(container_memory_working_set_bytes{name!=\"\"}) / scalar(max(machine_memory_bytes)) * 100",
+          "legendFormat": "RAM"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(container_cpu_usage_seconds_total{name!=\"\"}[1m])) / scalar(max(machine_cpu_cores)) * 100",
+          "legendFormat": "CPU"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(container_memory_working_set_bytes{name!=\"\"})",
+          "legendFormat": "RAM used"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "scalar(max(machine_memory_bytes))",
+          "legendFormat": "RAM limit"
+        },
+        {
+          "refId": "E",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(container_cpu_usage_seconds_total{name!=\"\"}[1m]))",
+          "legendFormat": "CPU cores used"
+        },
+        {
+          "refId": "F",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "scalar(max(machine_cpu_cores))",
+          "legendFormat": "CPU cores limit"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "noValue": "No data (start cAdvisor: docker compose --profile resources up -d cadvisor)",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 120000
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 80
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAM used"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "max",
+                "value": null
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "viz": true,
+                  "legend": false,
+                  "tooltip": false
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAM limit"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "max",
+                "value": null
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "viz": true,
+                  "legend": false,
+                  "tooltip": false
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPU cores used"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "max",
+                "value": null
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "viz": true,
+                  "legend": false,
+                  "tooltip": false
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPU cores limit"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "max",
+                "value": null
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "viz": true,
+                  "legend": false,
+                  "tooltip": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 44,
+      "type": "stat",
+      "title": "Spark",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 1,
+        "w": 10,
+        "h": 7
+      },
+      "description": "Spark Thrift Server (the SQL engine used by dbt). Executors, running tasks and failed tasks of its application. Standalone master/worker details are not exported to Prometheus.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(up{job=\"spark-driver\"})",
+          "legendFormat": "Thrift server",
+          "instant": true
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(metrics_executor_totalCores{executor_id!=\"driver\"}) or vector(0)",
+          "legendFormat": "Executors",
+          "instant": true
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(metrics_executor_activeTasks) or vector(0)",
+          "legendFormat": "Active tasks",
+          "instant": true
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(metrics_executor_failedTasks_total) or vector(0)",
+          "legendFormat": "Failed tasks",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Thrift server"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "1": {
+                        "text": "UP",
+                        "color": "green",
+                        "index": 0
+                      },
+                      "0": {
+                        "text": "DOWN",
+                        "color": "red",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "green",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Executors"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "green",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Failed tasks"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 48,
+      "type": "timeseries",
+      "title": "Spark CPU Usage",
+      "description": "CPU cores used per container. Spark master, workers, Thrift server and history server.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "label_replace(label_replace(sum by (name) (rate(container_cpu_usage_seconds_total{name=~\"lakehouse-spark-.*\"}[2m])), \"name\", \"$1\", \"name\", \"lakehouse-(.*)\"), \"name\", \"$1\", \"name\", \"(.*)-1\")",
+          "legendFormat": "{{name}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "noValue": "No data (start cAdvisor: docker compose --profile resources up -d cadvisor)",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 900000,
+            "lineInterpolation": "linear"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 2,
+          "axisSoftMin": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 49,
+      "type": "timeseries",
+      "title": "Spark Memory Usage",
+      "description": "Working-set memory as a share of the container limit; lines at 80% and 90%. Spark master, workers, Thrift server and history server.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "label_replace(label_replace(sum by (name) (container_memory_working_set_bytes{name=~\"lakehouse-spark-.*\"}) / sum by (name) (container_spec_memory_limit_bytes{name=~\"lakehouse-spark-.*\"}), \"name\", \"$1\", \"name\", \"lakehouse-(.*)\"), \"name\", \"$1\", \"name\", \"(.*)-1\")",
+          "legendFormat": "{{name}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "noValue": "No data (start cAdvisor: docker compose --profile resources up -d cadvisor)",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 900000,
+            "lineInterpolation": "linear",
+            "thresholdsStyle": {
+              "mode": "line"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.8
+              },
+              {
+                "color": "red",
+                "value": 0.9
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 50,
+      "type": "timeseries",
+      "title": "Airflow CPU Usage",
+      "description": "CPU cores used per container. Airflow API server, scheduler, DAG processor, triggerer, worker and the Celery broker (Redis).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "label_replace(label_replace(sum by (name) (rate(container_cpu_usage_seconds_total{name=~\"lakehouse-airflow-.*|lakehouse-redis-1\"}[2m])), \"name\", \"$1\", \"name\", \"lakehouse-(.*)\"), \"name\", \"$1\", \"name\", \"(.*)-1\")",
+          "legendFormat": "{{name}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "noValue": "No data (start cAdvisor: docker compose --profile resources up -d cadvisor)",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 900000,
+            "lineInterpolation": "linear"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 2,
+          "axisSoftMin": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 51,
+      "type": "timeseries",
+      "title": "Airflow Memory Usage",
+      "description": "Working-set memory as a share of the container limit; lines at 80% and 90%. Airflow API server, scheduler, DAG processor, triggerer, worker and the Celery broker (Redis).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 15,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "label_replace(label_replace(sum by (name) (container_memory_working_set_bytes{name=~\"lakehouse-airflow-.*|lakehouse-redis-1\"}) / sum by (name) (container_spec_memory_limit_bytes{name=~\"lakehouse-airflow-.*|lakehouse-redis-1\"}), \"name\", \"$1\", \"name\", \"lakehouse-(.*)\"), \"name\", \"$1\", \"name\", \"(.*)-1\")",
+          "legendFormat": "{{name}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "noValue": "No data (start cAdvisor: docker compose --profile resources up -d cadvisor)",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 900000,
+            "lineInterpolation": "linear",
+            "thresholdsStyle": {
+              "mode": "line"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.8
+              },
+              {
+                "color": "red",
+                "value": 0.9
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 52,
+      "type": "timeseries",
+      "title": "Trino CPU Usage",
+      "description": "CPU cores used per container. Trino coordinator.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "label_replace(label_replace(sum by (name) (rate(container_cpu_usage_seconds_total{name=~\"lakehouse-trino-1\"}[2m])), \"name\", \"$1\", \"name\", \"lakehouse-(.*)\"), \"name\", \"$1\", \"name\", \"(.*)-1\")",
+          "legendFormat": "{{name}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "noValue": "No data (start cAdvisor: docker compose --profile resources up -d cadvisor)",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 900000,
+            "lineInterpolation": "linear"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 2,
+          "axisSoftMin": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 53,
+      "type": "timeseries",
+      "title": "Trino Memory Usage",
+      "description": "Working-set memory as a share of the container limit; lines at 80% and 90%. Trino coordinator.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 22,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "label_replace(label_replace(sum by (name) (container_memory_working_set_bytes{name=~\"lakehouse-trino-1\"}) / sum by (name) (container_spec_memory_limit_bytes{name=~\"lakehouse-trino-1\"}), \"name\", \"$1\", \"name\", \"lakehouse-(.*)\"), \"name\", \"$1\", \"name\", \"(.*)-1\")",
+          "legendFormat": "{{name}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "noValue": "No data (start cAdvisor: docker compose --profile resources up -d cadvisor)",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 900000,
+            "lineInterpolation": "linear",
+            "thresholdsStyle": {
+              "mode": "line"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.8
+              },
+              {
+                "color": "red",
+                "value": 0.9
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 102,
+      "type": "timeseries",
+      "title": "Network Receive",
+      "description": "Bytes per second received by the containers of each tool.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 29,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(container_network_receive_bytes_total{name=~\"lakehouse-spark-.*\"}[2m]))",
+          "legendFormat": "Spark"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(container_network_receive_bytes_total{name=~\"lakehouse-airflow-.*|lakehouse-redis-1\"}[2m]))",
+          "legendFormat": "Airflow"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(container_network_receive_bytes_total{name=~\"lakehouse-trino-1\"}[2m]))",
+          "legendFormat": "Trino"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "min": 0,
+          "noValue": "No data (start cAdvisor: docker compose --profile resources up -d cadvisor)",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 900000,
+            "lineInterpolation": "linear",
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "axisSoftMin": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 103,
+      "type": "timeseries",
+      "title": "Network Transmit",
+      "description": "Bytes per second sent by the containers of each tool.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 29,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(container_network_transmit_bytes_total{name=~\"lakehouse-spark-.*\"}[2m]))",
+          "legendFormat": "Spark"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(container_network_transmit_bytes_total{name=~\"lakehouse-airflow-.*|lakehouse-redis-1\"}[2m]))",
+          "legendFormat": "Airflow"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(container_network_transmit_bytes_total{name=~\"lakehouse-trino-1\"}[2m]))",
+          "legendFormat": "Trino"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "min": 0,
+          "noValue": "No data (start cAdvisor: docker compose --profile resources up -d cadvisor)",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 900000,
+            "lineInterpolation": "linear",
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "axisSoftMin": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 104,
+      "type": "row",
+      "title": "Throughput",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 105,
+      "type": "timeseries",
+      "title": "MinIO S3 Throughput",
+      "description": "Bytes per second read from and written to the object store (S3 API).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 37,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(minio_s3_traffic_sent_bytes[2m]))",
+          "legendFormat": "Read (sent to clients)"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(minio_s3_traffic_received_bytes[2m]))",
+          "legendFormat": "Write (received from clients)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "min": 0,
+          "noValue": "No data (start cAdvisor: docker compose --profile resources up -d cadvisor)",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 900000,
+            "lineInterpolation": "linear",
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "axisSoftMin": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 106,
+      "type": "timeseries",
+      "title": "Trino Input Throughput",
+      "description": "Input bytes per second consumed by Trino queries.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 37,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "rate(trino_execution_name_QueryManager_ConsumedInputBytes[2m])",
+          "legendFormat": "Trino input"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "min": 0,
+          "noValue": "No data (start cAdvisor: docker compose --profile resources up -d cadvisor)",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 900000,
+            "lineInterpolation": "linear",
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "axisSoftMin": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 107,
+      "type": "timeseries",
+      "title": "Spark Executor Throughput",
+      "description": "Bytes per second read as task input and shuffled by Spark executors.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 37,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(metrics_executor_totalInputBytes_bytes_total[2m]))",
+          "legendFormat": "Input"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(metrics_executor_totalShuffleRead_bytes_total[2m]))",
+          "legendFormat": "Shuffle read"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(metrics_executor_totalShuffleWrite_bytes_total[2m]))",
+          "legendFormat": "Shuffle write"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "min": 0,
+          "noValue": "No data (start cAdvisor: docker compose --profile resources up -d cadvisor)",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 900000,
+            "lineInterpolation": "linear",
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "axisSoftMin": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 108,
+      "type": "row",
+      "title": "Object Store",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 44,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 18,
+      "type": "stat",
+      "title": "MinIO Health",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 45,
+        "w": 6,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(minio_cluster_health_status)",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "OK",
+                  "color": "green",
+                  "index": 0
+                },
+                "0": {
+                  "text": "FAIL",
+                  "color": "red",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 19,
+      "type": "stat",
+      "title": "MinIO Used",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 45,
+        "w": 6,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max(minio_cluster_usage_total_bytes)",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "noValue": "No data",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 20,
+      "type": "stat",
+      "title": "MinIO Objects",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 45,
+        "w": 6,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max(minio_cluster_usage_object_total)",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "No data",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 21,
+      "type": "stat",
+      "title": "MinIO Drives Online",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 45,
+        "w": 6,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(minio_cluster_health_erasure_set_online_drives)",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "No data",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 22,
+      "type": "timeseries",
+      "title": "S3 Errors",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 51,
+        "w": 12,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(minio_s3_requests_errors_total[5m]))",
+          "legendFormat": "errors"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(minio_s3_requests_4xx_errors_total[5m]))",
+          "legendFormat": "4xx"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "lineInterpolation": "stepAfter",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 23,
+      "type": "stat",
+      "title": "Scrape Targets",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 51,
+        "w": 12,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "up{job=~\"pushgateway|minio-cluster|trino|prometheus\"}",
+          "legendFormat": "{{job}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "UP",
+                  "color": "green",
+                  "index": 0
+                },
+                "0": {
+                  "text": "DOWN",
+                  "color": "red",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 112,
+      "type": "row",
+      "title": "Data Lake Files",
+      "collapsed": true,
+      "gridPos": {
+        "x": 0,
+        "y": 57,
+        "w": 24,
+        "h": 1
+      },
+      "panels": [
+        {
+          "id": 109,
+          "type": "table",
+          "title": "Iceberg Files by Table",
+          "description": "Data files, average file size, total size and snapshots of every Bronze, Silver and Gold table, read live from the Iceberg metadata tables ($files, $snapshots) through Trino. Many small files slow down reads; a growing snapshot count means expiry is due.",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 58,
+            "w": 24,
+            "h": 10
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "trino-datasource",
+                "uid": "trino"
+              },
+              "rawSQL": "SELECT 'bronze' AS \"Layer\", 'customers' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"customers$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"customers$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'sellers' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"sellers$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"sellers$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'products' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"products$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"products$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'orders' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"orders$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"orders$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'order_items' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"order_items$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"order_items$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'order_payments' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"order_payments$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"order_payments$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'order_reviews' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"order_reviews$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"order_reviews$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'product_category_name_translation' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"product_category_name_translation$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"product_category_name_translation$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'customers' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"customers$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"customers$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'sellers' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"sellers$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"sellers$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'products' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"products$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"products$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'orders' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"orders$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"orders$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'order_items' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"order_items$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"order_items$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'order_payments' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"order_payments$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"order_payments$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'order_reviews' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"order_reviews$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"order_reviews$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'product_category_name_translation' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"product_category_name_translation$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"product_category_name_translation$snapshots\") s UNION ALL SELECT 'quarantine' AS \"Layer\", 'rejected_records' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver_quarantine.\"rejected_records$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver_quarantine.\"rejected_records$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_category' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_category$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_category$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_customer' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_customer$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_customer$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_date' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_date$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_date$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_order_status' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_order_status$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_order_status$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_payment_type' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_payment_type$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_payment_type$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_product' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_product$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_product$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_seller' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_seller$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_seller$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'fct_order_items' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"fct_order_items$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"fct_order_items$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'fct_order_payments' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"fct_order_payments$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"fct_order_payments$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'fct_order_reviews' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"fct_order_reviews$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"fct_order_reviews$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'fct_orders' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"fct_orders$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"fct_orders$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_category_share_monthly' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_category_share_monthly$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_category_share_monthly$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_customer_value' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_customer_value$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_customer_value$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_delivery_performance' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_delivery_performance$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_delivery_performance$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_delivery_review' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_delivery_review$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_delivery_review$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_delivery_stages' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_delivery_stages$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_delivery_stages$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_order_status' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_order_status$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_order_status$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_orders_by_state' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_orders_by_state$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_orders_by_state$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_orders_monthly' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_orders_monthly$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_orders_monthly$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_payment_summary' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_payment_summary$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_payment_summary$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_product_sales' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_product_sales$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_product_sales$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_seller_sales' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_seller_sales$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_seller_sales$snapshots\") s ORDER BY \"Layer\", \"Table\"",
+              "format": 1
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "custom": {
+                "align": "auto",
+                "filterable": true,
+                "cellOptions": {
+                  "type": "auto"
+                }
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Average file size"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "bytes"
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Total size"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "bytes"
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm"
+          }
+        },
+        {
+          "id": 110,
+          "type": "barchart",
+          "title": "Files per Table",
+          "description": "Number of data files per table.",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 68,
+            "w": 12,
+            "h": 9
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "trino-datasource",
+                "uid": "trino"
+              },
+              "rawSQL": "SELECT 'bronze' AS \"Layer\", 'customers' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"customers$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"customers$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'sellers' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"sellers$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"sellers$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'products' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"products$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"products$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'orders' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"orders$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"orders$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'order_items' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"order_items$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"order_items$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'order_payments' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"order_payments$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"order_payments$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'order_reviews' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"order_reviews$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"order_reviews$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'product_category_name_translation' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"product_category_name_translation$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"product_category_name_translation$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'customers' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"customers$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"customers$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'sellers' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"sellers$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"sellers$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'products' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"products$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"products$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'orders' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"orders$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"orders$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'order_items' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"order_items$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"order_items$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'order_payments' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"order_payments$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"order_payments$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'order_reviews' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"order_reviews$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"order_reviews$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'product_category_name_translation' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"product_category_name_translation$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"product_category_name_translation$snapshots\") s UNION ALL SELECT 'quarantine' AS \"Layer\", 'rejected_records' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver_quarantine.\"rejected_records$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver_quarantine.\"rejected_records$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_category' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_category$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_category$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_customer' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_customer$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_customer$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_date' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_date$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_date$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_order_status' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_order_status$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_order_status$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_payment_type' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_payment_type$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_payment_type$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_product' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_product$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_product$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_seller' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_seller$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_seller$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'fct_order_items' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"fct_order_items$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"fct_order_items$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'fct_order_payments' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"fct_order_payments$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"fct_order_payments$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'fct_order_reviews' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"fct_order_reviews$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"fct_order_reviews$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'fct_orders' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"fct_orders$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"fct_orders$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_category_share_monthly' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_category_share_monthly$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_category_share_monthly$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_customer_value' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_customer_value$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_customer_value$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_delivery_performance' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_delivery_performance$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_delivery_performance$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_delivery_review' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_delivery_review$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_delivery_review$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_delivery_stages' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_delivery_stages$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_delivery_stages$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_order_status' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_order_status$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_order_status$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_orders_by_state' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_orders_by_state$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_orders_by_state$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_orders_monthly' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_orders_monthly$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_orders_monthly$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_payment_summary' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_payment_summary$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_payment_summary$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_product_sales' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_product_sales$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_product_sales$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_seller_sales' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_seller_sales$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_seller_sales$snapshots\") s ORDER BY \"Layer\", \"Table\"",
+              "format": 1
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "custom": {
+                "fillOpacity": 80
+              },
+              "color": {
+                "mode": "palette-classic"
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byRegexp",
+                  "options": "^(Average file size|Total size|Snapshots)$"
+                },
+                "properties": [
+                  {
+                    "id": "custom.hideFrom",
+                    "value": {
+                      "viz": true,
+                      "legend": true,
+                      "tooltip": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "xField": "Table",
+            "orientation": "horizontal",
+            "showValue": "auto",
+            "legend": {
+              "showLegend": false
+            },
+            "xTickLabelRotation": 0,
+            "barWidth": 0.8,
+            "groupWidth": 0.8,
+            "stacking": "none",
+            "tooltip": {
+              "mode": "single"
+            }
+          }
+        },
+        {
+          "id": 111,
+          "type": "barchart",
+          "title": "Average File Size by Table",
+          "description": "Average size of a data file per table; very small values on big tables point to small-file accumulation.",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "gridPos": {
+            "x": 12,
+            "y": 68,
+            "w": 12,
+            "h": 9
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "trino-datasource",
+                "uid": "trino"
+              },
+              "rawSQL": "SELECT 'bronze' AS \"Layer\", 'customers' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"customers$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"customers$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'sellers' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"sellers$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"sellers$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'products' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"products$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"products$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'orders' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"orders$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"orders$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'order_items' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"order_items$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"order_items$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'order_payments' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"order_payments$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"order_payments$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'order_reviews' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"order_reviews$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"order_reviews$snapshots\") s UNION ALL SELECT 'bronze' AS \"Layer\", 'product_category_name_translation' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.bronze_olist.\"product_category_name_translation$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.bronze_olist.\"product_category_name_translation$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'customers' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"customers$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"customers$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'sellers' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"sellers$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"sellers$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'products' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"products$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"products$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'orders' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"orders$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"orders$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'order_items' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"order_items$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"order_items$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'order_payments' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"order_payments$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"order_payments$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'order_reviews' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"order_reviews$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"order_reviews$snapshots\") s UNION ALL SELECT 'silver' AS \"Layer\", 'product_category_name_translation' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver.\"product_category_name_translation$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver.\"product_category_name_translation$snapshots\") s UNION ALL SELECT 'quarantine' AS \"Layer\", 'rejected_records' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.silver_quarantine.\"rejected_records$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.silver_quarantine.\"rejected_records$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_category' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_category$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_category$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_customer' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_customer$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_customer$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_date' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_date$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_date$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_order_status' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_order_status$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_order_status$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_payment_type' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_payment_type$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_payment_type$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_product' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_product$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_product$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'dim_seller' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"dim_seller$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"dim_seller$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'fct_order_items' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"fct_order_items$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"fct_order_items$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'fct_order_payments' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"fct_order_payments$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"fct_order_payments$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'fct_order_reviews' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"fct_order_reviews$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"fct_order_reviews$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'fct_orders' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"fct_orders$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"fct_orders$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_category_share_monthly' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_category_share_monthly$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_category_share_monthly$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_customer_value' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_customer_value$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_customer_value$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_delivery_performance' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_delivery_performance$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_delivery_performance$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_delivery_review' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_delivery_review$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_delivery_review$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_delivery_stages' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_delivery_stages$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_delivery_stages$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_order_status' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_order_status$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_order_status$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_orders_by_state' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_orders_by_state$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_orders_by_state$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_orders_monthly' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_orders_monthly$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_orders_monthly$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_payment_summary' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_payment_summary$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_payment_summary$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_product_sales' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_product_sales$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_product_sales$snapshots\") s UNION ALL SELECT 'gold' AS \"Layer\", 'mart_seller_sales' AS \"Table\", f.files AS \"Files\", f.avg_bytes AS \"Average file size\", f.total_bytes AS \"Total size\", s.snapshots AS \"Snapshots\" FROM (SELECT count(*) AS files, avg(file_size_in_bytes) AS avg_bytes, sum(file_size_in_bytes) AS total_bytes FROM iceberg.gold.\"mart_seller_sales$files\") f CROSS JOIN (SELECT count(*) AS snapshots FROM iceberg.gold.\"mart_seller_sales$snapshots\") s ORDER BY \"Layer\", \"Table\"",
+              "format": 1
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "bytes",
+              "custom": {
+                "fillOpacity": 80
+              },
+              "color": {
+                "mode": "palette-classic"
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byRegexp",
+                  "options": "^(Files|Total size|Snapshots)$"
+                },
+                "properties": [
+                  {
+                    "id": "custom.hideFrom",
+                    "value": {
+                      "viz": true,
+                      "legend": true,
+                      "tooltip": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "xField": "Table",
+            "orientation": "horizontal",
+            "showValue": "auto",
+            "legend": {
+              "showLegend": false
+            },
+            "xTickLabelRotation": 0,
+            "barWidth": 0.8,
+            "groupWidth": 0.8,
+            "stacking": "none",
+            "tooltip": {
+              "mode": "single"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

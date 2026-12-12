@@ -1,0 +1,10 @@
+2026-12-10 08:06:45.605 INFO    ::group::Pre Execute
+2026-12-10 08:06:45.926 INFO    DAG bundles loaded: dags-folder
+2026-12-10 08:06:45.929 INFO    Filling up the DagBag from /opt/airflow/dags/4_recovery/olist_recovery.py
+2026-12-10 08:06:46.022 INFO    Worker startup parse complete
+2026-12-10 08:06:46.122 INFO    ::endgroup::
+2026-12-10 08:07:12.116 INFO    Đã đánh REJECTED 1 dòng quarantine của run c429f25b-122a-5fdd-9481-06cee4871427: orders=1
+2026-12-10 08:07:12.116 INFO    Done. Returned value was: {'action': 'quarantine_reject', 'target_id': 'c429f25b-122a-5fdd-9481-06cee4871427', 'status': 'OK', 'rejected_rows': 1, 'rejected_by_table': {'orders': 1}, 'table_names': ['orders'], 'reason_code': 'INVALID_DATE', 'record_pks': 1}
+2026-12-10 08:07:12.116 INFO    ::group::Post Execute
+2026-12-10 08:07:12.117 INFO    Pushing xcom
+2026-12-10 08:07:12.172 INFO    ::endgroup::

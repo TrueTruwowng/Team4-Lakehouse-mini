@@ -1,0 +1,24 @@
+# trino tests/scenario/bad_data/sql/39_b5_check_trino.sql — bắt đầu 2026-12-11 08:38:11
+     section     | table_name  |                 record_pk                  |  reason_code  |                reason_detail                 |  status  | retry_count |        first_failed_at         |          resolved_at           |           resolved_run_id            
+-----------------+-------------+--------------------------------------------+---------------+----------------------------------------------+----------+-------------+--------------------------------+--------------------------------+--------------------------------------
+ 1_quarantine_b5 | order_items | {"order_id":"S3B-RPL-1","order_item_id":1} | ORPHAN_FK     | order_id->orders.order_id                    | RESOLVED |           0 | 2026-12-10 16:31:14.806539 UTC | 2026-12-11 01:26:46.565877 UTC | 1c6e1b4c-fbeb-50cf-9f5a-7524369fe115 
+ 1_quarantine_b5 | order_items | {"order_id":"S3B-RPL-2","order_item_id":1} | ORPHAN_FK     | order_id->orders.order_id                    | PENDING  |           1 | 2026-12-10 16:31:14.806539 UTC | NULL                           | NULL                                 
+ 1_quarantine_b5 | orders      | {"order_id":"S3B-RPL-1"}                   | REQUIRED_NULL | order_delivered_customer_date_when_delivered | RESOLVED |           0 | 2026-12-10 16:31:14.806539 UTC | 2026-12-11 01:26:22.387149 UTC | 1c6e1b4c-fbeb-50cf-9f5a-7524369fe115 
+ 1_quarantine_b5 | orders      | {"order_id":"S3B-RPL-2"}                   | INVALID_DATE  | order_timestamp_sequence                     | DEAD     |           0 | 2026-12-10 16:31:14.806539 UTC | NULL                           | NULL                                 
+(4 rows)
+     section     | orders_bronze | items_bronze 
+-----------------+---------------+--------------
+ 2_bronze_counts |             2 |            2 
+(1 row)
+    section    |     tbl     | order_id  | order_status |           extra            
+---------------+-------------+-----------+--------------+----------------------------
+ 3_silver_rows | order_items | S3B-RPL-1 | 1            | 120.00                     
+ 3_silver_rows | orders      | S3B-RPL-1 | delivered    | 2026-12-09 00:00:00.000000 
+(2 rows)
+   section   |       tbl       | order_id  | extra 
+-------------+-----------------+-----------+-------
+ 4_gold_rows | fct_order_items | S3B-RPL-1 | 1     
+ 4_gold_rows | fct_orders      | S3B-RPL-1 | true  
+(2 rows)
+
+# kết thúc 2026-12-11 08:38:39

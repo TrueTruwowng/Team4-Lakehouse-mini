@@ -1,0 +1,11 @@
+2026-12-10 05:12:35.381 INFO    ::group::Pre Execute
+2026-12-10 05:12:35.563 INFO    DAG bundles loaded: dags-folder
+2026-12-10 05:12:35.565 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 05:12:35.610 INFO    Worker startup parse complete
+2026-12-10 05:12:35.659 INFO    ::endgroup::
+2026-12-10 05:12:45.251 INFO    run_dbt.py gold begin --run-id 6cbbab21-363a-54b2-87b0-4d4be361bd01
+2026-12-10 05:12:58.679 INFO    Gold begin [OK]: silver_run_id=6cbbab21-363a-54b2-87b0-4d4be361bd01 source_scn=22356966
+2026-12-10 05:12:58.679 INFO    Done. Returned value was: {'run_id': '6cbbab21-363a-54b2-87b0-4d4be361bd01', 'layer': 'gold', 'step': 'begin', 'table': None, 'status': 'OK', 'error': None, 'silver_run_id': '6cbbab21-363a-54b2-87b0-4d4be361bd01', 'source_scn': '22356966', 'tiers': {'dims': {'written': False, 'audited': False, 'published': False, 'no_changes': False, 'candidate_snapshot': None, 'candidate_snapshots': {}, 'checks': None}, 'facts': {'written': False, 'audited': False, 'published': False, 'no_changes': False, 'candidate_snapshot': None, 'candidate_snapshots': {}, 'checks': None}, 'marts': {'written': False, 'audited': False, 'published': False, 'no_changes': False, 'candidate_snapshot': None, 'candidate_snapshots': {}, 'checks': None}}}
+2026-12-10 05:12:58.680 INFO    ::group::Post Execute
+2026-12-10 05:12:58.680 INFO    Pushing xcom
+2026-12-10 05:12:58.738 INFO    ::endgroup::

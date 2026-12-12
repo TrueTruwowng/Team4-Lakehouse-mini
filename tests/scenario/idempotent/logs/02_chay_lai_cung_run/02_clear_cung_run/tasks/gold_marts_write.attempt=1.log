@@ -1,0 +1,12 @@
+2026-12-10 05:14:07.791 INFO    ::group::Pre Execute
+2026-12-10 05:14:08.041 INFO    DAG bundles loaded: dags-folder
+2026-12-10 05:14:08.043 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 05:14:08.106 INFO    Worker startup parse complete
+2026-12-10 05:14:08.153 INFO    ::endgroup::
+2026-12-10 05:14:08.183 INFO    run_dbt.py gold write --run-id 6cbbab21-363a-54b2-87b0-4d4be361bd01 --tier marts
+2026-12-10 05:15:12.415 INFO    Completed successfully
+2026-12-10 05:15:12.415 INFO    Done. PASS=11 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=11
+2026-12-10 05:15:15.356 INFO    Done. Returned value was: {'run_id': '6cbbab21-363a-54b2-87b0-4d4be361bd01', 'layer': 'gold', 'step': 'write', 'table': 'marts', 'status': 'OK', 'error': None, 'candidate_snapshots': {'mart_orders_monthly': '3926103119836132924', 'mart_orders_by_state': '1297308948866891937', 'mart_order_status': '7999882735098758753', 'mart_product_sales': '3797135328897403705', 'mart_category_share_monthly': '1624039156143627399', 'mart_seller_sales': '6228778025382502745', 'mart_customer_value': '1384987062357880844', 'mart_delivery_performance': '2690352039779227610', 'mart_delivery_stages': '8233358869334201709', 'mart_delivery_review': '3191373452678812403', 'mart_payment_summary': '5057585698419752784'}}
+2026-12-10 05:15:15.357 INFO    ::group::Post Execute
+2026-12-10 05:15:15.357 INFO    Pushing xcom
+2026-12-10 05:15:15.418 INFO    ::endgroup::

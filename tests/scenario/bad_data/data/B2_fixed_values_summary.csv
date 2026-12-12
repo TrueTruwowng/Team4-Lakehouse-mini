@@ -1,0 +1,5 @@
+table_name,record_pk,column_fixed,bad_value_before,fixed_value_after,expected_quarantine_status
+customers,"{""customer_id"":""S3B-K2-cityblank""}",customer_city, ,sao paulo,RESOLVED
+order_payments,"{""order_id"":""S3B-O4-ok"",""payment_sequential"":1}",payment_type,bitcoin,credit_card,RESOLVED
+orders,"{""order_id"":""S3B-O2-badstatus""}",order_status,lost_in_space,created,RESOLVED
+orders,"{""order_id"":""S3B-O3-future""}",(quarantine_reject),2099-01-01 00:00:00,(bỏ hẳn bằng olist_recovery),REJECTED

@@ -1,0 +1,356 @@
+2026-12-10 16:40:27.238 INFO    ::group::Pre Execute
+2026-12-10 16:40:27.635 INFO    DAG bundles loaded: dags-folder
+2026-12-10 16:40:27.643 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 16:40:27.772 INFO    Worker startup parse complete
+2026-12-10 16:40:27.946 INFO    ::endgroup::
+2026-12-10 16:40:27.989 INFO    run_dbt.py gold audit --run-id 07b19ea6-4216-5439-970c-174247f15028 --tier marts
+2026-12-10 16:40:34.679 INFO    Running with dbt=1.12.7
+2026-12-10 16:40:40.627 INFO    Found 31 models, 10 analyses, 305 data tests, 18 sources, 541 macros
+2026-12-10 16:40:41.828 INFO    1 of 111 START test accepted_values_mart_customer_value_customer_segment__one_time__repeat  [RUN]
+2026-12-10 16:40:42.090 INFO    1 of 111 PASS accepted_values_mart_customer_value_customer_segment__one_time__repeat  [PASS in 0.26s]
+2026-12-10 16:40:42.094 INFO    2 of 111 START test accepted_values_mart_delivery_review_delivery_delay_bucket__on_time__late_1_3d__late_4_7d__late_8_14d__late_over_14d  [RUN]
+2026-12-10 16:40:42.390 INFO    2 of 111 PASS accepted_values_mart_delivery_review_delivery_delay_bucket__on_time__late_1_3d__late_4_7d__late_8_14d__late_over_14d  [PASS in 0.29s]
+2026-12-10 16:40:42.393 INFO    3 of 111 START test accepted_values_mart_delivery_stages_delivery_timeliness__on_time__late  [RUN]
+2026-12-10 16:40:42.558 INFO    3 of 111 PASS accepted_values_mart_delivery_stages_delivery_timeliness__on_time__late  [PASS in 0.16s]
+2026-12-10 16:40:42.561 INFO    4 of 111 START test not_null_mart_category_share_monthly_category_item_share ... [RUN]
+2026-12-10 16:40:42.665 INFO    4 of 111 PASS not_null_mart_category_share_monthly_category_item_share ......... [PASS in 0.10s]
+2026-12-10 16:40:42.667 INFO    5 of 111 START test not_null_mart_category_share_monthly_category_key .......... [RUN]
+2026-12-10 16:40:42.740 INFO    5 of 111 PASS not_null_mart_category_share_monthly_category_key ................ [PASS in 0.07s]
+2026-12-10 16:40:42.743 INFO    6 of 111 START test not_null_mart_category_share_monthly_delivered_item_count .. [RUN]
+2026-12-10 16:40:42.817 INFO    6 of 111 PASS not_null_mart_category_share_monthly_delivered_item_count ........ [PASS in 0.07s]
+2026-12-10 16:40:42.820 INFO    7 of 111 START test not_null_mart_category_share_monthly_delivered_item_value .. [RUN]
+2026-12-10 16:40:42.896 INFO    7 of 111 PASS not_null_mart_category_share_monthly_delivered_item_value ........ [PASS in 0.08s]
+2026-12-10 16:40:42.898 INFO    8 of 111 START test not_null_mart_category_share_monthly_delivered_order_count . [RUN]
+2026-12-10 16:40:42.975 INFO    8 of 111 PASS not_null_mart_category_share_monthly_delivered_order_count ....... [PASS in 0.08s]
+2026-12-10 16:40:42.977 INFO    9 of 111 START test not_null_mart_category_share_monthly_order_purchase_month .. [RUN]
+2026-12-10 16:40:43.052 INFO    9 of 111 PASS not_null_mart_category_share_monthly_order_purchase_month ........ [PASS in 0.07s]
+2026-12-10 16:40:43.054 INFO    10 of 111 START test not_null_mart_category_share_monthly_order_purchase_quarter  [RUN]
+2026-12-10 16:40:43.124 INFO    10 of 111 PASS not_null_mart_category_share_monthly_order_purchase_quarter ..... [PASS in 0.07s]
+2026-12-10 16:40:43.131 INFO    11 of 111 START test not_null_mart_category_share_monthly_product_category_name_english  [RUN]
+2026-12-10 16:40:43.202 INFO    11 of 111 PASS not_null_mart_category_share_monthly_product_category_name_english  [PASS in 0.07s]
+2026-12-10 16:40:43.205 INFO    12 of 111 START test not_null_mart_customer_value_average_order_item_value ..... [RUN]
+2026-12-10 16:40:43.300 INFO    12 of 111 PASS not_null_mart_customer_value_average_order_item_value ........... [PASS in 0.09s]
+2026-12-10 16:40:43.304 INFO    13 of 111 START test not_null_mart_customer_value_customer_segment ............. [RUN]
+2026-12-10 16:40:43.411 INFO    13 of 111 PASS not_null_mart_customer_value_customer_segment ................... [PASS in 0.10s]
+2026-12-10 16:40:43.413 INFO    14 of 111 START test not_null_mart_customer_value_customer_state ............... [RUN]
+2026-12-10 16:40:43.500 INFO    14 of 111 PASS not_null_mart_customer_value_customer_state ..................... [PASS in 0.09s]
+2026-12-10 16:40:43.504 INFO    15 of 111 START test not_null_mart_customer_value_customer_unique_id ........... [RUN]
+2026-12-10 16:40:43.685 INFO    15 of 111 PASS not_null_mart_customer_value_customer_unique_id ................. [PASS in 0.18s]
+2026-12-10 16:40:43.687 INFO    16 of 111 START test not_null_mart_customer_value_delivered_freight_value ...... [RUN]
+2026-12-10 16:40:43.801 INFO    16 of 111 PASS not_null_mart_customer_value_delivered_freight_value ............ [PASS in 0.11s]
+2026-12-10 16:40:43.803 INFO    17 of 111 START test not_null_mart_customer_value_delivered_item_value ......... [RUN]
+2026-12-10 16:40:43.885 INFO    17 of 111 PASS not_null_mart_customer_value_delivered_item_value ............... [PASS in 0.08s]
+2026-12-10 16:40:43.888 INFO    18 of 111 START test not_null_mart_customer_value_delivered_order_count ........ [RUN]
+2026-12-10 16:40:43.985 INFO    18 of 111 PASS not_null_mart_customer_value_delivered_order_count .............. [PASS in 0.10s]
+2026-12-10 16:40:43.988 INFO    19 of 111 START test not_null_mart_customer_value_first_order_timestamp ........ [RUN]
+2026-12-10 16:40:44.082 INFO    19 of 111 PASS not_null_mart_customer_value_first_order_timestamp .............. [PASS in 0.09s]
+2026-12-10 16:40:44.086 INFO    20 of 111 START test not_null_mart_customer_value_is_repeat_customer ........... [RUN]
+2026-12-10 16:40:44.177 INFO    20 of 111 PASS not_null_mart_customer_value_is_repeat_customer ................. [PASS in 0.09s]
+2026-12-10 16:40:44.180 INFO    21 of 111 START test not_null_mart_customer_value_last_order_timestamp ......... [RUN]
+2026-12-10 16:40:44.291 INFO    21 of 111 PASS not_null_mart_customer_value_last_order_timestamp ............... [PASS in 0.11s]
+2026-12-10 16:40:44.293 INFO    22 of 111 START test not_null_mart_customer_value_repeat_customer_rate ......... [RUN]
+2026-12-10 16:40:44.381 INFO    22 of 111 PASS not_null_mart_customer_value_repeat_customer_rate ............... [PASS in 0.09s]
+2026-12-10 16:40:44.384 INFO    23 of 111 START test not_null_mart_customer_value_segment_avg_customer_value ... [RUN]
+2026-12-10 16:40:44.483 INFO    23 of 111 PASS not_null_mart_customer_value_segment_avg_customer_value ......... [PASS in 0.10s]
+2026-12-10 16:40:44.486 INFO    24 of 111 START test not_null_mart_customer_value_segment_avg_orders_per_customer  [RUN]
+2026-12-10 16:40:44.566 INFO    24 of 111 PASS not_null_mart_customer_value_segment_avg_orders_per_customer .... [PASS in 0.08s]
+2026-12-10 16:40:44.569 INFO    25 of 111 START test not_null_mart_customer_value_segment_customer_count ....... [RUN]
+2026-12-10 16:40:44.663 INFO    25 of 111 PASS not_null_mart_customer_value_segment_customer_count ............. [PASS in 0.09s]
+2026-12-10 16:40:44.665 INFO    26 of 111 START test not_null_mart_delivery_performance_customer_state ......... [RUN]
+2026-12-10 16:40:44.771 INFO    26 of 111 PASS not_null_mart_delivery_performance_customer_state ............... [PASS in 0.10s]
+2026-12-10 16:40:44.773 INFO    27 of 111 START test not_null_mart_delivery_performance_delivered_order_count .. [RUN]
+2026-12-10 16:40:44.854 INFO    27 of 111 PASS not_null_mart_delivery_performance_delivered_order_count ........ [PASS in 0.08s]
+2026-12-10 16:40:44.856 INFO    28 of 111 START test not_null_mart_delivery_performance_evaluable_order_count .. [RUN]
+2026-12-10 16:40:44.990 INFO    28 of 111 PASS not_null_mart_delivery_performance_evaluable_order_count ........ [PASS in 0.13s]
+2026-12-10 16:40:44.991 INFO    29 of 111 START test not_null_mart_delivery_performance_late_order_count ....... [RUN]
+2026-12-10 16:40:45.099 INFO    29 of 111 PASS not_null_mart_delivery_performance_late_order_count ............. [PASS in 0.11s]
+2026-12-10 16:40:45.101 INFO    30 of 111 START test not_null_mart_delivery_performance_on_time_order_count .... [RUN]
+2026-12-10 16:40:45.191 INFO    30 of 111 PASS not_null_mart_delivery_performance_on_time_order_count .......... [PASS in 0.09s]
+2026-12-10 16:40:45.193 INFO    31 of 111 START test not_null_mart_delivery_performance_order_purchase_month ... [RUN]
+2026-12-10 16:40:45.263 INFO    31 of 111 PASS not_null_mart_delivery_performance_order_purchase_month ......... [PASS in 0.07s]
+2026-12-10 16:40:45.266 INFO    32 of 111 START test not_null_mart_delivery_performance_order_purchase_quarter . [RUN]
+2026-12-10 16:40:45.335 INFO    32 of 111 PASS not_null_mart_delivery_performance_order_purchase_quarter ....... [PASS in 0.07s]
+2026-12-10 16:40:45.338 INFO    33 of 111 START test not_null_mart_delivery_review_average_review_score ........ [RUN]
+2026-12-10 16:40:45.424 INFO    33 of 111 PASS not_null_mart_delivery_review_average_review_score .............. [PASS in 0.08s]
+2026-12-10 16:40:45.428 INFO    34 of 111 START test not_null_mart_delivery_review_bucket_sort_order ........... [RUN]
+2026-12-10 16:40:45.515 INFO    34 of 111 PASS not_null_mart_delivery_review_bucket_sort_order ................. [PASS in 0.09s]
+2026-12-10 16:40:45.517 INFO    35 of 111 START test not_null_mart_delivery_review_delivery_delay_bucket ....... [RUN]
+2026-12-10 16:40:45.590 INFO    35 of 111 PASS not_null_mart_delivery_review_delivery_delay_bucket ............. [PASS in 0.07s]
+2026-12-10 16:40:45.592 INFO    36 of 111 START test not_null_mart_delivery_review_low_score_review_count ...... [RUN]
+2026-12-10 16:40:45.681 INFO    36 of 111 PASS not_null_mart_delivery_review_low_score_review_count ............ [PASS in 0.09s]
+2026-12-10 16:40:45.682 INFO    37 of 111 START test not_null_mart_delivery_review_low_score_review_rate ....... [RUN]
+2026-12-10 16:40:45.772 INFO    37 of 111 PASS not_null_mart_delivery_review_low_score_review_rate ............. [PASS in 0.09s]
+2026-12-10 16:40:45.776 INFO    38 of 111 START test not_null_mart_delivery_review_reviewed_order_count ........ [RUN]
+2026-12-10 16:40:45.871 INFO    38 of 111 PASS not_null_mart_delivery_review_reviewed_order_count .............. [PASS in 0.09s]
+2026-12-10 16:40:45.874 INFO    39 of 111 START test not_null_mart_delivery_review_valid_review_count .......... [RUN]
+2026-12-10 16:40:46.046 INFO    39 of 111 PASS not_null_mart_delivery_review_valid_review_count ................ [PASS in 0.17s]
+2026-12-10 16:40:46.051 INFO    40 of 111 START test not_null_mart_delivery_stages_approved_stage_valid_count .. [RUN]
+2026-12-10 16:40:46.169 INFO    40 of 111 PASS not_null_mart_delivery_stages_approved_stage_valid_count ........ [PASS in 0.12s]
+2026-12-10 16:40:46.172 INFO    41 of 111 START test not_null_mart_delivery_stages_carrier_stage_valid_count ... [RUN]
+2026-12-10 16:40:46.377 INFO    41 of 111 PASS not_null_mart_delivery_stages_carrier_stage_valid_count ......... [PASS in 0.20s]
+2026-12-10 16:40:46.380 INFO    42 of 111 START test not_null_mart_delivery_stages_delivery_stage_valid_count .. [RUN]
+2026-12-10 16:40:46.495 INFO    42 of 111 PASS not_null_mart_delivery_stages_delivery_stage_valid_count ........ [PASS in 0.11s]
+2026-12-10 16:40:46.498 INFO    43 of 111 START test not_null_mart_delivery_stages_delivery_timeliness ......... [RUN]
+2026-12-10 16:40:46.574 INFO    43 of 111 PASS not_null_mart_delivery_stages_delivery_timeliness ............... [PASS in 0.07s]
+2026-12-10 16:40:46.576 INFO    44 of 111 START test not_null_mart_delivery_stages_evaluable_order_count ....... [RUN]
+2026-12-10 16:40:46.653 INFO    44 of 111 PASS not_null_mart_delivery_stages_evaluable_order_count ............. [PASS in 0.08s]
+2026-12-10 16:40:46.655 INFO    45 of 111 START test not_null_mart_delivery_stages_total_delivery_valid_count .. [RUN]
+2026-12-10 16:40:46.720 INFO    45 of 111 PASS not_null_mart_delivery_stages_total_delivery_valid_count ........ [PASS in 0.06s]
+2026-12-10 16:40:46.724 INFO    46 of 111 START test not_null_mart_order_status_month_total_orders ............. [RUN]
+2026-12-10 16:40:46.814 INFO    46 of 111 PASS not_null_mart_order_status_month_total_orders ................... [PASS in 0.09s]
+2026-12-10 16:40:46.817 INFO    47 of 111 START test not_null_mart_order_status_order_purchase_month ........... [RUN]
+2026-12-10 16:40:46.886 INFO    47 of 111 PASS not_null_mart_order_status_order_purchase_month ................. [PASS in 0.07s]
+2026-12-10 16:40:46.887 INFO    48 of 111 START test not_null_mart_order_status_order_purchase_quarter ......... [RUN]
+2026-12-10 16:40:46.973 INFO    48 of 111 PASS not_null_mart_order_status_order_purchase_quarter ............... [PASS in 0.08s]
+2026-12-10 16:40:46.980 INFO    49 of 111 START test not_null_mart_order_status_order_status ................... [RUN]
+2026-12-10 16:40:47.071 INFO    49 of 111 PASS not_null_mart_order_status_order_status ......................... [PASS in 0.09s]
+2026-12-10 16:40:47.073 INFO    50 of 111 START test not_null_mart_order_status_status_item_value .............. [RUN]
+2026-12-10 16:40:47.150 INFO    50 of 111 PASS not_null_mart_order_status_status_item_value .................... [PASS in 0.07s]
+2026-12-10 16:40:47.152 INFO    51 of 111 START test not_null_mart_order_status_status_order_count ............. [RUN]
+2026-12-10 16:40:47.251 INFO    51 of 111 PASS not_null_mart_order_status_status_order_count ................... [PASS in 0.10s]
+2026-12-10 16:40:47.255 INFO    52 of 111 START test not_null_mart_order_status_status_order_share ............. [RUN]
+2026-12-10 16:40:47.353 INFO    52 of 111 PASS not_null_mart_order_status_status_order_share ................... [PASS in 0.10s]
+2026-12-10 16:40:47.356 INFO    53 of 111 START test not_null_mart_order_status_status_order_value ............. [RUN]
+2026-12-10 16:40:47.445 INFO    53 of 111 PASS not_null_mart_order_status_status_order_value ................... [PASS in 0.09s]
+2026-12-10 16:40:47.448 INFO    54 of 111 START test not_null_mart_orders_by_state_average_order_item_value .... [RUN]
+2026-12-10 16:40:47.656 INFO    54 of 111 PASS not_null_mart_orders_by_state_average_order_item_value .......... [PASS in 0.21s]
+2026-12-10 16:40:47.659 INFO    55 of 111 START test not_null_mart_orders_by_state_customer_state .............. [RUN]
+2026-12-10 16:40:47.738 INFO    55 of 111 PASS not_null_mart_orders_by_state_customer_state .................... [PASS in 0.08s]
+2026-12-10 16:40:47.741 INFO    56 of 111 START test not_null_mart_orders_by_state_delivered_freight_value ..... [RUN]
+2026-12-10 16:40:47.815 INFO    56 of 111 PASS not_null_mart_orders_by_state_delivered_freight_value ........... [PASS in 0.07s]
+2026-12-10 16:40:47.818 INFO    57 of 111 START test not_null_mart_orders_by_state_delivered_item_count ........ [RUN]
+2026-12-10 16:40:47.896 INFO    57 of 111 PASS not_null_mart_orders_by_state_delivered_item_count .............. [PASS in 0.08s]
+2026-12-10 16:40:47.898 INFO    58 of 111 START test not_null_mart_orders_by_state_delivered_item_value ........ [RUN]
+2026-12-10 16:40:47.977 INFO    58 of 111 PASS not_null_mart_orders_by_state_delivered_item_value .............. [PASS in 0.08s]
+2026-12-10 16:40:47.980 INFO    59 of 111 START test not_null_mart_orders_by_state_delivered_order_count ....... [RUN]
+2026-12-10 16:40:48.055 INFO    59 of 111 PASS not_null_mart_orders_by_state_delivered_order_count ............. [PASS in 0.07s]
+2026-12-10 16:40:48.056 INFO    60 of 111 START test not_null_mart_orders_by_state_delivered_order_value ....... [RUN]
+2026-12-10 16:40:48.125 INFO    60 of 111 PASS not_null_mart_orders_by_state_delivered_order_value ............. [PASS in 0.07s]
+2026-12-10 16:40:48.127 INFO    61 of 111 START test not_null_mart_orders_by_state_order_purchase_month ........ [RUN]
+2026-12-10 16:40:48.206 INFO    61 of 111 PASS not_null_mart_orders_by_state_order_purchase_month .............. [PASS in 0.08s]
+2026-12-10 16:40:48.207 INFO    62 of 111 START test not_null_mart_orders_by_state_order_purchase_quarter ...... [RUN]
+2026-12-10 16:40:48.278 INFO    62 of 111 PASS not_null_mart_orders_by_state_order_purchase_quarter ............ [PASS in 0.07s]
+2026-12-10 16:40:48.280 INFO    63 of 111 START test not_null_mart_orders_by_state_state_order_share ........... [RUN]
+2026-12-10 16:40:48.360 INFO    63 of 111 PASS not_null_mart_orders_by_state_state_order_share ................. [PASS in 0.08s]
+2026-12-10 16:40:48.362 INFO    64 of 111 START test not_null_mart_orders_monthly_average_order_item_value ..... [RUN]
+2026-12-10 16:40:48.457 INFO    64 of 111 PASS not_null_mart_orders_monthly_average_order_item_value ........... [PASS in 0.09s]
+2026-12-10 16:40:48.459 INFO    65 of 111 START test not_null_mart_orders_monthly_delivered_freight_value ...... [RUN]
+2026-12-10 16:40:48.551 INFO    65 of 111 PASS not_null_mart_orders_monthly_delivered_freight_value ............ [PASS in 0.09s]
+2026-12-10 16:40:48.554 INFO    66 of 111 START test not_null_mart_orders_monthly_delivered_item_count ......... [RUN]
+2026-12-10 16:40:48.620 INFO    66 of 111 PASS not_null_mart_orders_monthly_delivered_item_count ............... [PASS in 0.06s]
+2026-12-10 16:40:48.623 INFO    67 of 111 START test not_null_mart_orders_monthly_delivered_item_value ......... [RUN]
+2026-12-10 16:40:48.757 INFO    67 of 111 PASS not_null_mart_orders_monthly_delivered_item_value ............... [PASS in 0.13s]
+2026-12-10 16:40:48.759 INFO    68 of 111 START test not_null_mart_orders_monthly_delivered_order_count ........ [RUN]
+2026-12-10 16:40:48.846 INFO    68 of 111 PASS not_null_mart_orders_monthly_delivered_order_count .............. [PASS in 0.08s]
+2026-12-10 16:40:48.848 INFO    69 of 111 START test not_null_mart_orders_monthly_delivered_order_value ........ [RUN]
+2026-12-10 16:40:48.921 INFO    69 of 111 PASS not_null_mart_orders_monthly_delivered_order_value .............. [PASS in 0.07s]
+2026-12-10 16:40:48.922 INFO    70 of 111 START test not_null_mart_orders_monthly_is_complete_month ............ [RUN]
+2026-12-10 16:40:48.996 INFO    70 of 111 PASS not_null_mart_orders_monthly_is_complete_month .................. [PASS in 0.07s]
+2026-12-10 16:40:48.998 INFO    71 of 111 START test not_null_mart_orders_monthly_order_purchase_month ......... [RUN]
+2026-12-10 16:40:49.078 INFO    71 of 111 PASS not_null_mart_orders_monthly_order_purchase_month ............... [PASS in 0.08s]
+2026-12-10 16:40:49.080 INFO    72 of 111 START test not_null_mart_orders_monthly_order_purchase_quarter ....... [RUN]
+2026-12-10 16:40:49.159 INFO    72 of 111 PASS not_null_mart_orders_monthly_order_purchase_quarter ............. [PASS in 0.08s]
+2026-12-10 16:40:49.161 INFO    73 of 111 START test not_null_mart_payment_summary_delivered_payment_value ..... [RUN]
+2026-12-10 16:40:49.250 INFO    73 of 111 PASS not_null_mart_payment_summary_delivered_payment_value ........... [PASS in 0.09s]
+2026-12-10 16:40:49.253 INFO    74 of 111 START test not_null_mart_payment_summary_installment_payment_count ... [RUN]
+2026-12-10 16:40:49.330 INFO    74 of 111 PASS not_null_mart_payment_summary_installment_payment_count ......... [PASS in 0.08s]
+2026-12-10 16:40:49.332 INFO    75 of 111 START test not_null_mart_payment_summary_installment_payment_rate .... [RUN]
+2026-12-10 16:40:49.418 INFO    75 of 111 PASS not_null_mart_payment_summary_installment_payment_rate .......... [PASS in 0.08s]
+2026-12-10 16:40:49.424 INFO    76 of 111 START test not_null_mart_payment_summary_order_count ................. [RUN]
+2026-12-10 16:40:49.511 INFO    76 of 111 PASS not_null_mart_payment_summary_order_count ....................... [PASS in 0.08s]
+2026-12-10 16:40:49.514 INFO    77 of 111 START test not_null_mart_payment_summary_order_purchase_month ........ [RUN]
+2026-12-10 16:40:49.599 INFO    77 of 111 PASS not_null_mart_payment_summary_order_purchase_month .............. [PASS in 0.08s]
+2026-12-10 16:40:49.601 INFO    78 of 111 START test not_null_mart_payment_summary_order_purchase_quarter ...... [RUN]
+2026-12-10 16:40:49.711 INFO    78 of 111 PASS not_null_mart_payment_summary_order_purchase_quarter ............ [PASS in 0.11s]
+2026-12-10 16:40:49.715 INFO    79 of 111 START test not_null_mart_payment_summary_payment_count ............... [RUN]
+2026-12-10 16:40:49.789 INFO    79 of 111 PASS not_null_mart_payment_summary_payment_count ..................... [PASS in 0.07s]
+2026-12-10 16:40:49.792 INFO    80 of 111 START test not_null_mart_payment_summary_payment_type ................ [RUN]
+2026-12-10 16:40:49.949 INFO    80 of 111 PASS not_null_mart_payment_summary_payment_type ...................... [PASS in 0.15s]
+2026-12-10 16:40:49.956 INFO    81 of 111 START test not_null_mart_payment_summary_payment_type_key ............ [RUN]
+2026-12-10 16:40:50.047 INFO    81 of 111 PASS not_null_mart_payment_summary_payment_type_key .................. [PASS in 0.09s]
+2026-12-10 16:40:50.050 INFO    82 of 111 START test not_null_mart_payment_summary_payment_value ............... [RUN]
+2026-12-10 16:40:50.138 INFO    82 of 111 PASS not_null_mart_payment_summary_payment_value ..................... [PASS in 0.09s]
+2026-12-10 16:40:50.142 INFO    83 of 111 START test not_null_mart_product_sales_category_key .................. [RUN]
+2026-12-10 16:40:50.242 INFO    83 of 111 PASS not_null_mart_product_sales_category_key ........................ [PASS in 0.10s]
+2026-12-10 16:40:50.245 INFO    84 of 111 START test not_null_mart_product_sales_delivered_freight_value ....... [RUN]
+2026-12-10 16:40:50.338 INFO    84 of 111 PASS not_null_mart_product_sales_delivered_freight_value ............. [PASS in 0.09s]
+2026-12-10 16:40:50.341 INFO    85 of 111 START test not_null_mart_product_sales_delivered_item_count .......... [RUN]
+2026-12-10 16:40:50.421 INFO    85 of 111 PASS not_null_mart_product_sales_delivered_item_count ................ [PASS in 0.08s]
+2026-12-10 16:40:50.424 INFO    86 of 111 START test not_null_mart_product_sales_delivered_item_value .......... [RUN]
+2026-12-10 16:40:50.502 INFO    86 of 111 PASS not_null_mart_product_sales_delivered_item_value ................ [PASS in 0.08s]
+2026-12-10 16:40:50.504 INFO    87 of 111 START test not_null_mart_product_sales_delivered_order_count ......... [RUN]
+2026-12-10 16:40:50.589 INFO    87 of 111 PASS not_null_mart_product_sales_delivered_order_count ............... [PASS in 0.08s]
+2026-12-10 16:40:50.592 INFO    88 of 111 START test not_null_mart_product_sales_distinct_product_count ........ [RUN]
+2026-12-10 16:40:50.663 INFO    88 of 111 PASS not_null_mart_product_sales_distinct_product_count .............. [PASS in 0.07s]
+2026-12-10 16:40:50.666 INFO    89 of 111 START test not_null_mart_product_sales_product_category_name_english . [RUN]
+2026-12-10 16:40:50.740 INFO    89 of 111 PASS not_null_mart_product_sales_product_category_name_english ....... [PASS in 0.07s]
+2026-12-10 16:40:50.746 INFO    90 of 111 START test not_null_mart_product_sales_rank_by_item_value ............ [RUN]
+2026-12-10 16:40:50.827 INFO    90 of 111 PASS not_null_mart_product_sales_rank_by_item_value .................. [PASS in 0.08s]
+2026-12-10 16:40:50.830 INFO    91 of 111 START test not_null_mart_product_sales_rank_by_items ................. [RUN]
+2026-12-10 16:40:50.922 INFO    91 of 111 PASS not_null_mart_product_sales_rank_by_items ....................... [PASS in 0.09s]
+2026-12-10 16:40:50.924 INFO    92 of 111 START test not_null_mart_product_sales_rank_by_orders ................ [RUN]
+2026-12-10 16:40:50.996 INFO    92 of 111 PASS not_null_mart_product_sales_rank_by_orders ...................... [PASS in 0.07s]
+2026-12-10 16:40:50.998 INFO    93 of 111 START test not_null_mart_seller_sales_active_seller_count ............ [RUN]
+2026-12-10 16:40:51.168 INFO    93 of 111 PASS not_null_mart_seller_sales_active_seller_count .................. [PASS in 0.17s]
+2026-12-10 16:40:51.172 INFO    94 of 111 START test not_null_mart_seller_sales_delivered_freight_value ........ [RUN]
+2026-12-10 16:40:51.292 INFO    94 of 111 PASS not_null_mart_seller_sales_delivered_freight_value .............. [PASS in 0.12s]
+2026-12-10 16:40:51.295 INFO    95 of 111 START test not_null_mart_seller_sales_delivered_item_count ........... [RUN]
+2026-12-10 16:40:51.371 INFO    95 of 111 PASS not_null_mart_seller_sales_delivered_item_count ................. [PASS in 0.08s]
+2026-12-10 16:40:51.374 INFO    96 of 111 START test not_null_mart_seller_sales_delivered_item_value ........... [RUN]
+2026-12-10 16:40:51.448 INFO    96 of 111 PASS not_null_mart_seller_sales_delivered_item_value ................. [PASS in 0.07s]
+2026-12-10 16:40:51.451 INFO    97 of 111 START test not_null_mart_seller_sales_delivered_order_count .......... [RUN]
+2026-12-10 16:40:51.529 INFO    97 of 111 PASS not_null_mart_seller_sales_delivered_order_count ................ [PASS in 0.08s]
+2026-12-10 16:40:51.533 INFO    98 of 111 START test not_null_mart_seller_sales_delivered_unique_customer_count  [RUN]
+2026-12-10 16:40:51.615 INFO    98 of 111 PASS not_null_mart_seller_sales_delivered_unique_customer_count ...... [PASS in 0.08s]
+2026-12-10 16:40:51.617 INFO    99 of 111 START test not_null_mart_seller_sales_is_top_10pct_seller ............ [RUN]
+2026-12-10 16:40:51.701 INFO    99 of 111 PASS not_null_mart_seller_sales_is_top_10pct_seller .................. [PASS in 0.08s]
+2026-12-10 16:40:51.704 INFO    100 of 111 START test not_null_mart_seller_sales_seller_city ................... [RUN]
+2026-12-10 16:40:51.787 INFO    100 of 111 PASS not_null_mart_seller_sales_seller_city ......................... [PASS in 0.08s]
+2026-12-10 16:40:51.789 INFO    101 of 111 START test not_null_mart_seller_sales_seller_id ..................... [RUN]
+2026-12-10 16:40:51.880 INFO    101 of 111 PASS not_null_mart_seller_sales_seller_id ........................... [PASS in 0.09s]
+2026-12-10 16:40:51.882 INFO    102 of 111 START test not_null_mart_seller_sales_seller_state .................. [RUN]
+2026-12-10 16:40:51.957 INFO    102 of 111 PASS not_null_mart_seller_sales_seller_state ........................ [PASS in 0.07s]
+2026-12-10 16:40:51.960 INFO    103 of 111 START test not_null_mart_seller_sales_seller_value_rank ............. [RUN]
+2026-12-10 16:40:52.055 INFO    103 of 111 PASS not_null_mart_seller_sales_seller_value_rank ................... [PASS in 0.09s]
+2026-12-10 16:40:52.058 INFO    104 of 111 START test unique_mart_customer_value_customer_unique_id ............ [RUN]
+2026-12-10 16:40:52.619 INFO    104 of 111 PASS unique_mart_customer_value_customer_unique_id .................. [PASS in 0.56s]
+2026-12-10 16:40:52.623 INFO    105 of 111 START test unique_mart_delivery_review_bucket_sort_order ............ [RUN]
+2026-12-10 16:40:52.904 INFO    105 of 111 PASS unique_mart_delivery_review_bucket_sort_order .................. [PASS in 0.28s]
+2026-12-10 16:40:52.907 INFO    106 of 111 START test unique_mart_delivery_review_delivery_delay_bucket ........ [RUN]
+2026-12-10 16:40:53.088 INFO    106 of 111 PASS unique_mart_delivery_review_delivery_delay_bucket .............. [PASS in 0.18s]
+2026-12-10 16:40:53.092 INFO    107 of 111 START test unique_mart_delivery_stages_delivery_timeliness .......... [RUN]
+2026-12-10 16:40:53.270 INFO    107 of 111 PASS unique_mart_delivery_stages_delivery_timeliness ................ [PASS in 0.18s]
+2026-12-10 16:40:53.272 INFO    108 of 111 START test unique_mart_orders_monthly_order_purchase_month .......... [RUN]
+2026-12-10 16:40:53.444 INFO    108 of 111 PASS unique_mart_orders_monthly_order_purchase_month ................ [PASS in 0.17s]
+2026-12-10 16:40:53.448 INFO    109 of 111 START test unique_mart_product_sales_category_key ................... [RUN]
+2026-12-10 16:40:53.626 INFO    109 of 111 PASS unique_mart_product_sales_category_key ......................... [PASS in 0.18s]
+2026-12-10 16:40:53.629 INFO    110 of 111 START test unique_mart_seller_sales_seller_id ....................... [RUN]
+2026-12-10 16:40:53.799 INFO    110 of 111 PASS unique_mart_seller_sales_seller_id ............................. [PASS in 0.17s]
+2026-12-10 16:40:53.802 INFO    111 of 111 START test unique_mart_seller_sales_seller_value_rank ............... [RUN]
+2026-12-10 16:40:54.017 INFO    111 of 111 PASS unique_mart_seller_sales_seller_value_rank ..................... [PASS in 0.21s]
+2026-12-10 16:40:54.375 INFO    Completed successfully
+2026-12-10 16:40:54.376 INFO    Done. PASS=111 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=111
+2026-12-10 16:40:56.761 INFO    Running with dbt=1.12.7
+2026-12-10 16:41:03.306 INFO    Found 31 models, 10 analyses, 305 data tests, 18 sources, 541 macros
+2026-12-10 16:41:04.337 INFO    1 of 1 START test assert_gold_marts_contract ................................... [RUN]
+2026-12-10 16:41:40.460 INFO    1 of 1 PASS assert_gold_marts_contract ......................................... [PASS in 36.12s]
+2026-12-10 16:41:40.977 INFO    Completed successfully
+2026-12-10 16:41:40.978 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 16:41:46.418 INFO    Audit gold marts [OK]: số dòng ứng viên {'mart_orders_monthly': 26, 'mart_orders_by_state': 613, 'mart_order_status': 109, 'mart_product_sales': 74, 'mart_category_share_monthly': 1424, 'mart_seller_sales': 3151, 'mart_customer_value': 195280, 'mart_delivery_performance': 613, 'mart_delivery_stages': 2, 'mart_delivery_review': 5, 'mart_payment_summary': 98}
+2026-12-10 16:41:46.420 INFO    Test đạt [gold marts] (112):
+  PASS accepted_values_mart_customer_value_customer_segment__one_time__repeat
+  PASS accepted_values_mart_delivery_review_delivery_delay_bucket__on_time__late_1_3d__late_4_7d__late_8_14d__late_over_14d
+  PASS accepted_values_mart_delivery_stages_delivery_timeliness__on_time__late
+  PASS assert_gold_marts_contract — fact/mart không trùng khóa, công thức giá trị đơn và các chỉ số M01–M40 khớp dữ liệu nguồn
+  PASS not_null_mart_category_share_monthly_category_item_share
+  PASS not_null_mart_category_share_monthly_category_key
+  PASS not_null_mart_category_share_monthly_delivered_item_count
+  PASS not_null_mart_category_share_monthly_delivered_item_value
+  PASS not_null_mart_category_share_monthly_delivered_order_count
+  PASS not_null_mart_category_share_monthly_order_purchase_month
+  PASS not_null_mart_category_share_monthly_order_purchase_quarter
+  PASS not_null_mart_category_share_monthly_product_category_name_english
+  PASS not_null_mart_customer_value_average_order_item_value
+  PASS not_null_mart_customer_value_customer_segment
+  PASS not_null_mart_customer_value_customer_state
+  PASS not_null_mart_customer_value_customer_unique_id
+  PASS not_null_mart_customer_value_delivered_freight_value
+  PASS not_null_mart_customer_value_delivered_item_value
+  PASS not_null_mart_customer_value_delivered_order_count
+  PASS not_null_mart_customer_value_first_order_timestamp
+  PASS not_null_mart_customer_value_is_repeat_customer
+  PASS not_null_mart_customer_value_last_order_timestamp
+  PASS not_null_mart_customer_value_repeat_customer_rate
+  PASS not_null_mart_customer_value_segment_avg_customer_value
+  PASS not_null_mart_customer_value_segment_avg_orders_per_customer
+  PASS not_null_mart_customer_value_segment_customer_count
+  PASS not_null_mart_delivery_performance_customer_state
+  PASS not_null_mart_delivery_performance_delivered_order_count
+  PASS not_null_mart_delivery_performance_evaluable_order_count
+  PASS not_null_mart_delivery_performance_late_order_count
+  PASS not_null_mart_delivery_performance_on_time_order_count
+  PASS not_null_mart_delivery_performance_order_purchase_month
+  PASS not_null_mart_delivery_performance_order_purchase_quarter
+  PASS not_null_mart_delivery_review_average_review_score
+  PASS not_null_mart_delivery_review_bucket_sort_order
+  PASS not_null_mart_delivery_review_delivery_delay_bucket
+  PASS not_null_mart_delivery_review_low_score_review_count
+  PASS not_null_mart_delivery_review_low_score_review_rate
+  PASS not_null_mart_delivery_review_reviewed_order_count
+  PASS not_null_mart_delivery_review_valid_review_count
+  PASS not_null_mart_delivery_stages_approved_stage_valid_count
+  PASS not_null_mart_delivery_stages_carrier_stage_valid_count
+  PASS not_null_mart_delivery_stages_delivery_stage_valid_count
+  PASS not_null_mart_delivery_stages_delivery_timeliness
+  PASS not_null_mart_delivery_stages_evaluable_order_count
+  PASS not_null_mart_delivery_stages_total_delivery_valid_count
+  PASS not_null_mart_order_status_month_total_orders
+  PASS not_null_mart_order_status_order_purchase_month
+  PASS not_null_mart_order_status_order_purchase_quarter
+  PASS not_null_mart_order_status_order_status
+  PASS not_null_mart_order_status_status_item_value
+  PASS not_null_mart_order_status_status_order_count
+  PASS not_null_mart_order_status_status_order_share
+  PASS not_null_mart_order_status_status_order_value
+  PASS not_null_mart_orders_by_state_average_order_item_value
+  PASS not_null_mart_orders_by_state_customer_state
+  PASS not_null_mart_orders_by_state_delivered_freight_value
+  PASS not_null_mart_orders_by_state_delivered_item_count
+  PASS not_null_mart_orders_by_state_delivered_item_value
+  PASS not_null_mart_orders_by_state_delivered_order_count
+  PASS not_null_mart_orders_by_state_delivered_order_value
+  PASS not_null_mart_orders_by_state_order_purchase_month
+  PASS not_null_mart_orders_by_state_order_purchase_quarter
+  PASS not_null_mart_orders_by_state_state_order_share
+  PASS not_null_mart_orders_monthly_average_order_item_value
+  PASS not_null_mart_orders_monthly_delivered_freight_value
+  PASS not_null_mart_orders_monthly_delivered_item_count
+  PASS not_null_mart_orders_monthly_delivered_item_value
+  PASS not_null_mart_orders_monthly_delivered_order_count
+  PASS not_null_mart_orders_monthly_delivered_order_value
+  PASS not_null_mart_orders_monthly_is_complete_month
+  PASS not_null_mart_orders_monthly_order_purchase_month
+  PASS not_null_mart_orders_monthly_order_purchase_quarter
+  PASS not_null_mart_payment_summary_delivered_payment_value
+  PASS not_null_mart_payment_summary_installment_payment_count
+  PASS not_null_mart_payment_summary_installment_payment_rate
+  PASS not_null_mart_payment_summary_order_count
+  PASS not_null_mart_payment_summary_order_purchase_month
+  PASS not_null_mart_payment_summary_order_purchase_quarter
+  PASS not_null_mart_payment_summary_payment_count
+  PASS not_null_mart_payment_summary_payment_type
+  PASS not_null_mart_payment_summary_payment_type_key
+  PASS not_null_mart_payment_summary_payment_value
+  PASS not_null_mart_product_sales_category_key
+  PASS not_null_mart_product_sales_delivered_freight_value
+  PASS not_null_mart_product_sales_delivered_item_count
+  PASS not_null_mart_product_sales_delivered_item_value
+  PASS not_null_mart_product_sales_delivered_order_count
+  PASS not_null_mart_product_sales_distinct_product_count
+  PASS not_null_mart_product_sales_product_category_name_english
+  PASS not_null_mart_product_sales_rank_by_item_value
+  PASS not_null_mart_product_sales_rank_by_items
+  PASS not_null_mart_product_sales_rank_by_orders
+  PASS not_null_mart_seller_sales_active_seller_count
+  PASS not_null_mart_seller_sales_delivered_freight_value
+  PASS not_null_mart_seller_sales_delivered_item_count
+  PASS not_null_mart_seller_sales_delivered_item_value
+  PASS not_null_mart_seller_sales_delivered_order_count
+  PASS not_null_mart_seller_sales_delivered_unique_customer_count
+  PASS not_null_mart_seller_sales_is_top_10pct_seller
+  PASS not_null_mart_seller_sales_seller_city
+  PASS not_null_mart_seller_sales_seller_id
+  PASS not_null_mart_seller_sales_seller_state
+  PASS not_null_mart_seller_sales_seller_value_rank
+  PASS unique_mart_customer_value_customer_unique_id
+  PASS unique_mart_delivery_review_bucket_sort_order
+  PASS unique_mart_delivery_review_delivery_delay_bucket
+  PASS unique_mart_delivery_stages_delivery_timeliness
+  PASS unique_mart_orders_monthly_order_purchase_month
+  PASS unique_mart_product_sales_category_key
+  PASS unique_mart_seller_sales_seller_id
+  PASS unique_mart_seller_sales_seller_value_rank
+2026-12-10 16:41:46.422 INFO    Done. Returned value was: {'run_id': '07b19ea6-4216-5439-970c-174247f15028', 'layer': 'gold', 'step': 'audit', 'table': 'marts', 'status': 'OK', 'error': None, 'checks': {'row_counts': {'mart_orders_monthly': 26, 'mart_orders_by_state': 613, 'mart_order_status': 109, 'mart_product_sales': 74, 'mart_category_share_monthly': 1424, 'mart_seller_sales': 3151, 'mart_customer_value': 195280, 'mart_delivery_performance': 613, 'mart_delivery_stages': 2, 'mart_delivery_review': 5, 'mart_payment_summary': 98}, 'warnings': {}, 'dbt_invocations': ['39e6a028-e102-4ff8-be76-9850ec90f377', '05bcff4b-526c-4548-896b-8c15be136cf3'], 'tests_total': 112, 'tests_passed': 112}, 'tests_passed': ['test.lakehouse.accepted_values_mart_customer_value_customer_segment__one_time__repeat.15a37bb490', 'test.lakehouse.accepted_values_mart_delivery_review_delivery_delay_bucket__on_time__late_1_3d__late_4_7d__late_8_14d__late_over_14d.4222792e5b', 'test.lakehouse.accepted_values_mart_delivery_stages_delivery_timeliness__on_time__late.ade8c9e779', 'test.lakehouse.assert_gold_marts_contract', 'test.lakehouse.not_null_mart_category_share_monthly_category_item_share.df34575d38', 'test.lakehouse.not_null_mart_category_share_monthly_category_key.895031e6ea', 'test.lakehouse.not_null_mart_category_share_monthly_delivered_item_count.4db77ce87d', 'test.lakehouse.not_null_mart_category_share_monthly_delivered_item_value.e481950e50', 'test.lakehouse.not_null_mart_category_share_monthly_delivered_order_count.56d10b8a1d', 'test.lakehouse.not_null_mart_category_share_monthly_order_purchase_month.93a57fb95b', 'test.lakehouse.not_null_mart_category_share_monthly_order_purchase_quarter.325cddec5e', 'test.lakehouse.not_null_mart_category_share_monthly_product_category_name_english.e0e7ee246a', 'test.lakehouse.not_null_mart_customer_value_average_order_item_value.b7a87818ef', 'test.lakehouse.not_null_mart_customer_value_customer_segment.93e4667d1e', 'test.lakehouse.not_null_mart_customer_value_customer_state.16670e4cb2', 'test.lakehouse.not_null_mart_customer_value_customer_unique_id.8d07d564fa', 'test.lakehouse.not_null_mart_customer_value_delivered_freight_value.26b91e345a', 'test.lakehouse.not_null_mart_customer_value_delivered_item_value.7bc27db9fd', 'test.lakehouse.not_null_mart_customer_value_delivered_order_count.487c3e8d0c', 'test.lakehouse.not_null_mart_customer_value_first_order_timestamp.ac24a40cd7', 'test.lakehouse.not_null_mart_customer_value_is_repeat_customer.a2fa9c6c9a', 'test.lakehouse.not_null_mart_customer_value_last_order_timestamp.71736e0aba', 'test.lakehouse.not_null_mart_customer_value_repeat_customer_rate.e341b0a0e1', 'test.lakehouse.not_null_mart_customer_value_segment_avg_customer_value.055708a783', 'test.lakehouse.not_null_mart_customer_value_segment_avg_orders_per_customer.210160c7a8', 'test.lakehouse.not_null_mart_customer_value_segment_customer_count.cd0140b1ae', 'test.lakehouse.not_null_mart_delivery_performance_customer_state.13d3d6e7cd', 'test.lakehouse.not_null_mart_delivery_performance_delivered_order_count.3e56d2dcc1', 'test.lakehouse.not_null_mart_delivery_performance_evaluable_order_count.75590024cc', 'test.lakehouse.not_null_mart_delivery_performance_late_order_count.5d1e79ffd2', 'test.lakehouse.not_null_mart_delivery_performance_on_time_order_count.04b86c5850', 'test.lakehouse.not_null_mart_delivery_performance_order_purchase_month.6869b0c73c', 'test.lakehouse.not_null_mart_delivery_performance_order_purchase_quarter.96cd1d6ac6', 'test.lakehouse.not_null_mart_delivery_review_average_review_score.a76353fb2a', 'test.lakehouse.not_null_mart_delivery_review_bucket_sort_order.3c3097ebd3', 'test.lakehouse.not_null_mart_delivery_review_delivery_delay_bucket.348d083df1', 'test.lakehouse.not_null_mart_delivery_review_low_score_review_count.f9ccc4a771', 'test.lakehouse.not_null_mart_delivery_review_low_score_review_rate.2638608a1f', 'test.lakehouse.not_null_mart_delivery_review_reviewed_order_count.480572f214', 'test.lakehouse.not_null_mart_delivery_review_valid_review_count.8a1b5941a7', 'test.lakehouse.not_null_mart_delivery_stages_approved_stage_valid_count.df7b75b792', 'test.lakehouse.not_null_mart_delivery_stages_carrier_stage_valid_count.50bd23bb8f', 'test.lakehouse.not_null_mart_delivery_stages_delivery_stage_valid_count.15e2087dda', 'test.lakehouse.not_null_mart_delivery_stages_delivery_timeliness.22393dc724', 'test.lakehouse.not_null_mart_delivery_stages_evaluable_order_count.f6db230d96', 'test.lakehouse.not_null_mart_delivery_stages_total_delivery_valid_count.153fb8eb55', 'test.lakehouse.not_null_mart_order_status_month_total_orders.d7a2eaebfe', 'test.lakehouse.not_null_mart_order_status_order_purchase_month.ed6a9851fd', 'test.lakehouse.not_null_mart_order_status_order_purchase_quarter.3424ec5cbd', 'test.lakehouse.not_null_mart_order_status_order_status.826cea5bed', 'test.lakehouse.not_null_mart_order_status_status_item_value.82160442d3', 'test.lakehouse.not_null_mart_order_status_status_order_count.5286b18e50', 'test.lakehouse.not_null_mart_order_status_status_order_share.f36e8eea42', 'test.lakehouse.not_null_mart_order_status_status_order_value.1ac3aea2d1', 'test.lakehouse.not_null_mart_orders_by_state_average_order_item_value.176d32b63e', 'test.lakehouse.not_null_mart_orders_by_state_customer_state.1a13c68c27', 'test.lakehouse.not_null_mart_orders_by_state_delivered_freight_value.38bbb24578', 'test.lakehouse.not_null_mart_orders_by_state_delivered_item_count.60a09bfc65', 'test.lakehouse.not_null_mart_orders_by_state_delivered_item_value.5db283d237', 'test.lakehouse.not_null_mart_orders_by_state_delivered_order_count.655a770c14', 'test.lakehouse.not_null_mart_orders_by_state_delivered_order_value.3eedbeee67', 'test.lakehouse.not_null_mart_orders_by_state_order_purchase_month.2e0e7f1749', 'test.lakehouse.not_null_mart_orders_by_state_order_purchase_quarter.c027211543', 'test.lakehouse.not_null_mart_orders_by_state_state_order_share.4a6ae259e3', 'test.lakehouse.not_null_mart_orders_monthly_average_order_item_value.ebc3879e9d', 'test.lakehouse.not_null_mart_orders_monthly_delivered_freight_value.b19f3da8b6', 'test.lakehouse.not_null_mart_orders_monthly_delivered_item_count.44f537fa2e', 'test.lakehouse.not_null_mart_orders_monthly_delivered_item_value.8ec61fa809', 'test.lakehouse.not_null_mart_orders_monthly_delivered_order_count.db3d2c82be', 'test.lakehouse.not_null_mart_orders_monthly_delivered_order_value.7e9c856d40', 'test.lakehouse.not_null_mart_orders_monthly_is_complete_month.6484ed450b', 'test.lakehouse.not_null_mart_orders_monthly_order_purchase_month.503bf67509', 'test.lakehouse.not_null_mart_orders_monthly_order_purchase_quarter.749b9d93f6', 'test.lakehouse.not_null_mart_payment_summary_delivered_payment_value.b2efa46f47', 'test.lakehouse.not_null_mart_payment_summary_installment_payment_count.1af8ecc2ed', 'test.lakehouse.not_null_mart_payment_summary_installment_payment_rate.e6a78c5691', 'test.lakehouse.not_null_mart_payment_summary_order_count.eab551053d', 'test.lakehouse.not_null_mart_payment_summary_order_purchase_month.81e7d9dcea', 'test.lakehouse.not_null_mart_payment_summary_order_purchase_quarter.8a243b299b', 'test.lakehouse.not_null_mart_payment_summary_payment_count.948a3077aa', 'test.lakehouse.not_null_mart_payment_summary_payment_type.6be9902c4c', 'test.lakehouse.not_null_mart_payment_summary_payment_type_key.6058c90a68', 'test.lakehouse.not_null_mart_payment_summary_payment_value.9b38b6a478', 'test.lakehouse.not_null_mart_product_sales_category_key.81b143a931', 'test.lakehouse.not_null_mart_product_sales_delivered_freight_value.f372e93773', 'test.lakehouse.not_null_mart_product_sales_delivered_item_count.2422aa7a0b', 'test.lakehouse.not_null_mart_product_sales_delivered_item_value.648abf71a2', 'test.lakehouse.not_null_mart_product_sales_delivered_order_count.56e4e64441', 'test.lakehouse.not_null_mart_product_sales_distinct_product_count.68f7dc6e98', 'test.lakehouse.not_null_mart_product_sales_product_category_name_english.c33b0ebbfd', 'test.lakehouse.not_null_mart_product_sales_rank_by_item_value.2a52ff09df', 'test.lakehouse.not_null_mart_product_sales_rank_by_items.02e34ea21a', 'test.lakehouse.not_null_mart_product_sales_rank_by_orders.15da95be77', 'test.lakehouse.not_null_mart_seller_sales_active_seller_count.289175b3b1', 'test.lakehouse.not_null_mart_seller_sales_delivered_freight_value.0c8fae216c', 'test.lakehouse.not_null_mart_seller_sales_delivered_item_count.0d8791d31e', 'test.lakehouse.not_null_mart_seller_sales_delivered_item_value.20c59b1ac3', 'test.lakehouse.not_null_mart_seller_sales_delivered_order_count.b7a9d4f1da', 'test.lakehouse.not_null_mart_seller_sales_delivered_unique_customer_count.4fee007373', 'test.lakehouse.not_null_mart_seller_sales_is_top_10pct_seller.612420b354', 'test.lakehouse.not_null_mart_seller_sales_seller_city.dd557774f1', 'test.lakehouse.not_null_mart_seller_sales_seller_id.bd0afe5633', 'test.lakehouse.not_null_mart_seller_sales_seller_state.51c5f2a3e5', 'test.lakehouse.not_null_mart_seller_sales_seller_value_rank.72b2c1e569', 'test.lakehouse.unique_mart_customer_value_customer_unique_id.77de9e63df', 'test.lakehouse.unique_mart_delivery_review_bucket_sort_order.a30f38d045', 'test.lakehouse.unique_mart_delivery_review_delivery_delay_bucket.8e65856991', 'test.lakehouse.unique_mart_delivery_stages_delivery_timeliness.63a0919198', 'test.lakehouse.unique_mart_orders_monthly_order_purchase_month.baece9bf24', 'test.lakehouse.unique_mart_product_sales_category_key.17d7ef1631', 'test.lakehouse.unique_mart_seller_sales_seller_id.f55c99b851', 'test.lakehouse.unique_mart_seller_sales_seller_value_rank.75a6a10820']}
+2026-12-10 16:41:46.425 INFO    ::group::Post Execute
+2026-12-10 16:41:46.428 INFO    Pushing xcom
+2026-12-10 16:41:46.572 INFO    ::endgroup::

@@ -1,0 +1,70 @@
+# ===== Secrets / cấu hình cục bộ (KHÔNG commit) =====
+.env
+.env.*
+!.env.example
+.runtime/
+LOCAL_DATA_PLATFORM_CONFIG_GUIDE.md
+LOCAL_PROJECT_RUNFLOW.md
+*.pem
+*.key
+.venv
+.venv-airflow
+# ===== Dữ liệu và kết quả chạy =====
+data/landing/*
+!data/landing/.gitkeep
+*.parquet
+# CSV Olist thật (nếu chép vào thư mục mặc định của loader)
+/tools/oracle/data/
+/data/raw/
+# Kết quả sinh ra của bộ tạo dữ liệu thử (reference.csv ~10 MB, SQL nạp/cleanup, manifest); tái tạo bằng tests/synthetic_olist/README.md
+/tests/synthetic_olist/work/
+# ===== Log của từng công cụ (tools/<tool>/logs/) =====
+tools/*/logs/*
+!tools/*/logs/.gitkeep
+
+# Database backup and restore artifacts. These may contain source or catalog data.
+/backups/
+
+# ===== dbt =====
+tools/dbt/target/
+tools/dbt/dbt_packages/
+tools/dbt/.user.yml
+
+# ===== Spark / Iceberg cục bộ =====
+spark-warehouse/
+metastore_db/
+derby.log
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# ===== Ghi chú .md bản local của Trường (không đẩy lên remote) =====
+/orchestrator/README.md
+/docs/local/
+
+# ===== IDE / OS =====
+.idea/
+.vscode/
+.claude/
+tstex_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+pyproject.toml
+.python-version
+# ===== uv =====
+/src/
+uv.lock
+.venv-*/
+
+# Dữ liệu/kịch bản test chạy tay, chỉ dùng trên máy local (không public). Chỉ test chạy một lệnh và lặp lại được mọi lúc
+# (vd tests/airflow, tests/oracle: unit test offline) mới commit.
+/tests/fixtures/olist_scenarios/
+/tests/local/
+tests/airflow/

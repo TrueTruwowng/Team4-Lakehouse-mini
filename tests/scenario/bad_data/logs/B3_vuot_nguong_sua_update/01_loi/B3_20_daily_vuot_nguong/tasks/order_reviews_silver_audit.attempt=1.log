@@ -1,0 +1,47 @@
+2026-12-10 08:23:59.491 INFO    ::group::Pre Execute
+2026-12-10 08:23:59.721 INFO    DAG bundles loaded: dags-folder
+2026-12-10 08:23:59.724 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 08:23:59.773 INFO    Worker startup parse complete
+2026-12-10 08:23:59.832 INFO    ::endgroup::
+2026-12-10 08:23:59.857 INFO    run_dbt.py silver audit --run-id 21b7d636-c559-53cd-be43-5fe5c2b6c5ce --table order_reviews
+2026-12-10 08:24:03.713 INFO    Running with dbt=1.12.7
+2026-12-10 08:24:10.727 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 08:24:11.821 INFO    1 of 7 START test not_null_order_reviews__batch_id ............................. [RUN]
+2026-12-10 08:24:11.963 INFO    1 of 7 PASS not_null_order_reviews__batch_id ................................... [PASS in 0.14s]
+2026-12-10 08:24:11.966 INFO    2 of 7 START test not_null_order_reviews__ingested_at .......................... [RUN]
+2026-12-10 08:24:12.071 INFO    2 of 7 PASS not_null_order_reviews__ingested_at ................................ [PASS in 0.10s]
+2026-12-10 08:24:12.073 INFO    3 of 7 START test not_null_order_reviews__source_scn ........................... [RUN]
+2026-12-10 08:24:12.403 INFO    3 of 7 PASS not_null_order_reviews__source_scn ................................. [PASS in 0.32s]
+2026-12-10 08:24:12.412 INFO    4 of 7 START test not_null_order_reviews_order_id .............................. [RUN]
+2026-12-10 08:24:12.500 INFO    4 of 7 PASS not_null_order_reviews_order_id .................................... [PASS in 0.09s]
+2026-12-10 08:24:12.503 INFO    5 of 7 START test not_null_order_reviews_review_creation_date .................. [RUN]
+2026-12-10 08:24:12.600 INFO    5 of 7 PASS not_null_order_reviews_review_creation_date ........................ [PASS in 0.10s]
+2026-12-10 08:24:12.602 INFO    6 of 7 START test not_null_order_reviews_review_id ............................. [RUN]
+2026-12-10 08:24:12.698 INFO    6 of 7 PASS not_null_order_reviews_review_id ................................... [PASS in 0.09s]
+2026-12-10 08:24:12.703 INFO    7 of 7 START test not_null_order_reviews_review_score .......................... [RUN]
+2026-12-10 08:24:12.797 INFO    7 of 7 PASS not_null_order_reviews_review_score ................................ [PASS in 0.09s]
+2026-12-10 08:24:13.015 INFO    Completed successfully
+2026-12-10 08:24:13.016 INFO    Done. PASS=7 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=7
+2026-12-10 08:24:15.558 INFO    Running with dbt=1.12.7
+2026-12-10 08:24:21.705 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 08:24:23.023 INFO    1 of 2 START test assert_silver_full_contract .................................. [RUN]
+2026-12-10 08:24:38.653 INFO    1 of 2 PASS assert_silver_full_contract ........................................ [PASS in 15.63s]
+2026-12-10 08:24:38.655 INFO    2 of 2 START test assert_silver_quarantine_contract ............................ [RUN]
+2026-12-10 08:24:42.607 INFO    2 of 2 PASS assert_silver_quarantine_contract .................................. [PASS in 3.95s]
+2026-12-10 08:24:42.923 INFO    Completed successfully
+2026-12-10 08:24:42.924 INFO    Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+2026-12-10 08:24:45.594 INFO    Audit silver order_reviews [OK]: đầu vào=1, chấp nhận=1, cách ly=0 (mới=0), ngưỡng dừng=1000, số dòng ứng viên=213453
+2026-12-10 08:24:45.598 INFO    Test đạt [silver order_reviews] (9):
+  PASS assert_silver_full_contract — ứng viên khớp đúng tập kỳ vọng (payload_or_lineage), không trùng khóa chính (duplicate_pk), không lỗi cấu trúc (structural_invalid), không còn dòng mang mã lỗi trên Silver (row_quality_leak)
+  PASS assert_silver_quarantine_contract — quarantine khớp đúng tập dòng lỗi kỳ vọng (quarantine_payload_or_lineage), không trùng đầu vào, bảo toàn số dòng đầu vào = chấp nhận + cách ly, chưa vượt ngưỡng dừng (conservation_or_threshold)
+  PASS not_null_order_reviews__batch_id
+  PASS not_null_order_reviews__ingested_at
+  PASS not_null_order_reviews__source_scn
+  PASS not_null_order_reviews_order_id
+  PASS not_null_order_reviews_review_creation_date
+  PASS not_null_order_reviews_review_id
+  PASS not_null_order_reviews_review_score
+2026-12-10 08:24:45.622 INFO    Done. Returned value was: {'run_id': '21b7d636-c559-53cd-be43-5fe5c2b6c5ce', 'layer': 'silver', 'step': 'audit', 'table': 'order_reviews', 'status': 'OK', 'error': None, 'candidate_snapshot': '6065880803830520416', 'checks': {'row_count': 213453, 'input_count': 1, 'accepted_count': 1, 'rejected_count': 0, 'new_rejected_count': 0, 'previously_accepted_dead_count': 0, 'threshold_rows': 1000, 'tier': 'fact', 'rejected_by_reason': {}, 'warnings': {}, 'dbt_invocations': ['a46459c4-4ec2-4dcd-952e-6a1fcf030e9f', 'b0a1460f-3736-432b-a2f5-1a2a0085e685'], 'tests_total': 9, 'tests_passed': 9}, 'tests_passed': ['test.lakehouse.assert_silver_full_contract', 'test.lakehouse.assert_silver_quarantine_contract', 'test.lakehouse.not_null_order_reviews__batch_id.63f62350b6', 'test.lakehouse.not_null_order_reviews__ingested_at.ea1191e70e', 'test.lakehouse.not_null_order_reviews__source_scn.d04824e7e8', 'test.lakehouse.not_null_order_reviews_order_id.764bd739bc', 'test.lakehouse.not_null_order_reviews_review_creation_date.a8a7fb294b', 'test.lakehouse.not_null_order_reviews_review_id.679caf612d', 'test.lakehouse.not_null_order_reviews_review_score.1b90694e9e']}
+2026-12-10 08:24:45.625 INFO    ::group::Post Execute
+2026-12-10 08:24:45.628 INFO    Pushing xcom
+2026-12-10 08:24:45.756 INFO    ::endgroup::

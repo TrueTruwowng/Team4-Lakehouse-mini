@@ -1,0 +1,26 @@
+# Hive OpenSession requires set: overlays for Spark session parameters.
+# dbt-spark kết nối Spark Thrift Server. Catalog mặc định của Spark là `iceberg` (spark-defaults.conf),
+# nên schema `silver` ở đây tương ứng iceberg.silver — cùng bảng mà Trino đọc.
+lakehouse:
+  target: dev
+  outputs:
+    dev: &dev
+      type: spark
+      method: thrift
+      host: "{{ env_var('SPARK_THRIFT_HOST', 'spark-thrift-1') }}"
+      port: "{{ env_var('SPARK_THRIFT_PORT', '10000') | as_number }}"
+      schema: silver
+      threads: 1
+      connect_retries: 3
+      connect_timeout: 10
+      poll_interval: 1
+      server_side_parameters:
+        set:spark.sql.ansi.enabled: "true"
+        set:spark.sql.session.timeZone: UTC
+    wap:
+      <<: *dev
+      server_side_parameters:
+        set:spark.sql.ansi.enabled: "true"
+        set:spark.sql.session.timeZone: UTC
+        set:spark.sql.sources.partitionOverwriteMode: STATIC
+        set:spark.wap.branch: "{{ env_var('DBT_WAP_BRANCH') }}"

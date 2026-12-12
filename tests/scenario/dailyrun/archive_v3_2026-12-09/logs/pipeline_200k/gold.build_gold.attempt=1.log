@@ -1,0 +1,53 @@
+2026-12-09 08:38:05.445 INFO    ::group::Pre Execute
+2026-12-09 08:38:05.859 INFO    DAG bundles loaded: dags-folder
+2026-12-09 08:38:05.861 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 08:38:05.900 INFO    Worker startup parse complete
+2026-12-09 08:38:05.948 INFO    ::endgroup::
+2026-12-09 08:38:05.949 INFO    Launcher: run_silver.py status
+2026-12-09 08:38:06.692 INFO    Launcher: run_gold.py status
+2026-12-09 08:38:07.378 INFO    Gold action: full 
+2026-12-09 08:38:07.378 INFO    Launcher: run_gold.py full
+2026-12-09 08:38:08.179 INFO    {"at": "2026-12-09T08:38:08.177481+00:00", "job": "olist_gold_full", "event": "FULL_STARTED", "gold_run_id": "159af9f0-3a22-4c1c-bc7b-116b98370737", "silver_run_id": "dc29d67b-21bf-4664-92a0-a122699ff1b0", "source_scn": "20211827", "retry_of": null}
+2026-12-09 08:38:17.138 INFO    Gold input: product_category_name_translation, live=71
+2026-12-09 08:38:18.635 INFO    Gold input: customers, live=308277
+2026-12-09 08:38:18.948 INFO    Gold input: sellers, live=3151
+2026-12-09 08:38:19.210 INFO    Gold input: products, live=33259
+2026-12-09 08:38:20.247 INFO    Gold input: orders, live=308277
+2026-12-09 08:38:21.539 INFO    Gold input: order_items, live=406537
+2026-12-09 08:38:22.484 INFO    Gold input: order_payments, live=329361
+2026-12-09 08:38:23.584 INFO    Gold input: order_reviews, live=213452
+2026-12-09 08:39:51.198 INFO    1 of 1 START hook: lakehouse.on-run-start.0 .................................... [RUN]
+2026-12-09 08:39:51.331 INFO    1 of 1 OK hook: lakehouse.on-run-start.0 ....................................... [OK in 0.16s]
+2026-12-09 08:40:12.070 INFO    1 of 8 START sql table model gold.dim_customers ................................ [RUN]
+2026-12-09 08:40:36.603 INFO    1 of 8 OK created sql table model gold.dim_customers ........................... [OK in 24.53s]
+2026-12-09 08:40:36.606 INFO    2 of 8 START sql table model gold.dim_date ..................................... [RUN]
+2026-12-09 08:40:58.793 INFO    2 of 8 OK created sql table model gold.dim_date ................................ [OK in 22.18s]
+2026-12-09 08:40:58.794 INFO    3 of 8 START sql table model gold.dim_products ................................. [RUN]
+2026-12-09 08:41:20.523 INFO    3 of 8 OK created sql table model gold.dim_products ............................ [OK in 21.73s]
+2026-12-09 08:41:20.527 INFO    4 of 8 START sql table model gold.dim_sellers .................................. [RUN]
+2026-12-09 08:41:41.859 INFO    4 of 8 OK created sql table model gold.dim_sellers ............................. [OK in 21.33s]
+2026-12-09 08:41:41.861 INFO    5 of 8 START sql table model gold.fact_orders .................................. [RUN]
+2026-12-09 08:42:22.610 INFO    5 of 8 OK created sql table model gold.fact_orders ............................. [OK in 40.75s]
+2026-12-09 08:42:22.630 INFO    6 of 8 START sql table model gold.fact_order_items ............................. [RUN]
+2026-12-09 08:42:54.202 INFO    6 of 8 OK created sql table model gold.fact_order_items ........................ [OK in 31.58s]
+2026-12-09 08:42:54.206 INFO    7 of 8 START sql table model gold.fact_order_payments .......................... [RUN]
+2026-12-09 08:43:24.956 INFO    7 of 8 OK created sql table model gold.fact_order_payments ..................... [OK in 30.75s]
+2026-12-09 08:43:24.959 INFO    8 of 8 START sql table model gold.fact_order_reviews ........................... [RUN]
+2026-12-09 08:43:49.428 INFO    8 of 8 OK created sql table model gold.fact_order_reviews ...................... [OK in 24.47s]
+2026-12-09 08:43:50.058 INFO    Completed successfully
+2026-12-09 08:43:50.093 INFO    Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9
+2026-12-09 08:45:02.075 INFO    1 of 1 START hook: lakehouse.on-run-start.0 .................................... [RUN]
+2026-12-09 08:45:02.262 INFO    1 of 1 OK hook: lakehouse.on-run-start.0 ....................................... [OK in 0.23s]
+2026-12-09 08:45:23.042 INFO    1 of 2 START test assert_gold_kpi_contract ..................................... [RUN]
+2026-12-09 08:46:44.347 INFO    1 of 2 PASS assert_gold_kpi_contract ........................................... [PASS in 81.29s]
+2026-12-09 08:46:44.353 INFO    2 of 2 START test assert_gold_star_contract .................................... [RUN]
+2026-12-09 08:47:25.126 INFO    2 of 2 PASS assert_gold_star_contract .......................................... [PASS in 40.77s]
+2026-12-09 08:47:25.365 INFO    Completed successfully
+2026-12-09 08:47:25.368 INFO    Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=3
+2026-12-09 08:48:11.663 INFO    {"at": "2026-12-09T08:48:11.656712+00:00", "job": "olist_gold_full", "event": "RUNTIME_LOG", "path": "/opt/lakehouse-repo/tools/dbt/logs/gold/159af9f0-3a22-4c1c-bc7b-116b98370737.log"}
+2026-12-09 08:48:11.839 INFO    {"at": "2026-12-09T08:48:11.838737+00:00", "job": "olist_gold_full", "event": "FULL_SUCCEEDED", "gold_run_id": "159af9f0-3a22-4c1c-bc7b-116b98370737", "silver_run_id": "dc29d67b-21bf-4664-92a0-a122699ff1b0", "source_scn": "20211827"}
+2026-12-09 08:48:12.568 INFO    GOLD OK: {'status': 'SUCCEEDED', 'gold_run_id': '159af9f0-3a22-4c1c-bc7b-116b98370737', 'silver_run_id': 'dc29d67b-21bf-4664-92a0-a122699ff1b0', 'source_scn': '20211827'} (full)
+2026-12-09 08:48:12.610 INFO    Done. Returned value was: {'status': 'SUCCEEDED', 'gold_run_id': '159af9f0-3a22-4c1c-bc7b-116b98370737', 'silver_run_id': 'dc29d67b-21bf-4664-92a0-a122699ff1b0', 'source_scn': '20211827'}
+2026-12-09 08:48:12.635 INFO    ::group::Post Execute
+2026-12-09 08:48:12.681 INFO    Pushing xcom
+2026-12-09 08:48:13.222 INFO    ::endgroup::

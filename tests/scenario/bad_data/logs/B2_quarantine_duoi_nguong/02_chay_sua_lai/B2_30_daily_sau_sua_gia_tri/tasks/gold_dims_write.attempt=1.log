@@ -1,0 +1,38 @@
+2026-12-10 07:51:43.808 INFO    ::group::Pre Execute
+2026-12-10 07:51:44.002 INFO    DAG bundles loaded: dags-folder
+2026-12-10 07:51:44.005 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 07:51:44.056 INFO    Worker startup parse complete
+2026-12-10 07:51:44.104 INFO    ::endgroup::
+2026-12-10 07:51:44.129 INFO    run_dbt.py gold write --run-id ae9c7715-d935-53e4-b392-14c5fac96ca4 --tier dims
+2026-12-10 07:51:47.008 INFO    [STEP] Gold write (dims): dựng 7 model (dim_category, dim_customer, dim_date, dim_order_status, dim_payment_type, dim_product, dim_seller) lên nhánh wap_gold_ae9c7715d93553e4b39214c5fac96ca4 (target=wap)
+2026-12-10 07:51:50.600 INFO    Running with dbt=1.12.7
+2026-12-10 07:51:57.027 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 07:51:58.405 INFO    1 of 7 START sql incremental model gold.dim_category ........................... [RUN]
+2026-12-10 07:51:59.767 INFO    1 of 7 OK created sql incremental model gold.dim_category ...................... [OK in 1.36s]
+2026-12-10 07:51:59.769 INFO    2 of 7 START sql incremental model gold.dim_customer ........................... [RUN]
+2026-12-10 07:52:02.229 INFO    2 of 7 OK created sql incremental model gold.dim_customer ...................... [OK in 2.46s]
+2026-12-10 07:52:02.233 INFO    3 of 7 START sql incremental model gold.dim_date ............................... [RUN]
+2026-12-10 07:52:04.896 INFO    3 of 7 OK created sql incremental model gold.dim_date .......................... [OK in 2.66s]
+2026-12-10 07:52:04.899 INFO    4 of 7 START sql incremental model gold.dim_order_status ....................... [RUN]
+2026-12-10 07:52:06.055 INFO    4 of 7 OK created sql incremental model gold.dim_order_status .................. [OK in 1.15s]
+2026-12-10 07:52:06.058 INFO    5 of 7 START sql incremental model gold.dim_payment_type ....................... [RUN]
+2026-12-10 07:52:07.115 INFO    5 of 7 OK created sql incremental model gold.dim_payment_type .................. [OK in 1.06s]
+2026-12-10 07:52:07.118 INFO    6 of 7 START sql incremental model gold.dim_seller ............................. [RUN]
+2026-12-10 07:52:07.693 INFO    6 of 7 OK created sql incremental model gold.dim_seller ........................ [OK in 0.57s]
+2026-12-10 07:52:07.696 INFO    7 of 7 START sql incremental model gold.dim_product ............................ [RUN]
+2026-12-10 07:52:08.709 INFO    7 of 7 OK created sql incremental model gold.dim_product ....................... [OK in 1.01s]
+2026-12-10 07:52:09.002 INFO    Completed successfully
+2026-12-10 07:52:09.003 INFO    Done. PASS=7 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=7
+2026-12-10 07:52:12.115 INFO    Write gold dims [OK]: dựng 7 model lên nhánh wap_gold_ae9c7715d93553e4b39214c5fac96ca4, snapshot ứng viên:
+    iceberg.gold.dim_category: snapshot=4760409739006362329 (74 dòng)
+    iceberg.gold.dim_customer: snapshot=1885073805213135007 (308,279 dòng)
+    iceberg.gold.dim_date: snapshot=6376522904317108246 (3,772 dòng)
+    iceberg.gold.dim_order_status: snapshot=4405623787420276504 (9 dòng)
+    iceberg.gold.dim_payment_type: snapshot=5738800563201692772 (6 dòng)
+    iceberg.gold.dim_product: snapshot=3111220677888537166 (33,259 dòng)
+    iceberg.gold.dim_seller: snapshot=2027907760430701330 (3,151 dòng)
+  Lưu vết: log=tools/dbt/logs/gold/ae9c7715-d935-53e4-b392-14c5fac96ca4.log | state=tools/dbt/logs/runs/state.json
+2026-12-10 07:52:12.115 INFO    Done. Returned value was: {'run_id': 'ae9c7715-d935-53e4-b392-14c5fac96ca4', 'layer': 'gold', 'step': 'write', 'table': 'dims', 'status': 'OK', 'error': None, 'previous_snapshots': {'dim_category': '3686230358349793679', 'dim_customer': '6869141101844870587', 'dim_date': '1891356838714987483', 'dim_order_status': '1684639585230661352', 'dim_payment_type': '9021066910488539286', 'dim_product': '6300682692720563970', 'dim_seller': '5009050675812622931'}, 'candidate_snapshots': {'dim_category': '4760409739006362329', 'dim_customer': '1885073805213135007', 'dim_date': '6376522904317108246', 'dim_order_status': '4405623787420276504', 'dim_payment_type': '5738800563201692772', 'dim_product': '3111220677888537166', 'dim_seller': '2027907760430701330'}, 'row_counts': {'dim_category': 74, 'dim_customer': 308279, 'dim_date': 3772, 'dim_order_status': 9, 'dim_payment_type': 6, 'dim_product': 33259, 'dim_seller': 3151}, 'log_file': 'tools/dbt/logs/gold/ae9c7715-d935-53e4-b392-14c5fac96ca4.log', 'state_file': 'tools/dbt/logs/runs/state.json'}
+2026-12-10 07:52:12.115 INFO    ::group::Post Execute
+2026-12-10 07:52:12.116 INFO    Pushing xcom
+2026-12-10 07:52:12.170 INFO    ::endgroup::

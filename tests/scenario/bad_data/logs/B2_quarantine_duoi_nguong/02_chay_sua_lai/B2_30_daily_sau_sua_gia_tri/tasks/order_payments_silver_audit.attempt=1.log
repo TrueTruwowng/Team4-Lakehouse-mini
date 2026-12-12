@@ -1,0 +1,50 @@
+2026-12-10 07:49:01.316 INFO    ::group::Pre Execute
+2026-12-10 07:49:01.500 INFO    DAG bundles loaded: dags-folder
+2026-12-10 07:49:01.503 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 07:49:01.571 INFO    Worker startup parse complete
+2026-12-10 07:49:02.544 INFO    ::endgroup::
+2026-12-10 07:49:02.578 INFO    run_dbt.py silver audit --run-id ae9c7715-d935-53e4-b392-14c5fac96ca4 --table order_payments
+2026-12-10 07:49:07.079 INFO    Running with dbt=1.12.7
+2026-12-10 07:49:13.795 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 07:49:15.256 INFO    1 of 8 START test not_null_order_payments__batch_id ............................ [RUN]
+2026-12-10 07:49:15.451 INFO    1 of 8 PASS not_null_order_payments__batch_id .................................. [PASS in 0.19s]
+2026-12-10 07:49:15.454 INFO    2 of 8 START test not_null_order_payments__ingested_at ......................... [RUN]
+2026-12-10 07:49:15.652 INFO    2 of 8 PASS not_null_order_payments__ingested_at ............................... [PASS in 0.20s]
+2026-12-10 07:49:15.655 INFO    3 of 8 START test not_null_order_payments__source_scn .......................... [RUN]
+2026-12-10 07:49:15.756 INFO    3 of 8 PASS not_null_order_payments__source_scn ................................ [PASS in 0.10s]
+2026-12-10 07:49:15.758 INFO    4 of 8 START test not_null_order_payments_order_id ............................. [RUN]
+2026-12-10 07:49:15.884 INFO    4 of 8 PASS not_null_order_payments_order_id ................................... [PASS in 0.12s]
+2026-12-10 07:49:15.888 INFO    5 of 8 START test not_null_order_payments_payment_installments ................. [RUN]
+2026-12-10 07:49:16.097 INFO    5 of 8 PASS not_null_order_payments_payment_installments ....................... [PASS in 0.21s]
+2026-12-10 07:49:16.102 INFO    6 of 8 START test not_null_order_payments_payment_sequential ................... [RUN]
+2026-12-10 07:49:16.231 INFO    6 of 8 PASS not_null_order_payments_payment_sequential ......................... [PASS in 0.13s]
+2026-12-10 07:49:16.234 INFO    7 of 8 START test not_null_order_payments_payment_type ......................... [RUN]
+2026-12-10 07:49:16.450 INFO    7 of 8 PASS not_null_order_payments_payment_type ............................... [PASS in 0.22s]
+2026-12-10 07:49:16.453 INFO    8 of 8 START test not_null_order_payments_payment_value ........................ [RUN]
+2026-12-10 07:49:16.643 INFO    8 of 8 PASS not_null_order_payments_payment_value .............................. [PASS in 0.19s]
+2026-12-10 07:49:16.881 INFO    Completed successfully
+2026-12-10 07:49:16.882 INFO    Done. PASS=8 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=8
+2026-12-10 07:49:19.852 INFO    Running with dbt=1.12.7
+2026-12-10 07:49:25.985 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 07:49:27.409 INFO    1 of 2 START test assert_silver_full_contract .................................. [RUN]
+2026-12-10 07:49:47.923 INFO    1 of 2 PASS assert_silver_full_contract ........................................ [PASS in 20.51s]
+2026-12-10 07:49:47.925 INFO    2 of 2 START test assert_silver_quarantine_contract ............................ [RUN]
+2026-12-10 07:49:51.918 INFO    2 of 2 PASS assert_silver_quarantine_contract .................................. [PASS in 3.99s]
+2026-12-10 07:49:52.295 INFO    Completed successfully
+2026-12-10 07:49:52.296 INFO    Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+2026-12-10 07:49:55.988 INFO    Audit silver order_payments [OK]: đầu vào=1, chấp nhận=1, cách ly=0 (mới=0), ngưỡng dừng=1000, số dòng ứng viên=329362
+2026-12-10 07:49:55.989 INFO    Test đạt [silver order_payments] (10):
+  PASS assert_silver_full_contract — ứng viên khớp đúng tập kỳ vọng (payload_or_lineage), không trùng khóa chính (duplicate_pk), không lỗi cấu trúc (structural_invalid), không còn dòng mang mã lỗi trên Silver (row_quality_leak)
+  PASS assert_silver_quarantine_contract — quarantine khớp đúng tập dòng lỗi kỳ vọng (quarantine_payload_or_lineage), không trùng đầu vào, bảo toàn số dòng đầu vào = chấp nhận + cách ly, chưa vượt ngưỡng dừng (conservation_or_threshold)
+  PASS not_null_order_payments__batch_id
+  PASS not_null_order_payments__ingested_at
+  PASS not_null_order_payments__source_scn
+  PASS not_null_order_payments_order_id
+  PASS not_null_order_payments_payment_installments
+  PASS not_null_order_payments_payment_sequential
+  PASS not_null_order_payments_payment_type
+  PASS not_null_order_payments_payment_value
+2026-12-10 07:49:55.997 INFO    Done. Returned value was: {'run_id': 'ae9c7715-d935-53e4-b392-14c5fac96ca4', 'layer': 'silver', 'step': 'audit', 'table': 'order_payments', 'status': 'OK', 'error': None, 'candidate_snapshot': '2966889546852035736', 'checks': {'row_count': 329362, 'input_count': 1, 'accepted_count': 1, 'rejected_count': 0, 'new_rejected_count': 0, 'previously_accepted_dead_count': 0, 'threshold_rows': 1000, 'tier': 'fact', 'rejected_by_reason': {}, 'warnings': {}, 'dbt_invocations': ['1fc6cfeb-7e09-4294-93f4-4b34314c41b1', 'bca46c1d-f20f-41e1-a55b-29c0a8bd2861'], 'tests_total': 10, 'tests_passed': 10}, 'tests_passed': ['test.lakehouse.assert_silver_full_contract', 'test.lakehouse.assert_silver_quarantine_contract', 'test.lakehouse.not_null_order_payments__batch_id.7e9d391ba3', 'test.lakehouse.not_null_order_payments__ingested_at.a83e03eea8', 'test.lakehouse.not_null_order_payments__source_scn.69b1cb9a3d', 'test.lakehouse.not_null_order_payments_order_id.1d758e70c8', 'test.lakehouse.not_null_order_payments_payment_installments.967685a94c', 'test.lakehouse.not_null_order_payments_payment_sequential.e83b7d4c09', 'test.lakehouse.not_null_order_payments_payment_type.155e1990cd', 'test.lakehouse.not_null_order_payments_payment_value.a3c10cbac6']}
+2026-12-10 07:49:55.997 INFO    ::group::Post Execute
+2026-12-10 07:49:55.997 INFO    Pushing xcom
+2026-12-10 07:49:56.106 INFO    ::endgroup::

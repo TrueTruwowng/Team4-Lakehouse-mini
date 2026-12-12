@@ -1,0 +1,93 @@
+# Where alerts are sent and how the message looks. Default contact point = Discord (no SMTP needed).
+# The webhook URL is a secret: it comes from the DISCORD_WEBHOOK_URL variable in .env (see .env.example), never from this file.
+# Create it in Discord: channel settings -> Integrations -> Webhooks -> New Webhook -> Copy Webhook URL.
+# Until a real URL is set, docker-compose.yml passes a placeholder so Grafana still starts; sending then fails (see Grafana log).
+# Grafana reads this file at start-up only: after editing run `docker compose restart grafana`
+# (`docker compose up -d grafana` when .env changed).
+apiVersion: 1
+
+# Message layout. Each alert is rendered as: severity + summary, what happened, where (job/task/error), the cause, what to do.
+# Text comes from the rule annotations (summary, description, action) and labels in lakehouse-rules.yml.
+# No `$variables` here on purpose: Grafana expands `$NAME` in provisioning files like environment variables.
+templates:
+  - orgId: 1
+    name: lakehouse
+    template: |
+      {{ define "lakehouse.title" -}}
+      {{ if .Alerts.Firing }}FIRING {{ len .Alerts.Firing }}{{ end }}{{ if and .Alerts.Firing .Alerts.Resolved }} | {{ end }}{{ if .Alerts.Resolved }}RESOLVED {{ len .Alerts.Resolved }}{{ end }} - {{ .CommonLabels.alertname }}
+      {{- end }}
+
+      {{ define "lakehouse.firing" -}}
+      {{ if eq .Labels.severity "critical" }}**CRITICAL**{{ else }}**WARNING**{{ end }} `{{ .Labels.alert_code }}`{{ if .Labels.error_code }} / `{{ .Labels.error_code }}`{{ end }} - {{ .Annotations.summary }}
+      **Thời điểm:** {{ .StartsAt.Local.Format "2006-01-02 15:04:05" }} (GMT+7)
+      {{ if .Labels.run_id }}**Run ID (UUID):** `{{ .Labels.run_id }}`
+      {{ end }}{{ if .Labels.airflow_run_id }}**Airflow DAG Run:** `{{ .Labels.airflow_run_id }}`
+      {{ end }}{{ if or .Labels.job .Labels.layer .Labels.table }}**Vị trí:** {{ if .Labels.job }}{{ .Labels.job }}{{ end }}{{ if .Labels.task_id }} / task `{{ .Labels.task_id }}`{{ end }}{{ if .Labels.layer }} | layer `{{ .Labels.layer }}`{{ end }}{{ if .Labels.table }} | bảng `{{ .Labels.table }}`{{ end }}
+      {{ end }}{{ if .Labels.error_code }}**Mã lỗi:** `{{ .Labels.error_code }}`{{ if .Labels.category }} (loại: {{ .Labels.category }}){{ end }}
+      {{ end }}{{ if .Labels.error_message }}**Chi tiết lỗi:** {{ .Labels.error_message }}
+      {{ end }}**Diễn biến:** {{ .Annotations.description }}
+      {{ if .Annotations.action }}**Cách xử lý:** {{ .Annotations.action }}
+      {{ end }}**Runbook:** `docs/runbook.md` — mã cảnh báo `{{ .Labels.alert_code }}` (mục 4){{ if .Labels.error_code }}, mã lỗi `{{ .Labels.error_code }}` (mục 6 & 7){{ end }}
+      **Mở nhanh:** Grafana `Olist Pipeline` | Airflow DAG `olist_recovery`
+      {{ end }}
+
+      {{ define "lakehouse.resolved" -}}
+      **RESOLVED** `{{ .Labels.alert_code }}`{{ if .Labels.error_code }} / `{{ .Labels.error_code }}`{{ end }} - {{ .Annotations.summary }}
+      **Thời gian:** {{ .StartsAt.Local.Format "2006-01-02 15:04:05" }} → {{ .EndsAt.Local.Format "2006-01-02 15:04:05" }} (GMT+7)
+      {{ if .Labels.run_id }}**Run ID (UUID):** `{{ .Labels.run_id }}`
+      {{ end }}{{ if .Labels.airflow_run_id }}**Airflow DAG Run:** `{{ .Labels.airflow_run_id }}`
+      {{ end }}{{ if or .Labels.job .Labels.layer .Labels.table }}**Vị trí:** {{ if .Labels.job }}{{ .Labels.job }}{{ end }}{{ if .Labels.task_id }} / task `{{ .Labels.task_id }}`{{ end }}{{ if .Labels.layer }} | layer `{{ .Labels.layer }}`{{ end }}{{ if .Labels.table }} | bảng `{{ .Labels.table }}`{{ end }}
+      {{ end }}{{ end }}
+
+      {{ define "lakehouse.message" -}}
+      {{ range .Alerts.Firing }}{{ template "lakehouse.firing" . }}
+      {{ end }}{{ range .Alerts.Resolved }}{{ template "lakehouse.resolved" . }}
+      {{ end }}
+      {{- end }}
+
+contactPoints:
+  - orgId: 1
+    name: discord
+    receivers:
+      - uid: discord-default
+        type: discord
+        settings:
+          url: ${DISCORD_WEBHOOK_URL}
+          use_discord_username: false
+          title: '{{ template "lakehouse.title" . }}'
+          message: '{{ template "lakehouse.message" . }}'
+        disableResolveMessage: false
+
+# Notification policy (root): every alert goes to Discord, grouped by folder and alert name.
+# Timing: a group is sent once after group_wait; while it stays firing Grafana repeats it only every repeat_interval
+# (default 4 h, which looked like the same failure being reported again and again); a new alert joining the group is sent
+# after group_interval; a resolved alert sends one RESOLVED message. Set repeat_interval higher for fewer reminders.
+# Routing by severity: only `critical` alerts are sent to Discord. Everything else (warning: memory near limit, CPU, ...)
+# stays visible in Grafana (Alerting > Alert rules) but is not sent, because its route is muted all day by the timing below.
+# To route some alerts elsewhere later (for example owner = platform to another channel), add more `routes`.
+muteTimes:
+  - orgId: 1
+    name: grafana-ui-only
+    time_intervals:
+      - times:
+          - start_time: '00:00'
+            end_time: '24:00'
+
+policies:
+  - orgId: 1
+    receiver: discord
+    group_by: [grafana_folder, alertname]
+    group_wait: 30s
+    group_interval: 5m
+    repeat_interval: 168h
+    routes:
+      # Rules labelled reminder=hourly (batch failed after retries, batch overdue) repeat every hour while still firing.
+      # Grafana has no "stop after N reminders": they repeat until the alert resolves.
+      - receiver: discord
+        object_matchers:
+          - ['reminder', '=', 'hourly']
+        repeat_interval: 1h
+      - receiver: discord
+        object_matchers:
+          - ['severity', '!=', 'critical']
+        mute_time_intervals: [grafana-ui-only]

@@ -1,0 +1,11 @@
+2026-12-10 04:10:58.583 INFO    ::group::Pre Execute
+2026-12-10 04:10:58.745 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:10:58.748 INFO    Filling up the DagBag from /opt/airflow/dags/4_recovery/olist_recovery.py
+2026-12-10 04:10:58.784 INFO    Worker startup parse complete
+2026-12-10 04:10:58.824 INFO    ::endgroup::
+2026-12-10 04:11:21.030 INFO    Run failure log: ghi ABANDONED (gold/GOLD_ABANDONED, run_id=c80191e3-3a8e-5761-af2d-53cb7182da34)
+2026-12-10 04:11:21.034 INFO    Recovery finalized: action=gold_abandon target_id=c80191e3-3a8e-5761-af2d-53cb7182da34
+2026-12-10 04:11:21.034 INFO    Done. Returned value was: {'action': 'gold_abandon', 'target_id': 'c80191e3-3a8e-5761-af2d-53cb7182da34', 'recorded': True}
+2026-12-10 04:11:21.035 INFO    ::group::Post Execute
+2026-12-10 04:11:21.035 INFO    Pushing xcom
+2026-12-10 04:11:21.083 INFO    ::endgroup::

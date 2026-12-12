@@ -1,0 +1,10 @@
+2026-12-10 06:07:42.608 INFO    ::group::Pre Execute
+2026-12-10 06:07:42.785 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:07:42.787 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:07:42.839 INFO    Worker startup parse complete
+2026-12-10 06:07:42.883 INFO    ::endgroup::
+2026-12-10 06:07:42.910 INFO    run_dbt.py gold audit --run-id 6cbbab21-363a-54b2-87b0-4d4be361bd01 --tier dims
+2026-12-10 06:07:51.422 INFO    Done. Returned value was: {'run_id': '6cbbab21-363a-54b2-87b0-4d4be361bd01', 'layer': 'gold', 'step': 'audit', 'table': 'dims', 'status': 'ALREADY_DONE', 'error': None}
+2026-12-10 06:07:51.423 INFO    ::group::Post Execute
+2026-12-10 06:07:51.423 INFO    Pushing xcom
+2026-12-10 06:07:51.473 INFO    ::endgroup::

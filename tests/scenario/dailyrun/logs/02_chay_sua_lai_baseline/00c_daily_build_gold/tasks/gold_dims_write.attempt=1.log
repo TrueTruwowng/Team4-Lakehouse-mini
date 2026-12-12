@@ -1,0 +1,12 @@
+2026-12-10 04:19:30.361 INFO    ::group::Pre Execute
+2026-12-10 04:19:30.556 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:19:30.559 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:19:30.605 INFO    Worker startup parse complete
+2026-12-10 04:19:30.660 INFO    ::endgroup::
+2026-12-10 04:19:30.686 INFO    run_dbt.py gold write --run-id 2634d9f1-eb15-5940-90b3-456ecedd1a16 --tier dims
+2026-12-10 04:19:56.644 INFO    Completed successfully
+2026-12-10 04:19:56.644 INFO    Done. PASS=7 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=7
+2026-12-10 04:19:59.202 INFO    Done. Returned value was: {'run_id': '2634d9f1-eb15-5940-90b3-456ecedd1a16', 'layer': 'gold', 'step': 'write', 'table': 'dims', 'status': 'OK', 'error': None, 'candidate_snapshots': {'dim_category': '3276335138204324925', 'dim_customer': '4150117034758406210', 'dim_date': '4516287888419516269', 'dim_order_status': '3378369053446916792', 'dim_payment_type': '5111488473846557383', 'dim_product': '2450786771323454805', 'dim_seller': '3466084012077953519'}}
+2026-12-10 04:19:59.202 INFO    ::group::Post Execute
+2026-12-10 04:19:59.203 INFO    Pushing xcom
+2026-12-10 04:19:59.275 INFO    ::endgroup::

@@ -1,0 +1,22 @@
+2026-12-10 16:35:48.924 INFO    ::group::Pre Execute
+2026-12-10 16:35:49.114 INFO    DAG bundles loaded: dags-folder
+2026-12-10 16:35:49.117 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 16:35:49.176 INFO    Worker startup parse complete
+2026-12-10 16:35:49.220 INFO    ::endgroup::
+2026-12-10 16:35:58.849 INFO    run_dbt.py gold begin --run-id 07b19ea6-4216-5439-970c-174247f15028
+2026-12-10 16:36:16.194 INFO    Gold begin [OK] run_id=07b19ea6-4216-5439-970c-174247f15028
+  Đọc checkpoint Silver run 07b19ea6-4216-5439-970c-174247f15028 (dữ liệu Oracle tới SCN 24476980)
+  Snapshot Silver được ghim (Gold đọc đúng các snapshot này, không đọc main đang chạy):
+    product_category_name_translation: 8284972305471036990
+    customers: 8497427865690270556
+    sellers: 831404646689092918
+    products: 4228352007183484398
+    orders: 8488386276397564150
+    order_items: 3664992871197149579
+    order_payments: 8585492377265760506
+    order_reviews: 4388303040788983515
+  Nhánh WAP Gold: wap_gold_07b19ea642165439970c174247f15028
+2026-12-10 16:36:16.195 INFO    Done. Returned value was: {'run_id': '07b19ea6-4216-5439-970c-174247f15028', 'layer': 'gold', 'step': 'begin', 'table': None, 'status': 'OK', 'error': None, 'silver_run_id': '07b19ea6-4216-5439-970c-174247f15028', 'source_scn': '24476980', 'silver_snapshots': {'product_category_name_translation': '8284972305471036990', 'customers': '8497427865690270556', 'sellers': '831404646689092918', 'products': '4228352007183484398', 'orders': '8488386276397564150', 'order_items': '3664992871197149579', 'order_payments': '8585492377265760506', 'order_reviews': '4388303040788983515'}, 'branch': 'wap_gold_07b19ea642165439970c174247f15028', 'tiers': {'dims': {'written': False, 'audited': False, 'published': False, 'no_changes': False, 'candidate_snapshot': None, 'candidate_snapshots': {}, 'checks': None}, 'facts': {'written': False, 'audited': False, 'published': False, 'no_changes': False, 'candidate_snapshot': None, 'candidate_snapshots': {}, 'checks': None}, 'marts': {'written': False, 'audited': False, 'published': False, 'no_changes': False, 'candidate_snapshot': None, 'candidate_snapshots': {}, 'checks': None}}}
+2026-12-10 16:36:16.196 INFO    ::group::Post Execute
+2026-12-10 16:36:16.196 INFO    Pushing xcom
+2026-12-10 16:36:16.270 INFO    ::endgroup::

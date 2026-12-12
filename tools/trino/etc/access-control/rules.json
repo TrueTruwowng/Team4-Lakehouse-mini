@@ -1,0 +1,118 @@
+{
+  "catalogs": [
+    {
+      "user": "trino_admin",
+      "catalog": "system",
+      "allow": "all"
+    },
+    {
+      "user": "trino_admin",
+      "catalog": "iceberg",
+      "allow": "all"
+    },
+    {
+      "user": "trino_analyst",
+      "catalog": "iceberg",
+      "allow": "read-only"
+    },
+    {
+      "user": "trino_pipeline",
+      "catalog": "iceberg",
+      "allow": "all"
+    },
+    {
+      "user": ".*",
+      "catalog": ".*",
+      "allow": "none"
+    }
+  ],
+  "schemas": [
+    {
+      "user": "trino_admin",
+      "catalog": "iceberg",
+      "schema": ".*",
+      "owner": true
+    },
+    {
+      "user": "trino_analyst",
+      "catalog": "iceberg",
+      "schema": ".*",
+      "owner": false
+    },
+    {
+      "user": "trino_pipeline",
+      "catalog": "iceberg",
+      "schema": ".*",
+      "owner": true
+    },
+    {
+      "user": "trino_admin",
+      "catalog": "system",
+      "schema": ".*",
+      "owner": true
+    }
+  ],
+  "tables": [
+    {
+      "user": "trino_admin",
+      "catalog": "iceberg",
+      "schema": ".*",
+      "table": ".*",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE",
+        "UPDATE",
+        "OWNERSHIP",
+        "GRANT_SELECT"
+      ]
+    },
+    {
+      "user": "trino_analyst",
+      "catalog": "iceberg",
+      "schema": ".*",
+      "table": ".*",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "user": "trino_pipeline",
+      "catalog": "iceberg",
+      "schema": ".*",
+      "table": ".*",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE",
+        "UPDATE",
+        "OWNERSHIP",
+        "GRANT_SELECT"
+      ]
+    },
+    {
+      "user": "trino_admin",
+      "catalog": "system",
+      "schema": ".*",
+      "table": ".*",
+      "privileges": [
+        "SELECT"
+      ]
+    }
+  ],
+  "system_information": [
+    {
+      "user": "trino_admin",
+      "allow": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "user": "prometheus",
+      "allow": [
+        "read"
+      ]
+    }
+  ]
+}

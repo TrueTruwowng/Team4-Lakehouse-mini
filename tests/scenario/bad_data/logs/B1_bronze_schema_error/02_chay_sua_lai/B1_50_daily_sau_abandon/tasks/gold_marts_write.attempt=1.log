@@ -1,0 +1,24 @@
+2026-12-10 06:44:50.781 INFO    ::group::Pre Execute
+2026-12-10 06:44:51.011 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:44:51.017 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:44:51.129 INFO    Worker startup parse complete
+2026-12-10 06:44:51.497 INFO    ::endgroup::
+2026-12-10 06:44:51.552 INFO    run_dbt.py gold write --run-id fbb421e7-c424-5829-acde-5b680ff1f8ce --tier marts
+2026-12-10 06:46:21.354 INFO    Completed successfully
+2026-12-10 06:46:21.360 INFO    Done. PASS=11 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=11
+2026-12-10 06:46:25.514 INFO    Write gold marts [OK]: dựng 11 model lên nhánh wap_gold_fbb421e7c4245829acde5b680ff1f8ce, snapshot ứng viên:
+    mart_orders_monthly: 5877607901770766114
+    mart_orders_by_state: 5239535947166233981
+    mart_order_status: 2830767615966225286
+    mart_product_sales: 5389726211257971231
+    mart_category_share_monthly: 5693242051445322282
+    mart_seller_sales: 6034544081416658200
+    mart_customer_value: 7521308649440051338
+    mart_delivery_performance: 8105266377472688911
+    mart_delivery_stages: 1526759564301450751
+    mart_delivery_review: 8761029845331615546
+    mart_payment_summary: 4419274898419166170
+2026-12-10 06:46:25.526 INFO    Done. Returned value was: {'run_id': 'fbb421e7-c424-5829-acde-5b680ff1f8ce', 'layer': 'gold', 'step': 'write', 'table': 'marts', 'status': 'OK', 'error': None, 'candidate_snapshots': {'mart_orders_monthly': '5877607901770766114', 'mart_orders_by_state': '5239535947166233981', 'mart_order_status': '2830767615966225286', 'mart_product_sales': '5389726211257971231', 'mart_category_share_monthly': '5693242051445322282', 'mart_seller_sales': '6034544081416658200', 'mart_customer_value': '7521308649440051338', 'mart_delivery_performance': '8105266377472688911', 'mart_delivery_stages': '1526759564301450751', 'mart_delivery_review': '8761029845331615546', 'mart_payment_summary': '4419274898419166170'}}
+2026-12-10 06:46:25.531 INFO    ::group::Post Execute
+2026-12-10 06:46:25.538 INFO    Pushing xcom
+2026-12-10 06:46:25.791 INFO    ::endgroup::

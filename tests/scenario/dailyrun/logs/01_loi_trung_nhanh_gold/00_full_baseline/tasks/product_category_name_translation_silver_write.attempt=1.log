@@ -1,0 +1,155 @@
+2026-12-10 03:47:01.696 INFO    ::group::Pre Execute
+2026-12-10 03:47:01.897 INFO    DAG bundles loaded: dags-folder
+2026-12-10 03:47:01.899 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 03:47:01.978 INFO    Worker startup parse complete
+2026-12-10 03:47:02.030 INFO    ::endgroup::
+2026-12-10 03:47:02.056 INFO    run_dbt.py silver write --run-id c80191e3-3a8e-5761-af2d-53cb7182da34 --table product_category_name_translation
+2026-12-10 03:47:12.617 ERROR   1 of 1 ERROR creating sql incremental model silver.product_category_name_translation  [ERROR in 0.17s]
+2026-12-10 03:47:12.848 ERROR   Completed with 1 error, 0 partial successes, and 0 warnings:
+2026-12-10 03:47:12.848 ERROR   [ERROR]: in model product_category_name_translation (models/silver/product_category_name_translation.sql)
+2026-12-10 03:47:12.850 INFO      Runtime Error in model product_category_name_translation (models/silver/product_category_name_translation.sql)
+2026-12-10 03:47:12.850 INFO      Database Error
+2026-12-10 03:47:12.851 ERROR       org.apache.hive.service.cli.HiveSQLException: Error running query: [PARSE_SYNTAX_ERROR] org.apache.spark.sql.catalyst.parser.ParseException:
+2026-12-10 03:47:12.851 INFO        [PARSE_SYNTAX_ERROR] Syntax error at or near 'cast': missing ')'.(line 57, pos 9)
+2026-12-10 03:47:12.851 INFO        == SQL ==
+2026-12-10 03:47:12.852 INFO        /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "lakehouse", "target_name": "wap", "node_id": "model.lakehouse.product_category_name_translation"} */
+2026-12-10 03:47:12.852 INFO            create or replace temporary view product_category_name_translation__dbt_tmp as
+2026-12-10 03:47:12.854 INFO          select product_category_name, product_category_name_english, _batch_id, _source_scn, _ingested_at
+2026-12-10 03:47:12.854 INFO          from (
+2026-12-10 03:47:12.855 INFO          select
+2026-12-10 03:47:12.855 INFO            n.*,
+2026-12-10 03:47:12.855 INFO            to_json(
+2026-12-10 03:47:12.855 INFO              named_struct(
+2026-12-10 03:47:12.856 INFO                'product_category_name', n.product_category_name
+2026-12-10 03:47:12.856 INFO              ),
+2026-12-10 03:47:12.857 INFO              map('ignoreNullFields', 'false')
+2026-12-10 03:47:12.857 INFO            ) as _record_pk,
+2026-12-10 03:47:12.860 INFO          case
+2026-12-10 03:47:12.864 INFO            else cast(null as string)
+2026-12-10 03:47:12.864 INFO        ---------^^^
+2026-12-10 03:47:12.864 INFO          end
+2026-12-10 03:47:12.865 INFO         as _reason_code,
+2026-12-10 03:47:12.868 INFO          case
+2026-12-10 03:47:12.872 INFO            else cast(null as string)
+2026-12-10 03:47:12.873 INFO          end
+2026-12-10 03:47:12.873 INFO         as _reason_detail
+2026-12-10 03:47:12.873 INFO          from (
+2026-12-10 03:47:12.873 INFO          select
+2026-12-10 03:47:12.873 INFO            nullif(trim(product_category_name), '') as product_category_name,
+2026-12-10 03:47:12.874 INFO            nullif(trim(product_category_name_english), '') as product_category_name_english,
+2026-12-10 03:47:12.874 INFO            _batch_id,
+2026-12-10 03:47:12.874 INFO            _source_scn,
+2026-12-10 03:47:12.875 INFO            _ingested_at,
+2026-12-10 03:47:12.875 INFO            to_json(
+2026-12-10 03:47:12.875 INFO              struct(bronze.*),
+2026-12-10 03:47:12.875 INFO              map(
+2026-12-10 03:47:12.876 INFO                'ignoreNullFields', 'false',
+2026-12-10 03:47:12.905 INFO                'timestampFormat', 'yyyy-MM-dd HH:mm:ss.SSSSSS',
+2026-12-10 03:47:12.906 INFO                'timestampNTZFormat', 'yyyy-MM-dd HH:mm:ss.SSSSSS'
+2026-12-10 03:47:12.906 INFO              )
+2026-12-10 03:47:12.907 INFO            ) as _payload_json
+2026-12-10 03:47:12.907 INFO          from (
+2026-12-10 03:47:12.909 INFO          select *
+2026-12-10 03:47:12.910 INFO          from bronze_olist.product_category_name_translation
+2026-12-10 03:47:12.911 INFO          version as of 8965663336822551374
+2026-12-10 03:47:12.913 INFO        ) bronze
+2026-12-10 03:47:12.914 INFO        ) n
+2026-12-10 03:47:12.914 INFO        ) classified
+2026-12-10 03:47:12.914 INFO          where _reason_code is null
+2026-12-10 03:47:12.916 INFO        	at org.apache.spark.sql.hive.thriftserver.HiveThriftServerErrors$.runningQueryError(HiveThriftServerErrors.scala:43)
+2026-12-10 03:47:12.917 INFO        	at org.apache.spark.sql.hive.thriftserver.SparkExecuteStatementOperation.org$apache$spark$sql$hive$thriftserver$SparkExecuteStatementOperation$$execute(SparkExecuteStatementOperation.scala:263)
+2026-12-10 03:47:12.917 INFO        	at org.apache.spark.sql.hive.thriftserver.SparkExecuteStatementOperation$$anon$2$$anon$3.$anonfun$run$2(SparkExecuteStatementOperation.scala:167)
+2026-12-10 03:47:12.918 INFO        	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+2026-12-10 03:47:12.918 INFO        	at org.apache.spark.sql.hive.thriftserver.SparkOperation.withLocalProperties(SparkOperation.scala:79)
+2026-12-10 03:47:12.918 INFO        	at org.apache.spark.sql.hive.thriftserver.SparkOperation.withLocalProperties$(SparkOperation.scala:63)
+2026-12-10 03:47:12.918 INFO        	at org.apache.spark.sql.hive.thriftserver.SparkExecuteStatementOperation.withLocalProperties(SparkExecuteStatementOperation.scala:41)
+2026-12-10 03:47:12.919 INFO        	at org.apache.spark.sql.hive.thriftserver.SparkExecuteStatementOperation$$anon$2$$anon$3.run(SparkExecuteStatementOperation.scala:167)
+2026-12-10 03:47:12.919 INFO        	at org.apache.spark.sql.hive.thriftserver.SparkExecuteStatementOperation$$anon$2$$anon$3.run(SparkExecuteStatementOperation.scala:162)
+2026-12-10 03:47:12.919 INFO        	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
+2026-12-10 03:47:12.920 INFO        	at java.base/javax.security.auth.Subject.doAs(Subject.java:439)
+2026-12-10 03:47:12.920 INFO        	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1878)
+2026-12-10 03:47:12.920 INFO        	at org.apache.spark.sql.hive.thriftserver.SparkExecuteStatementOperation$$anon$2.run(SparkExecuteStatementOperation.scala:176)
+2026-12-10 03:47:12.921 INFO        	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+2026-12-10 03:47:12.921 INFO        	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+2026-12-10 03:47:12.921 INFO        	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+2026-12-10 03:47:12.922 INFO        	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+2026-12-10 03:47:12.922 INFO        	at java.base/java.lang.Thread.run(Thread.java:840)
+2026-12-10 03:47:12.922 ERROR       Caused by: org.apache.spark.sql.catalyst.parser.ParseException:
+2026-12-10 03:47:12.923 INFO        [PARSE_SYNTAX_ERROR] Syntax error at or near 'cast': missing ')'.(line 57, pos 9)
+2026-12-10 03:47:12.923 INFO        == SQL ==
+2026-12-10 03:47:12.923 INFO        /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "lakehouse", "target_name": "wap", "node_id": "model.lakehouse.product_category_name_translation"} */
+2026-12-10 03:47:12.924 INFO            create or replace temporary view product_category_name_translation__dbt_tmp as
+2026-12-10 03:47:12.926 INFO          select product_category_name, product_category_name_english, _batch_id, _source_scn, _ingested_at
+2026-12-10 03:47:12.926 INFO          from (
+2026-12-10 03:47:12.927 INFO          select
+2026-12-10 03:47:12.927 INFO            n.*,
+2026-12-10 03:47:12.928 INFO            to_json(
+2026-12-10 03:47:12.928 INFO              named_struct(
+2026-12-10 03:47:12.929 INFO                'product_category_name', n.product_category_name
+2026-12-10 03:47:12.929 INFO              ),
+2026-12-10 03:47:12.929 INFO              map('ignoreNullFields', 'false')
+2026-12-10 03:47:12.930 INFO            ) as _record_pk,
+2026-12-10 03:47:12.933 INFO          case
+2026-12-10 03:47:12.940 INFO            else cast(null as string)
+2026-12-10 03:47:12.941 INFO        ---------^^^
+2026-12-10 03:47:12.941 INFO          end
+2026-12-10 03:47:12.941 INFO         as _reason_code,
+2026-12-10 03:47:12.945 INFO          case
+2026-12-10 03:47:12.951 INFO            else cast(null as string)
+2026-12-10 03:47:12.952 INFO          end
+2026-12-10 03:47:12.952 INFO         as _reason_detail
+2026-12-10 03:47:12.952 INFO          from (
+2026-12-10 03:47:12.953 INFO          select
+2026-12-10 03:47:12.953 INFO            nullif(trim(product_category_name), '') as product_category_name,
+2026-12-10 03:47:12.954 INFO            nullif(trim(product_category_name_english), '') as product_category_name_english,
+2026-12-10 03:47:12.954 INFO            _batch_id,
+2026-12-10 03:47:12.954 INFO            _source_scn,
+2026-12-10 03:47:12.954 INFO            _ingested_at,
+2026-12-10 03:47:13.005 INFO            to_json(
+2026-12-10 03:47:13.005 INFO              struct(bronze.*),
+2026-12-10 03:47:13.005 INFO              map(
+2026-12-10 03:47:13.005 INFO                'ignoreNullFields', 'false',
+2026-12-10 03:47:13.005 INFO                'timestampFormat', 'yyyy-MM-dd HH:mm:ss.SSSSSS',
+2026-12-10 03:47:13.005 INFO                'timestampNTZFormat', 'yyyy-MM-dd HH:mm:ss.SSSSSS'
+2026-12-10 03:47:13.005 INFO              )
+2026-12-10 03:47:13.006 INFO            ) as _payload_json
+2026-12-10 03:47:13.006 INFO          from (
+2026-12-10 03:47:13.006 INFO          select *
+2026-12-10 03:47:13.006 INFO          from bronze_olist.product_category_name_translation
+2026-12-10 03:47:13.006 INFO          version as of 8965663336822551374
+2026-12-10 03:47:13.008 INFO        ) bronze
+2026-12-10 03:47:13.008 INFO        ) n
+2026-12-10 03:47:13.008 INFO        ) classified
+2026-12-10 03:47:13.008 INFO          where _reason_code is null
+2026-12-10 03:47:13.010 INFO        	at org.apache.spark.sql.catalyst.parser.ParseException.withCommand(parsers.scala:257)
+2026-12-10 03:47:13.011 INFO        	at org.apache.spark.sql.catalyst.parser.AbstractParser.parse(parsers.scala:98)
+2026-12-10 03:47:13.011 INFO        	at org.apache.spark.sql.execution.SparkSqlParser.parse(SparkSqlParser.scala:54)
+2026-12-10 03:47:13.011 INFO        	at org.apache.spark.sql.catalyst.parser.AbstractSqlParser.parsePlan(AbstractSqlParser.scala:68)
+2026-12-10 03:47:13.012 INFO        	at org.apache.spark.sql.catalyst.parser.extensions.IcebergSparkSqlExtensionsParser.parsePlan(IcebergSparkSqlExtensionsParser.scala:127)
+2026-12-10 03:47:13.013 INFO        	at org.apache.spark.sql.SparkSession.$anonfun$sql$5(SparkSession.scala:684)
+2026-12-10 03:47:13.013 INFO        	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:138)
+2026-12-10 03:47:13.013 INFO        	at org.apache.spark.sql.SparkSession.$anonfun$sql$4(SparkSession.scala:683)
+2026-12-10 03:47:13.013 INFO        	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+2026-12-10 03:47:13.014 INFO        	at org.apache.spark.sql.SparkSession.sql(SparkSession.scala:682)
+2026-12-10 03:47:13.014 INFO        	at org.apache.spark.sql.SparkSession.sql(SparkSession.scala:713)
+2026-12-10 03:47:13.014 INFO        	at org.apache.spark.sql.SparkSession.sql(SparkSession.scala:744)
+2026-12-10 03:47:13.014 INFO        	at org.apache.spark.sql.SQLContext.sql(SQLContext.scala:651)
+2026-12-10 03:47:13.015 INFO        	at org.apache.spark.sql.hive.thriftserver.SparkExecuteStatementOperation.org$apache$spark$sql$hive$thriftserver$SparkExecuteStatementOperation$$execute(SparkExecuteStatementOperation.scala:228)
+2026-12-10 03:47:13.015 INFO        	... 16 more
+2026-12-10 03:47:13.016 ERROR   Done. PASS=0 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 03:47:13.328 INFO    de_worker.py:925:<module>
+2026-12-10 03:47:13.328 INFO    de_worker.py:470:main
+2026-12-10 03:47:13.329 INFO    de_worker.py:286:dbt
+2026-12-10 03:47:24.001 ERROR   Task failed with exception
+                               -> AirflowException: [ERROR_CODE=SILVER_INFRA] [CATEGORY=infrastructure] dbt run failed: 1 of 1 ERROR creating sql incremental model silver.product_category_name_translation  [ERROR in 0.17s]; [ERROR]: in model product_category_name_translation (models/silver/product_category_name_translation.sql);   Runtime Error in model product_category_name_translation (models/silver/product_category_name_translation.sql)
+  Database Error
+    org.apache.hive.service.cli.HiveSQLException: Error running query: [PARSE_SYNTAX_ERROR] org.apache.spark.sql.catalyst.parser.ParseException: 
+    [PARSE_SYNTAX_ERROR] Syntax error at or near 'cast': missing ')'.(line 57, pos 9)
+    
+    == SQL ==
+    /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "lakehouse", "target_name": "wap", "node_id": "model.lakehouse.product_category_name_translation"} */
+    
+      
+        create or replace temporary view product_category_name_
+2026-12-10 03:47:24.045 INFO    ::group::Post Execute
+2026-12-10 03:47:24.074 INFO    ::endgroup::

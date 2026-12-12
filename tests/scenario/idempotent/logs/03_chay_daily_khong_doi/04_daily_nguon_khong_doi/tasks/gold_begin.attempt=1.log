@@ -1,0 +1,12 @@
+2026-12-10 06:21:28.818 INFO    ::group::Pre Execute
+2026-12-10 06:21:29.120 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:21:29.123 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:21:29.174 INFO    Worker startup parse complete
+2026-12-10 06:21:29.216 INFO    ::endgroup::
+2026-12-10 06:21:36.658 INFO    run_dbt.py gold begin --run-id d9904c0b-2982-59ce-b6e9-320884e3c36d
+2026-12-10 06:21:37.706 INFO    Gold begin [NO_CHANGES] run_id=d9904c0b-2982-59ce-b6e9-320884e3c36d
+  Snapshot Silver không đổi so với lần dựng Gold trước: bỏ qua dựng lại Gold.
+2026-12-10 06:21:37.706 INFO    Done. Returned value was: {'run_id': 'd9904c0b-2982-59ce-b6e9-320884e3c36d', 'layer': 'gold', 'step': 'begin', 'table': None, 'status': 'NO_CHANGES', 'error': None, 'tiers': {'dims': {'written': False, 'audited': False, 'published': False, 'no_changes': True, 'candidate_snapshot': None, 'candidate_snapshots': {}, 'checks': None}, 'facts': {'written': False, 'audited': False, 'published': False, 'no_changes': True, 'candidate_snapshot': None, 'candidate_snapshots': {}, 'checks': None}, 'marts': {'written': False, 'audited': False, 'published': False, 'no_changes': True, 'candidate_snapshot': None, 'candidate_snapshots': {}, 'checks': None}}}
+2026-12-10 06:21:37.706 INFO    ::group::Post Execute
+2026-12-10 06:21:37.706 INFO    Pushing xcom
+2026-12-10 06:21:37.746 INFO    ::endgroup::

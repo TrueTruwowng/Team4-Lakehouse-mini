@@ -1,0 +1,10 @@
+2026-12-10 06:28:50.446 INFO    ::group::Pre Execute
+2026-12-10 06:28:50.685 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:28:50.688 INFO    Filling up the DagBag from /opt/airflow/dags/4_recovery/olist_recovery.py
+2026-12-10 06:28:50.724 INFO    Worker startup parse complete
+2026-12-10 06:28:50.777 INFO    ::endgroup::
+2026-12-10 06:28:50.937 INFO    Chẩn đoán hoàn tất (healthy=False, recommendations=1).
+2026-12-10 06:28:50.938 INFO    Done. Returned value was: {'action': 'diagnose', 'status': 'OK', 'healthy': False, 'recommendations': [{'layer': 'bronze', 'action': 'bronze_abandon_batch', 'reason': 'Batch Bronze fd885b1c-eb5c-5cae-8775-e20abf62277f đang FAILED (lỗi=BRONZE_SCHEMA_ERROR). Sửa dữ liệu nguồn trên Oracle rồi chạy bronze_abandon_batch (tự trả các bảng ghi dở về S0).', 'priority': 20, 'target_id': 'fd885b1c-eb5c-5cae-8775-e20abf62277f', 'confirm_writer_stopped': True}]}
+2026-12-10 06:28:50.938 INFO    ::group::Post Execute
+2026-12-10 06:28:50.938 INFO    Pushing xcom
+2026-12-10 06:28:51.017 INFO    ::endgroup::

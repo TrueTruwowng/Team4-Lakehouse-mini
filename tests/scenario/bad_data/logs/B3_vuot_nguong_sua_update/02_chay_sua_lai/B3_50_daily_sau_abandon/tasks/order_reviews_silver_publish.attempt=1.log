@@ -1,0 +1,17 @@
+2026-12-10 08:47:52.139 INFO    ::group::Pre Execute
+2026-12-10 08:47:52.556 INFO    DAG bundles loaded: dags-folder
+2026-12-10 08:47:52.558 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 08:47:52.616 INFO    Worker startup parse complete
+2026-12-10 08:47:52.672 INFO    ::endgroup::
+2026-12-10 08:47:52.704 INFO    run_dbt.py silver publish --run-id 0139af72-4407-584c-9013-820eab9c7c4c --table order_reviews
+2026-12-10 08:48:00.610 INFO    Publish silver order_reviews: main 5509707227789431855 -> 4388303040788983515 (fast_forward)
+2026-12-10 08:48:00.611 INFO    Silver publish order_reviews [OK] run_id=0139af72-4407-584c-9013-820eab9c7c4c
+Bảng             Trước      Sau  Chênh lệch  Thêm mới  Cập nhật  Đầu vào  Chấp nhận  Cách ly
+-------------  -------  -------  ----------  --------  --------  -------  ---------  -------
+order_reviews  213.452  213.453          +1         1         0        1          1        0
+TỔNG           213.452  213.453          +1         1         0        1          1        0
+2026-12-10 08:48:00.611 INFO    Dòng quarantine tự RESOLVED nhờ lần publish này: 1
+2026-12-10 08:48:00.612 INFO    Done. Returned value was: {'run_id': '0139af72-4407-584c-9013-820eab9c7c4c', 'layer': 'silver', 'step': 'publish', 'table': 'order_reviews', 'status': 'OK', 'error': None, 'snapshot_id': '4388303040788983515', 'previous_snapshot': '5509707227789431855', 'resolved_quarantine_rows': 1, 'changes': [{'table': 'order_reviews', 'before': 213452, 'after': 213453, 'net': 1, 'input': 1, 'accepted': 1, 'rejected': 0, 'threshold_rows': 1000, 'inserted': 1, 'updated': 0}]}
+2026-12-10 08:48:00.612 INFO    ::group::Post Execute
+2026-12-10 08:48:00.612 INFO    Pushing xcom
+2026-12-10 08:48:00.663 INFO    ::endgroup::

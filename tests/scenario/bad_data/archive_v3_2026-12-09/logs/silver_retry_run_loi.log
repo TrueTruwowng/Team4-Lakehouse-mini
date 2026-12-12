@@ -1,0 +1,14 @@
+# 2026-12-09 20:35:18 SEAST retry run 35026726 --confirm-writer-stopped
+{"at": "2026-12-09T13:35:20.658426+00:00", "event": "INCREMENTAL_STARTED", "run_id": "49df7a1d-e046-4b9c-bd80-16f50ac09965", "batch_id": "326338e2-63ea-4c5f-b604-74bbe3b0dd0d", "scn_from": "21235877", "source_scn": "21238123", "retry_of": "35026726-77d0-453e-8552-b766d7f05905"}
+Silver input: product_category_name_translation, stored=71, live=71, deleted=0
+Silver Full input: product_category_name_translation, rows=71, missing_translations=0
+Silver input: customers, stored=308279, live=308279, deleted=0
+[ERROR]: Encountered an error:
+Compilation Error in operation lakehouse-on-run-start-0 (./dbt_project.yml)
+  Silver Full: đầu vào vi phạm khóa/quy tắc bắt buộc/quan hệ: customers
+
+  > in macro validate_silver_full_inputs (macros/read_bronze_batch.sql)
+  > called by macro silver_build_preflight (macros/silver_models.sql)
+  > called by operation lakehouse-on-run-start-0 (./dbt_project.yml)
+{"at": "2026-12-09T13:37:46.794520+00:00", "event": "ERROR", "message": "dbt run không đạt."}
+# xong 2026-12-09 20:37:47 SEAST exit=2

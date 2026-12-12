@@ -1,0 +1,37 @@
+2026-12-10 08:57:28.556 INFO    ::group::Pre Execute
+2026-12-10 08:57:28.838 INFO    DAG bundles loaded: dags-folder
+2026-12-10 08:57:28.842 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 08:57:28.895 INFO    Worker startup parse complete
+2026-12-10 08:57:28.949 INFO    ::endgroup::
+2026-12-10 08:57:28.975 INFO    run_dbt.py gold publish --run-id 0139af72-4407-584c-9013-820eab9c7c4c --tier marts
+2026-12-10 08:57:36.264 INFO    Publish gold marts: main của từng bảng
+    mart_category_share_monthly: 2040521833613278505 -> 5771108206860203985
+    mart_customer_value: 8454737091887869589 -> 7190486993555355674
+    mart_delivery_performance: 528769108642343580 -> 7453133111499325034
+    mart_delivery_review: 4994160253685602081 -> 9221184966081631115
+    mart_delivery_stages: 6186072505486473407 -> 3156625314656845604
+    mart_order_status: 3353203964349874929 -> 1220415652602695582
+    mart_orders_by_state: 4720465332901292878 -> 5238679760929545017
+    mart_orders_monthly: 4834188310066870360 -> 7178553500337179690
+    mart_payment_summary: 5009087544917025709 -> 5168398144074660630
+    mart_product_sales: 2789762530089028883 -> 5084070222246051047
+    mart_seller_sales: 2951947221791252195 -> 1764905135814128112
+2026-12-10 08:57:36.264 INFO    Gold publish marts [OK] run_id=0139af72-4407-584c-9013-820eab9c7c4c
+Bảng                           Trước      Sau  Chênh lệch
+---------------------------  -------  -------  ----------
+mart_category_share_monthly    1.424    1.424           0
+mart_customer_value          195.280  195.280           0
+mart_delivery_performance        613      613           0
+mart_delivery_review               5        5           0
+mart_delivery_stages               2        2           0
+mart_order_status                109      109           0
+mart_orders_by_state             613      613           0
+mart_orders_monthly               26       26           0
+mart_payment_summary              98       98           0
+mart_product_sales                74       74           0
+mart_seller_sales              3.151    3.151           0
+TỔNG                         201.395  201.395           0
+2026-12-10 08:57:36.265 INFO    Done. Returned value was: {'run_id': '0139af72-4407-584c-9013-820eab9c7c4c', 'layer': 'gold', 'step': 'publish', 'table': 'marts', 'status': 'OK', 'error': None, 'snapshots': {'mart_category_share_monthly': '5771108206860203985', 'mart_customer_value': '7190486993555355674', 'mart_delivery_performance': '7453133111499325034', 'mart_delivery_review': '9221184966081631115', 'mart_delivery_stages': '3156625314656845604', 'mart_order_status': '1220415652602695582', 'mart_orders_by_state': '5238679760929545017', 'mart_orders_monthly': '7178553500337179690', 'mart_payment_summary': '5168398144074660630', 'mart_product_sales': '5084070222246051047', 'mart_seller_sales': '1764905135814128112'}, 'previous_snapshots': {'mart_category_share_monthly': '2040521833613278505', 'mart_customer_value': '8454737091887869589', 'mart_delivery_performance': '528769108642343580', 'mart_delivery_review': '4994160253685602081', 'mart_delivery_stages': '6186072505486473407', 'mart_order_status': '3353203964349874929', 'mart_orders_by_state': '4720465332901292878', 'mart_orders_monthly': '4834188310066870360', 'mart_payment_summary': '5009087544917025709', 'mart_product_sales': '2789762530089028883', 'mart_seller_sales': '2951947221791252195'}, 'detail': {'mart_orders_monthly': 'published', 'mart_orders_by_state': 'published', 'mart_order_status': 'published', 'mart_product_sales': 'published', 'mart_category_share_monthly': 'published', 'mart_seller_sales': 'published', 'mart_customer_value': 'published', 'mart_delivery_performance': 'published', 'mart_delivery_stages': 'published', 'mart_delivery_review': 'published', 'mart_payment_summary': 'published'}, 'changes': [{'table': 'mart_category_share_monthly', 'before': 1424, 'after': 1424, 'net': 0}, {'table': 'mart_customer_value', 'before': 195280, 'after': 195280, 'net': 0}, {'table': 'mart_delivery_performance', 'before': 613, 'after': 613, 'net': 0}, {'table': 'mart_delivery_review', 'before': 5, 'after': 5, 'net': 0}, {'table': 'mart_delivery_stages', 'before': 2, 'after': 2, 'net': 0}, {'table': 'mart_order_status', 'before': 109, 'after': 109, 'net': 0}, {'table': 'mart_orders_by_state', 'before': 613, 'after': 613, 'net': 0}, {'table': 'mart_orders_monthly', 'before': 26, 'after': 26, 'net': 0}, {'table': 'mart_payment_summary', 'before': 98, 'after': 98, 'net': 0}, {'table': 'mart_product_sales', 'before': 74, 'after': 74, 'net': 0}, {'table': 'mart_seller_sales', 'before': 3151, 'after': 3151, 'net': 0}]}
+2026-12-10 08:57:36.265 INFO    ::group::Post Execute
+2026-12-10 08:57:36.265 INFO    Pushing xcom
+2026-12-10 08:57:36.319 INFO    ::endgroup::

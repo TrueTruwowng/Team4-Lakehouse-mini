@@ -1,0 +1,9 @@
+2026-12-10 06:28:52.160 INFO    ::group::Pre Execute
+2026-12-10 06:28:52.420 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:28:52.422 INFO    Filling up the DagBag from /opt/airflow/dags/4_recovery/olist_recovery.py
+2026-12-10 06:28:52.459 INFO    Worker startup parse complete
+2026-12-10 06:28:52.498 INFO    ::endgroup::
+2026-12-10 06:28:52.599 INFO    Done. Returned value was: {'action': 'diagnose', 'recorded': False, 'healthy': False}
+2026-12-10 06:28:52.599 INFO    ::group::Post Execute
+2026-12-10 06:28:52.599 INFO    Pushing xcom
+2026-12-10 06:28:52.664 INFO    ::endgroup::

@@ -1,0 +1,10 @@
+2026-12-10 05:06:17.996 INFO    ::group::Pre Execute
+2026-12-10 05:06:18.300 INFO    DAG bundles loaded: dags-folder
+2026-12-10 05:06:18.302 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 05:06:18.391 INFO    Worker startup parse complete
+2026-12-10 05:06:18.490 INFO    ::endgroup::
+2026-12-10 05:06:18.520 INFO    run_dbt.py silver write --run-id 6cbbab21-363a-54b2-87b0-4d4be361bd01 --table product_category_name_translation
+2026-12-10 05:06:19.889 INFO    Done. Returned value was: {'run_id': '6cbbab21-363a-54b2-87b0-4d4be361bd01', 'layer': 'silver', 'step': 'write', 'table': 'product_category_name_translation', 'status': 'NO_CHANGES', 'error': None}
+2026-12-10 05:06:19.890 INFO    ::group::Post Execute
+2026-12-10 05:06:19.890 INFO    Pushing xcom
+2026-12-10 05:06:19.931 INFO    ::endgroup::

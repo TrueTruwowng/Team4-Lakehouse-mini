@@ -1,0 +1,20 @@
+2026-12-09 13:07:38.566 INFO    ::group::Pre Execute
+2026-12-09 13:07:38.892 INFO    DAG bundles loaded: dags-folder
+2026-12-09 13:07:38.894 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 13:07:38.933 INFO    Worker startup parse complete
+2026-12-09 13:07:39.034 INFO    ::endgroup::
+2026-12-09 13:08:10.181 INFO    Rollback silver (run lỗi 35026726-77d0-453e-8552-b766d7f05905), tag giữ bản lỗi: failed_20261209_35026726
+  đã đúng   iceberg.silver.product_category_name_translation: main 8916734699236065613 -> 8916734699236065613
+  đã đúng   iceberg.silver.customers: main 7746332414389086662 -> 7746332414389086662
+  đã đúng   iceberg.silver.sellers: main 4708987958018757742 -> 4708987958018757742
+  đã đúng   iceberg.silver.products: main 6509622662995453574 -> 6509622662995453574
+  đã đúng   iceberg.silver.orders_base: main 483105312180488855 -> 483105312180488855
+  đã đúng   iceberg.silver.order_items_base: main 6823184006768929830 -> 6823184006768929830
+  đã đúng   iceberg.silver.order_payments_base: main 4898743023285658176 -> 4898743023285658176
+  đã đúng   iceberg.silver.order_reviews_base: main 2562101677778304929 -> 2562101677778304929
+Cần lùi 0/8 bảng
+2026-12-09 13:08:10.181 INFO    main đã đúng snapshot đã công bố: không cần rollback.
+2026-12-09 13:08:10.186 INFO    Done. Returned value was: {'rolled_back': 0}
+2026-12-09 13:08:10.186 INFO    ::group::Post Execute
+2026-12-09 13:08:10.187 INFO    Pushing xcom
+2026-12-09 13:08:10.251 INFO    ::endgroup::

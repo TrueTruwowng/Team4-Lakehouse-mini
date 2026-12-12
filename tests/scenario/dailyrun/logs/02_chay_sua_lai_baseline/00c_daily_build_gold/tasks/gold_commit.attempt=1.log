@@ -1,0 +1,37 @@
+2026-12-10 04:25:04.133 INFO    ::group::Pre Execute
+2026-12-10 04:25:04.340 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:25:04.342 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:25:04.402 INFO    Worker startup parse complete
+2026-12-10 04:25:04.452 INFO    ::endgroup::
+2026-12-10 04:25:04.454 INFO    run_dbt.py gold commit --run-id 2634d9f1-eb15-5940-90b3-456ecedd1a16
+2026-12-10 04:25:05.421 INFO    Gold commit [OK] run_id=2634d9f1-eb15-5940-90b3-456ecedd1a16
+Bảng                         Trước      Sau  Chênh lệch
+---------------------------  -----  -------  ----------
+dim_category                     -       74           -
+dim_customer                     -  108.277           -
+dim_date                         -    3.772           -
+dim_order_status                 -        9           -
+dim_payment_type                 -        6           -
+dim_product                      -   32.959           -
+dim_seller                       -    3.101           -
+fct_order_items                  -  126.391           -
+fct_order_payments               -  113.346           -
+fct_order_reviews                -  103.273           -
+fct_orders                       -  108.277           -
+mart_category_share_monthly      -    1.399           -
+mart_customer_value              -   94.475           -
+mart_delivery_performance        -      610           -
+mart_delivery_review             -        5           -
+mart_delivery_stages             -        2           -
+mart_order_status                -      109           -
+mart_orders_by_state             -      610           -
+mart_orders_monthly              -       26           -
+mart_payment_summary             -       98           -
+mart_product_sales               -       74           -
+mart_seller_sales                -    3.000           -
+TỔNG                                699.893            
+2026-12-10 04:25:05.526 INFO    Freshness gold: dữ liệu phản ánh Oracle tới 2026-12-10T04:13:18+00:00 (SCN 22326914), trễ 12 phút so với hiện tại.
+2026-12-10 04:25:22.161 INFO    Done. Returned value was: {'run_id': '2634d9f1-eb15-5940-90b3-456ecedd1a16', 'layer': 'gold', 'step': 'commit', 'table': None, 'status': 'OK', 'error': None, 'silver_run_id': 'c80191e3-3a8e-5761-af2d-53cb7182da34', 'source_scn': '22326914', 'snapshots': {'dim_category': '3276335138204324925', 'dim_customer': '4150117034758406210', 'dim_date': '4516287888419516269', 'dim_order_status': '3378369053446916792', 'dim_payment_type': '5111488473846557383', 'dim_product': '2450786771323454805', 'dim_seller': '3466084012077953519', 'fct_order_items': '4863872418649196831', 'fct_order_payments': '5525019054917136972', 'fct_order_reviews': '1079576183164101075', 'fct_orders': '4620045593934821145', 'mart_category_share_monthly': '6317452761342900650', 'mart_customer_value': '5049432920589150110', 'mart_delivery_performance': '6900874699893934560', 'mart_delivery_review': '8247333991441593579', 'mart_delivery_stages': '1037823297110045680', 'mart_order_status': '5621743107378006735', 'mart_orders_by_state': '8746932108737977183', 'mart_orders_monthly': '5017020836980862400', 'mart_payment_summary': '4505675891296233211', 'mart_product_sales': '5979093761834642433', 'mart_seller_sales': '6766238971073718997'}, 'checks': {'input_checks_passed': True, 'output_checks_passed': True, 'snapshots_unchanged': True, 'row_counts': {'dim_category': 74, 'dim_customer': 108277, 'dim_date': 3772, 'dim_order_status': 9, 'dim_payment_type': 6, 'dim_product': 32959, 'dim_seller': 3101, 'fct_order_items': 126391, 'fct_order_payments': 113346, 'fct_order_reviews': 103273, 'fct_orders': 108277, 'mart_category_share_monthly': 1399, 'mart_customer_value': 94475, 'mart_delivery_performance': 610, 'mart_delivery_review': 5, 'mart_delivery_stages': 2, 'mart_order_status': 109, 'mart_orders_by_state': 610, 'mart_orders_monthly': 26, 'mart_payment_summary': 98, 'mart_product_sales': 74, 'mart_seller_sales': 3000}, 'warnings': {}, 'dbt_invocations': ['b06d5a90-7c8a-4887-899a-5b35da7336bf', 'e9d63b62-9b9e-4da8-8e4e-7cb565d14f3f', '3af10943-0c13-4b02-bfca-d3f1846b0c04', '5841bd9e-c97c-4243-a925-de991acd16bd', 'f799d407-8432-4e97-9981-3894fb901dd5'], 'tests_total': 204, 'tests_passed': 204}, 'changes': [{'table': 'dim_category', 'before': None, 'after': 74, 'net': None}, {'table': 'dim_customer', 'before': None, 'after': 108277, 'net': None}, {'table': 'dim_date', 'before': None, 'after': 3772, 'net': None}, {'table': 'dim_order_status', 'before': None, 'after': 9, 'net': None}, {'table': 'dim_payment_type', 'before': None, 'after': 6, 'net': None}, {'table': 'dim_product', 'before': None, 'after': 32959, 'net': None}, {'table': 'dim_seller', 'before': None, 'after': 3101, 'net': None}, {'table': 'fct_order_items', 'before': None, 'after': 126391, 'net': None}, {'table': 'fct_order_payments', 'before': None, 'after': 113346, 'net': None}, {'table': 'fct_order_reviews', 'before': None, 'after': 103273, 'net': None}, {'table': 'fct_orders', 'before': None, 'after': 108277, 'net': None}, {'table': 'mart_category_share_monthly', 'before': None, 'after': 1399, 'net': None}, {'table': 'mart_customer_value', 'before': None, 'after': 94475, 'net': None}, {'table': 'mart_delivery_performance', 'before': None, 'after': 610, 'net': None}, {'table': 'mart_delivery_review', 'before': None, 'after': 5, 'net': None}, {'table': 'mart_delivery_stages', 'before': None, 'after': 2, 'net': None}, {'table': 'mart_order_status', 'before': None, 'after': 109, 'net': None}, {'table': 'mart_orders_by_state', 'before': None, 'after': 610, 'net': None}, {'table': 'mart_orders_monthly', 'before': None, 'after': 26, 'net': None}, {'table': 'mart_payment_summary', 'before': None, 'after': 98, 'net': None}, {'table': 'mart_product_sales', 'before': None, 'after': 74, 'net': None}, {'table': 'mart_seller_sales', 'before': None, 'after': 3000, 'net': None}]}
+2026-12-10 04:25:22.162 INFO    ::group::Post Execute
+2026-12-10 04:25:22.162 INFO    Pushing xcom
+2026-12-10 04:25:22.221 INFO    ::endgroup::

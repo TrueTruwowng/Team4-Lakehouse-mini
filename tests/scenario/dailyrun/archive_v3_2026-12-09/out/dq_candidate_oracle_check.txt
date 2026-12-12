@@ -1,0 +1,10 @@
+Session altered.
+NHOM		DON_CO_ITEM_VA_PAYMENT LECH_PAYMENT_ITEM
+--------------- ---------------------- -----------------
+kich_ban_200k			200000		       0
+olist_goc			 98665		   12147
+sinh_truoc_2026 		  8836		    1415
+NHOM	  TU		     DEN		NGAY_CO_DON NGAY_TRONG
+--------- ------------------ ------------------ ----------- ----------
+olist_goc 04-SEP-16	     17-OCT-18			634	   140
+2026	  01-NOV-26	     08-DEC-26			 38	     0

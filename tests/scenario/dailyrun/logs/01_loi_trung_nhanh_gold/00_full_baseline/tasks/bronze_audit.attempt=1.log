@@ -1,0 +1,23 @@
+2026-12-10 03:45:09.560 INFO    ::group::Pre Execute
+2026-12-10 03:45:09.966 INFO    DAG bundles loaded: dags-folder
+2026-12-10 03:45:09.987 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 03:45:10.322 INFO    Worker startup parse complete
+2026-12-10 03:45:10.524 INFO    ::endgroup::
+2026-12-10 03:45:24.597 INFO    Bronze delta audit OK: batch=c80191e3-3a8e-5761-af2d-53cb7182da34 mode=FULL delta_rows=595695
+2026-12-10 03:45:24.623 INFO    Freshness bronze: dữ liệu phản ánh Oracle tới 2026-12-10T03:40:11+00:00 (SCN 22321482), trễ 5 phút so với hiện tại.
+2026-12-10 03:45:24.625 INFO    Bronze batch c80191e3-3a8e-5761-af2d-53cb7182da34 [FULL] — số dòng theo bảng
+Bảng                               Trước      Sau  Chênh lệch  Đầu vào
+---------------------------------  -----  -------  ----------  -------
+product_category_name_translation      -       71           -       71
+customers                              -  108.277           -  108.277
+sellers                                -    3.101           -    3.101
+products                               -   32.959           -   32.959
+orders                                 -  108.277           -  108.277
+order_items                            -  126.391           -  126.391
+order_payments                         -  113.346           -  113.346
+order_reviews                          -  103.273           -  103.273
+TỔNG                                      595.695              595.695
+2026-12-10 03:45:24.626 INFO    Done. Returned value was: {'status': 'OK', 'batch_id': 'c80191e3-3a8e-5761-af2d-53cb7182da34', 'mode': 'FULL', 'source_scn': 22321482, 'delta_rows': 595695, 'state_rows': 595695}
+2026-12-10 03:45:24.626 INFO    ::group::Post Execute
+2026-12-10 03:45:24.626 INFO    Pushing xcom
+2026-12-10 03:45:24.687 INFO    ::endgroup::

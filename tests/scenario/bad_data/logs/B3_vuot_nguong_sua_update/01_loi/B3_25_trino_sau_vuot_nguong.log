@@ -1,0 +1,50 @@
+# trino tests/scenario/bad_data/sql/40_check_trino.sql — bắt đầu 2026-12-10 15:26:00
+          layer          |  n   
+-------------------------+------
+ silver.customers        |    2 
+ bronze.customers        |    3 
+ gold.fct_order_payments |    1 
+ silver.orders           |    3 
+ silver.order_payments   |    1 
+ silver.sellers          |    0 
+ bronze.orders           | 1504 
+ silver.order_items      |    1 
+ silver.order_reviews    |    0 
+ gold.dim_customer       |    2 
+ gold.dim_seller         |    0 
+ gold.fct_orders         |    3 
+(12 rows)
+   run    |   table_name   |                       record_pk                        |     reason_code      |       reason_detail       |  status  | resolved_by_run | abandon_dead |                               rejected_by                                
+----------+----------------+--------------------------------------------------------+----------------------+---------------------------+----------+-----------------+--------------+--------------------------------------------------------------------------
+ c429f25b | customers      | {"customer_id":"S3B-K2-cityblank"}                     | REQUIRED_NULL        | customer_city             | RESOLVED | ae9c7715        | false        | NULL                                                                     
+ c429f25b | customers      | {"customer_id":"S3B-K3-stateS1"}                       | INVALID_FORMAT       | customer_state            | DEAD     |                 | false        | NULL                                                                     
+ c429f25b | order_items    | {"order_id":"S3B-O2-badstatus","order_item_id":1}      | ORPHAN_FK            | order_id->orders.order_id | PENDING  |                 | false        | NULL                                                                     
+ c429f25b | order_payments | {"order_id":"S3B-O2-badstatus","payment_sequential":1} | ORPHAN_FK            | order_id->orders.order_id | PENDING  |                 | false        | NULL                                                                     
+ c429f25b | order_payments | {"order_id":"S3B-O4-ok","payment_sequential":1}        | INVALID_PAYMENT_TYPE | payment_type              | RESOLVED | ae9c7715        | false        | NULL                                                                     
+ c429f25b | order_reviews  | {"review_id":"S3B-R2","order_id":"S3B-O2-badstatus"}   | ORPHAN_FK            | order_id->orders.order_id | PENDING  |                 | false        | NULL                                                                     
+ c429f25b | order_reviews  | {"review_id":"S3B-R4-future","order_id":"S3B-O4-ok"}   | INVALID_DATE         | review_creation_date      | DEAD     |                 | false        | NULL                                                                     
+ c429f25b | orders         | {"order_id":"S3B-O2-badstatus"}                        | INVALID_ORDER_STATUS | order_status              | RESOLVED | ae9c7715        | false        | NULL                                                                     
+ c429f25b | orders         | {"order_id":"S3B-O3-future"}                           | INVALID_DATE         | order_purchase_timestamp  | REJECTED |                 | false        | olist_recovery:manual__B2_40_recovery_quarantine_reject__20261210T080634 
+ c429f25b | sellers        | {"seller_id":"S3B-S1-stateX9"}                         | INVALID_FORMAT       | seller_state              | DEAD     |                 | false        | NULL                                                                     
+(10 rows)
+   run    | table_name |     reason_code      | status | abandon_dead |  n   
+----------+------------+----------------------+--------+--------------+------
+ 21b7d636 | orders     | INVALID_ORDER_STATUS | DEAD   | false        | 1500 
+(1 row)
+   run    | layer  |  status   | mode  |    error_kind    |                                                                          error_message                                                                           |           updated_at           
+----------+--------+-----------+-------+------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------
+ 21b7d636 | silver | FAILED    | daily | SILVER_THRESHOLD | dbt test failed: 2 of 2 FAIL 1 assert_silver_quarantine_contract ................................ [FAIL 1 in 5.68s]; [ERROR]: in test assert_silver_quarantine_c | 2026-12-10 08:22:04.000000 UTC 
+ 21b7d636 | bronze | SUCCEEDED | daily |                  |                                                                                                                                                                  | 2026-12-10 08:16:16.000000 UTC 
+ 4c38878e | other  | FAILED    |       | INVALID_PARAMS   | record_pk không phải JSON hợp lệ (chép cột record_pk trên Grafana): S3B-O3-future                                                                                | 2026-12-10 08:04:35.000000 UTC 
+ ae9c7715 | gold   | SUCCEEDED | daily |                  |                                                                                                                                                                  | 2026-12-10 07:58:20.000000 UTC 
+ ae9c7715 | silver | SUCCEEDED | daily |                  |                                                                                                                                                                  | 2026-12-10 07:51:01.000000 UTC 
+ ae9c7715 | bronze | SUCCEEDED | daily |                  |                                                                                                                                                                  | 2026-12-10 07:43:09.000000 UTC 
+ c429f25b | gold   | SUCCEEDED | daily |                  |                                                                                                                                                                  | 2026-12-10 07:32:40.000000 UTC 
+ c429f25b | silver | SUCCEEDED | daily |                  |                                                                                                                                                                  | 2026-12-10 07:24:15.000000 UTC 
+ c429f25b | bronze | SUCCEEDED | daily |                  |                                                                                                                                                                  | 2026-12-10 07:12:36.000000 UTC 
+ fbb421e7 | gold   | SUCCEEDED | daily |                  |                                                                                                                                                                  | 2026-12-10 06:50:36.000000 UTC 
+ fbb421e7 | silver | SUCCEEDED | daily |                  |                                                                                                                                                                  | 2026-12-10 06:42:15.000000 UTC 
+ fbb421e7 | bronze | SUCCEEDED | daily |                  |                                                                                                                                                                  | 2026-12-10 06:36:59.000000 UTC 
+(12 rows)
+
+# kết thúc 2026-12-10 15:26:23

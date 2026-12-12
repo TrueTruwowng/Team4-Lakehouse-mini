@@ -1,0 +1,19 @@
+# 2026-12-09 19:46:40 SEAST - insert-oracle
+Session altered.
+PL/SQL procedure successfully completed.
+1 row selected.
+1 row created.
+1 row created.
+1 row created.
+1 row created.
+Commit complete.
+1 row selected.
+INFO
+-----------------------------------------------------------------------
+Da chen 2 customers + 2 orders sai. SCN truoc=	21238095 sau=  21238099
+1 row selected.
+T		   N
+--------- ----------
+customers     308279
+orders	      308279
+2 rows selected.

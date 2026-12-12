@@ -1,0 +1,518 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="olist-data-lineage" name="Data Lineage (Bronze-Silver-Gold)">
+    <mxGraphModel dx="1462" dy="775" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2800" pageHeight="2300" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="banner_title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontFamily=Segoe UI;align=center;verticalAlign=middle;" value="&lt;b style=&#39;font-size:18px;color:#0F172A&#39;&gt;DATA LINEAGE &amp;amp; SCHEMA MAPPING — OLIST LAKEHOUSE PIPELINE (BRONZE → SILVER WAP → GOLD WAP)&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size=11px;color:#334155&#39;&gt;Iceberg Format v2 (Parquet ZSTD) · Bronze UPSERT-only (bỏ DELETE nguồn) · Silver 8 bảng trực tiếp + Quarantine (main) + Auto-Replay · Gold 7 Dim → 4 Fact → 11 Mart · [PK] = Khóa chính · Xanh dương = Cột metadata kỹ thuật&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="2740" x="20" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_bronze" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=2;startSize=38;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=2;fontColor=#1E293B;fontFamily=Segoe UI;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;" value="BRONZE — iceberg.bronze_olist (8 bảng · UPSERT-only)" vertex="1">
+          <mxGeometry height="1890" width="340" x="20" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_silver" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=2;startSize=38;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontColor=#065F46;fontFamily=Segoe UI;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;" value="SILVER — iceberg.silver (8 bảng trực tiếp · WAP)" vertex="1">
+          <mxGeometry height="1890" width="360" x="540" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_quarantine" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=2;startSize=38;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;fontColor=#991B1B;fontFamily=Segoe UI;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;" value="SILVER QUARANTINE — iceberg.silver_quarantine (ghi thẳng main · ngoài WAP · Auto-Replay)" vertex="1">
+          <mxGeometry height="385" width="880" x="20" y="2020" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_gold" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=2;startSize=38;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E40AF;fontFamily=Segoe UI;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;" value="GOLD — iceberg.gold (22 bảng · WAP theo 3 hạng: dims → facts → marts)" vertex="1">
+          <mxGeometry height="1890" width="1600" x="1160" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="b_payments" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.8;fontColor=#9A3412;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;bronze_olist.order_payments&lt;/b&gt;" vertex="1">
+          <mxGeometry height="182" width="300" x="40" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="b_payments_body" parent="b_payments" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;order_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;payment_sequential&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;payment_type&lt;br/&gt;payment_installments&lt;br/&gt;payment_value&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="152" width="300" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b_orders" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.8;fontColor=#065F46;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;bronze_olist.orders&lt;/b&gt;" vertex="1">
+          <mxGeometry height="233" width="300" x="40" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="b_orders_body" parent="b_orders" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;order_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;customer_id&lt;br/&gt;order_status&lt;br/&gt;order_purchase_timestamp&lt;br/&gt;order_approved_at&lt;br/&gt;order_delivered_carrier_date&lt;br/&gt;order_delivered_customer_date&lt;br/&gt;order_estimated_delivery_date&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="203" width="300" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b_customers" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#F3E8FF;strokeColor=#9333EA;strokeWidth=1.8;fontColor=#6B21A8;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;bronze_olist.customers&lt;/b&gt;" vertex="1">
+          <mxGeometry height="182" width="300" x="40" y="619" as="geometry" />
+        </mxCell>
+        <mxCell id="b_customers_body" parent="b_customers" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;customer_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;customer_unique_id&lt;br/&gt;customer_zip_code_prefix&lt;br/&gt;customer_city&lt;br/&gt;customer_state&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="152" width="300" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b_items" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#1E40AF;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;bronze_olist.order_items&lt;/b&gt;" vertex="1">
+          <mxGeometry height="216" width="300" x="40" y="827" as="geometry" />
+        </mxCell>
+        <mxCell id="b_items_body" parent="b_items" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;order_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;order_item_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;product_id&lt;br/&gt;seller_id&lt;br/&gt;shipping_limit_date&lt;br/&gt;price&lt;br/&gt;freight_value&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="186" width="300" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b_products" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=1.8;fontColor=#115E59;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;bronze_olist.products&lt;/b&gt;" vertex="1">
+          <mxGeometry height="250" width="300" x="40" y="1069" as="geometry" />
+        </mxCell>
+        <mxCell id="b_products_body" parent="b_products" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;product_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;product_category_name&lt;br/&gt;product_name_lenght&lt;br/&gt;product_description_lenght&lt;br/&gt;product_photos_qty&lt;br/&gt;product_weight_g&lt;br/&gt;product_length_cm&lt;br/&gt;product_height_cm&lt;br/&gt;product_width_cm&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="220" width="300" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b_cat" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#FFE4E6;strokeColor=#E11D48;strokeWidth=1.8;fontColor=#9F1239;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;bronze_olist.product_category_name_translation&lt;/b&gt;" vertex="1">
+          <mxGeometry height="131" width="300" x="40" y="1345" as="geometry" />
+        </mxCell>
+        <mxCell id="b_cat_body" parent="b_cat" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;product_category_name&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;product_category_name_english&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="101" width="300" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b_sellers" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#ECFCCB;strokeColor=#65A30D;strokeWidth=1.8;fontColor=#3F6212;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;bronze_olist.sellers&lt;/b&gt;" vertex="1">
+          <mxGeometry height="165" width="300" x="40" y="1502" as="geometry" />
+        </mxCell>
+        <mxCell id="b_sellers_body" parent="b_sellers" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;seller_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;seller_zip_code_prefix&lt;br/&gt;seller_city&lt;br/&gt;seller_state&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="135" width="300" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b_reviews" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.8;fontColor=#92400E;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;bronze_olist.order_reviews&lt;/b&gt;" vertex="1">
+          <mxGeometry height="216" width="300" x="40" y="1693" as="geometry" />
+        </mxCell>
+        <mxCell id="b_reviews_body" parent="b_reviews" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;review_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;order_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;review_score&lt;br/&gt;review_comment_title&lt;br/&gt;review_comment_message&lt;br/&gt;review_creation_date&lt;br/&gt;review_answer_timestamp&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="186" width="300" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s_payments" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.8;fontColor=#9A3412;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;silver.order_payments&lt;/b&gt;" vertex="1">
+          <mxGeometry height="182" width="310" x="565" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="s_payments_body" parent="s_payments" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;order_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;payment_sequential&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;payment_type&lt;br/&gt;payment_installments&lt;br/&gt;payment_value&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="152" width="310" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3" edge="1" parent="1" source="b_payments" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="s_payments" value="trim, lower(payment_type),&#xa;cast int, kiểm FK orders">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="243" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s_orders" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.8;fontColor=#065F46;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;silver.orders&lt;/b&gt;" vertex="1">
+          <mxGeometry height="233" width="310" x="565" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="s_orders_body" parent="s_orders" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;order_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;customer_id&lt;br/&gt;order_status&lt;br/&gt;order_purchase_timestamp&lt;br/&gt;order_approved_at&lt;br/&gt;order_delivered_carrier_date&lt;br/&gt;order_delivered_customer_date&lt;br/&gt;order_estimated_delivery_date&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="203" width="310" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4" edge="1" parent="1" source="b_orders" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="s_orders" value="trim, lower(status), kiểm ngày,&#xa;người mua &amp; thứ tự mốc ngày">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="476" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s_customers" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#F3E8FF;strokeColor=#9333EA;strokeWidth=1.8;fontColor=#6B21A8;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;silver.customers&lt;/b&gt;" vertex="1">
+          <mxGeometry height="182" width="310" x="565" y="619" as="geometry" />
+        </mxCell>
+        <mxCell id="s_customers_body" parent="s_customers" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;customer_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;customer_unique_id&lt;br/&gt;customer_zip_code_prefix&lt;br/&gt;customer_city&lt;br/&gt;customer_state&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="152" width="310" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_5" edge="1" parent="1" source="b_customers" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="s_customers" value="lower(city), upper(state),&#xa;kiểm zip 5 số &amp; state 2 chữ">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="710" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s_items" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#1E40AF;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;silver.order_items&lt;/b&gt;" vertex="1">
+          <mxGeometry height="216" width="310" x="565" y="827" as="geometry" />
+        </mxCell>
+        <mxCell id="s_items_body" parent="s_items" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;order_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;order_item_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;product_id&lt;br/&gt;seller_id&lt;br/&gt;shipping_limit_date&lt;br/&gt;price&lt;br/&gt;freight_value&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="186" width="310" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_6" edge="1" parent="1" source="b_items" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="s_items" value="trim, cast(item_id as int),&#xa;kiểm giá &gt;= 0 &amp; FK 3 cha">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="935" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s_products" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=1.8;fontColor=#115E59;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;silver.products&lt;/b&gt;" vertex="1">
+          <mxGeometry height="250" width="310" x="565" y="1069" as="geometry" />
+        </mxCell>
+        <mxCell id="s_products_body" parent="s_products" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;product_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;product_category_name&lt;br/&gt;product_name_lenght&lt;br/&gt;product_description_lenght&lt;br/&gt;product_photos_qty&lt;br/&gt;product_weight_g&lt;br/&gt;product_length_cm&lt;br/&gt;product_height_cm&lt;br/&gt;product_width_cm&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="220" width="310" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_7" edge="1" parent="1" source="b_products" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="s_products" value="trim, cast kích thước int,&#xa;kiểm giá trị không âm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="1194" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s_cat" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#FFE4E6;strokeColor=#E11D48;strokeWidth=1.8;fontColor=#9F1239;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;silver.product_category_name_translation&lt;/b&gt;" vertex="1">
+          <mxGeometry height="131" width="310" x="565" y="1345" as="geometry" />
+        </mxCell>
+        <mxCell id="s_cat_body" parent="s_cat" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;product_category_name&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;product_category_name_english&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="101" width="310" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_8" edge="1" parent="1" source="b_cat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="s_cat" value="nullif(trim(...), &#39;&#39;),&#xa;giữ metadata _source_scn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="1410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s_sellers" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#ECFCCB;strokeColor=#65A30D;strokeWidth=1.8;fontColor=#3F6212;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;silver.sellers&lt;/b&gt;" vertex="1">
+          <mxGeometry height="165" width="310" x="565" y="1502" as="geometry" />
+        </mxCell>
+        <mxCell id="s_sellers_body" parent="s_sellers" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;seller_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;seller_zip_code_prefix&lt;br/&gt;seller_city&lt;br/&gt;seller_state&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="135" width="310" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_9" edge="1" parent="1" source="b_sellers" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="s_sellers" value="lower(city), upper(state),&#xa;kiểm zip 5 số &amp; state 2 chữ">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="1584" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s_reviews" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.8;fontColor=#92400E;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;silver.order_reviews&lt;/b&gt;" vertex="1">
+          <mxGeometry height="216" width="310" x="565" y="1693" as="geometry" />
+        </mxCell>
+        <mxCell id="s_reviews_body" parent="s_reviews" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;review_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;order_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;review_score&lt;br/&gt;review_comment_title&lt;br/&gt;review_comment_message&lt;br/&gt;review_creation_date&lt;br/&gt;review_answer_timestamp&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="186" width="310" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_10" edge="1" parent="1" source="b_reviews" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#334155;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="s_reviews" value="cast(review_score 1..5),&#xa;kiểm ngày &amp; FK orders">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="1801" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s_quarantine" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.8;dashed=1;dashPattern=6 4;fontColor=#991B1B;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;silver_quarantine.rejected_records&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Ghi thẳng main (ngoài WAP) · Delete+Append theo (run_id, table)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="290" width="430" x="40" y="2072" as="geometry" />
+        </mxCell>
+        <mxCell id="s_quarantine_body" parent="s_quarantine" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;run_id (UUID5)&lt;br/&gt;table_name&lt;br/&gt;record_pk (JSON)&lt;br/&gt;reason_code&lt;br/&gt;reason_detail&lt;br/&gt;payload_json&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_batch_id&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_source_scn&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;&lt;b&gt;_ingested_at&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;quarantined_at&lt;br/&gt;status (PENDING / DEAD / RESOLVED / REJECTED)&lt;br/&gt;retry_count (max 3) &amp;amp; first_failed_at (TTL 72h)&lt;br/&gt;resolved_at / resolved_run_id / accepted_on_abandon&lt;br/&gt;rejected_at / rejected_by / rejected_reason&lt;/div&gt;" vertex="1">
+          <mxGeometry height="254" width="430" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="q_policy_note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#F87171;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10.5;fontColor=#7F1D1D;align=left;verticalAlign=top;spacing=10;" value="&lt;b&gt;Quy tắc cách ly &amp; Auto-Replay (8 bảng Silver → Quarantine)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;• Mọi dòng vi phạm chất lượng mức dòng (REQUIRED_NULL, INVALID_FORMAT,&lt;br/&gt;  INVALID_RANGE, INVALID_DATE, INVALID_ORDER_STATUS, INVALID_PAYMENT_TYPE,&lt;br/&gt;  ORPHAN_FK) được tách thẳng vào &lt;b&gt;rejected_records&lt;/b&gt; trên &lt;b&gt;main&lt;/b&gt;.&lt;br/&gt;• &lt;b&gt;Ngưỡng dừng:&lt;/b&gt; dim 0,5% (sàn 20 dòng), fact 2% (sàn 100 dòng), trần cứng 10%.&lt;br/&gt;• &lt;b&gt;ORPHAN_FK → PENDING:&lt;/b&gt; lượt daily sau tự &lt;b&gt;Auto-Replay&lt;/b&gt; (tối đa 3 lượt / 72h).&lt;br/&gt;• &lt;b&gt;Lỗi giá trị → DEAD:&lt;/b&gt; sửa ở Oracle sẽ tự &lt;b&gt;RESOLVED&lt;/b&gt;; không sửa được dùng &lt;b&gt;REJECTED&lt;/b&gt;.&lt;br/&gt;• &lt;b&gt;silver_abandon:&lt;/b&gt; bật &lt;i&gt;accepted_on_abandon=true&lt;/i&gt; để lượt sau chạy tiếp không cần Full." vertex="1">
+          <mxGeometry height="290" width="385" x="495" y="2072" as="geometry" />
+        </mxCell>
+        <mxCell id="e_11" edge="1" parent="1" source="s_reviews" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#DC2626;strokeWidth=1.6;dashed=1;dashPattern=6 4;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1.0;exitDx=0;exitDy=0;entryX=0.82;entryY=0.0;entryDx=0;entryDy=0;" target="s_quarantine" value="8 bảng Silver → dòng lỗi vào Quarantine">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="642" y="2000" />
+              <mxPoint x="393" y="2000" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_12" edge="1" parent="1" source="s_quarantine" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#EA580C;strokeWidth=1.6;dashed=1;dashPattern=6 4;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.45;exitDx=0;exitDy=0;entryX=0.0;entryY=0.8;entryDx=0;entryDy=0;" target="s_items" value="Auto-Replay PENDING (ORPHAN_FK)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="10" y="2202" />
+              <mxPoint x="10" y="1995" />
+              <mxPoint x="522" y="1995" />
+              <mxPoint x="522" y="1000" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_dim_pay" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.8;fontColor=#9A3412;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;gold.dim_payment_type&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng dims (WAP)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="86" width="300" x="1195" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dim_pay_body" parent="g_dim_pay" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;payment_type_key&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;payment_type&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="300" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dim_date" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#E0E7FF;strokeColor=#4F46E5;strokeWidth=1.8;fontColor=#3730A3;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;gold.dim_date&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng dims (WAP)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="205" width="300" x="1195" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dim_date_body" parent="g_dim_date" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;date_key (yyyyMMdd)&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;calendar_date&lt;br/&gt;calendar_year&lt;br/&gt;calendar_quarter&lt;br/&gt;calendar_month&lt;br/&gt;month_name&lt;br/&gt;week_of_year&lt;br/&gt;day_of_month&lt;br/&gt;day_of_week&lt;/div&gt;" vertex="1">
+          <mxGeometry height="169" width="300" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dim_status" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.8;fontColor=#065F46;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;gold.dim_order_status&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng dims (WAP)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="137" width="300" x="1195" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dim_status_body" parent="g_dim_status" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;status_key&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;order_status&lt;br/&gt;is_delivered&lt;br/&gt;is_cancelled&lt;br/&gt;is_unavailable&lt;/div&gt;" vertex="1">
+          <mxGeometry height="101" width="300" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dim_cust" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#F3E8FF;strokeColor=#9333EA;strokeWidth=1.8;fontColor=#6B21A8;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;gold.dim_customer&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng dims (WAP)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="137" width="300" x="1195" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dim_cust_body" parent="g_dim_cust" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;customer_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;customer_unique_id&lt;br/&gt;customer_zip_code_prefix&lt;br/&gt;customer_city&lt;br/&gt;customer_state&lt;/div&gt;" vertex="1">
+          <mxGeometry height="101" width="300" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dim_prod" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=1.8;fontColor=#115E59;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;gold.dim_product&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng dims (WAP)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="239" width="300" x="1195" y="925" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dim_prod_body" parent="g_dim_prod" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;product_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;category_key&lt;br/&gt;product_category_name_english&lt;br/&gt;product_category_name&lt;br/&gt;product_name_lenght&lt;br/&gt;product_description_lenght&lt;br/&gt;product_photos_qty&lt;br/&gt;product_weight_g&lt;br/&gt;product_length_cm&lt;br/&gt;product_height_cm&lt;br/&gt;product_width_cm&lt;/div&gt;" vertex="1">
+          <mxGeometry height="203" width="300" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dim_cat" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#FFE4E6;strokeColor=#E11D48;strokeWidth=1.8;fontColor=#9F1239;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;gold.dim_category&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng dims (WAP)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="103" width="300" x="1195" y="1235" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dim_cat_body" parent="g_dim_cat" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;category_key&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;product_category_name&lt;br/&gt;product_category_name_english&lt;/div&gt;" vertex="1">
+          <mxGeometry height="67" width="300" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dim_seller" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#ECFCCB;strokeColor=#65A30D;strokeWidth=1.8;fontColor=#3F6212;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;gold.dim_seller&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng dims (WAP)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="120" width="300" x="1195" y="1425" as="geometry" />
+        </mxCell>
+        <mxCell id="g_dim_seller_body" parent="g_dim_seller" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;seller_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;seller_zip_code_prefix&lt;br/&gt;seller_city&lt;br/&gt;seller_state&lt;/div&gt;" vertex="1">
+          <mxGeometry height="84" width="300" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_fct_pay" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.8;fontColor=#9A3412;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;gold.fct_order_payments&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng facts · partition months(purchase_ts)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="154" width="330" x="1665" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="g_fct_pay_body" parent="g_fct_pay" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;payment_key&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;order_id&lt;br/&gt;payment_sequential&lt;br/&gt;payment_type_key&lt;br/&gt;payment_installments&lt;br/&gt;payment_value&lt;/div&gt;" vertex="1">
+          <mxGeometry height="118" width="330" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_fct_orders" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.8;fontColor=#065F46;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;gold.fct_orders&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng facts · partition months(purchase_ts)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="562" width="330" x="1665" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="g_fct_orders_body" parent="g_fct_orders" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;order_id&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;customer_id&lt;br/&gt;customer_unique_id&lt;br/&gt;customer_state&lt;br/&gt;status_key&lt;br/&gt;order_status&lt;br/&gt;order_purchase_date_key&lt;br/&gt;estimated_delivery_date_key&lt;br/&gt;order_purchase_month&lt;br/&gt;order_purchase_quarter&lt;br/&gt;order_item_count&lt;br/&gt;item_value&lt;br/&gt;freight_value&lt;br/&gt;order_value&lt;br/&gt;payment_count&lt;br/&gt;payment_value&lt;br/&gt;review_count&lt;br/&gt;average_review_score&lt;br/&gt;is_delivered&lt;br/&gt;is_cancelled&lt;br/&gt;is_unavailable&lt;br/&gt;has_delivery_dates&lt;br/&gt;is_delivered_on_time&lt;br/&gt;delivery_delay_days&lt;br/&gt;delivery_delay_bucket&lt;br/&gt;purchase_to_approved_hours&lt;br/&gt;approved_to_carrier_hours&lt;br/&gt;purchase_to_customer_days&lt;br/&gt;carrier_to_customer_days&lt;br/&gt;order_purchase_timestamp ... (5 mốc ngày)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="526" width="330" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_fct_items" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#1E40AF;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;gold.fct_order_items&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng facts · partition months(purchase_ts)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="188" width="330" x="1665" y="1075" as="geometry" />
+        </mxCell>
+        <mxCell id="g_fct_items_body" parent="g_fct_items" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;order_item_key&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;order_id&lt;br/&gt;order_item_id&lt;br/&gt;product_id&lt;br/&gt;seller_id&lt;br/&gt;order_purchase_date_key&lt;br/&gt;item_value&lt;br/&gt;freight_value&lt;/div&gt;" vertex="1">
+          <mxGeometry height="152" width="330" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_fct_reviews" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.8;fontColor=#92400E;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;gold.fct_order_reviews&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng facts · partition months(purchase_ts)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="188" width="330" x="1665" y="1365" as="geometry" />
+        </mxCell>
+        <mxCell id="g_fct_reviews_body" parent="g_fct_reviews" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;&lt;b&gt;review_key&lt;/b&gt; &lt;font color=&#39;#B45309&#39;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;review_id&lt;br/&gt;order_id&lt;br/&gt;review_score&lt;br/&gt;review_creation_date_key&lt;br/&gt;review_answer_date_key&lt;br/&gt;has_comment&lt;br/&gt;answer_days&lt;/div&gt;" vertex="1">
+          <mxGeometry height="152" width="330" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_marts_sales" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.8;fontColor=#065F46;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;Nhóm Mart Doanh thu &amp;amp; Đơn hàng (Q01–Q03)&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng marts (WAP · đọc gold_candidate)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="120" width="540" x="2180" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="g_marts_sales_body" parent="g_marts_sales" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;mart_orders_monthly         (M01–M04, tăng trưởng MoM/QoQ)&lt;br/&gt;mart_orders_by_state        (M05–M06, tỷ trọng theo bang)&lt;br/&gt;mart_order_status           (M07–M09, cơ cấu 8 trạng thái)&lt;br/&gt;mart_payment_summary        (phân tích thanh toán &amp;amp; trả góp)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="84" width="540" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_marts_catalog" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=1.8;fontColor=#115E59;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;Nhóm Mart Danh mục &amp;amp; Người bán (Q04–Q06)&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng marts (WAP · đọc gold_candidate)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="103" width="540" x="2180" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="g_marts_catalog_body" parent="g_marts_catalog" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;mart_product_sales          (M10–M11, xếp hạng danh mục)&lt;br/&gt;mart_category_share_monthly (M12–M13, tỷ trọng danh mục/quý)&lt;br/&gt;mart_seller_sales           (M14–M17, tập trung top 10% seller)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="67" width="540" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_marts_customer" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#F3E8FF;strokeColor=#9333EA;strokeWidth=1.8;fontColor=#6B21A8;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;Nhóm Mart Khách hàng (Q07)&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng marts (WAP · đọc gold_candidate)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="76" width="540" x="2180" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="g_marts_customer_body" parent="g_marts_customer" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;mart_customer_value         (M18–M24, mua lặp lại &amp;amp; chi tiêu)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="540" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="g_marts_delivery" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.8;fontColor=#92400E;fontFamily=Segoe UI;fontSize=11.5;align=center;verticalAlign=middle;swimlaneFillColor=#FFFFFF;collapsible=0;" value="&lt;b&gt;Nhóm Mart Giao hàng &amp;amp; Đánh giá (Q08–Q10)&lt;/b&gt;&lt;br/&gt;&lt;font style=&#39;font-size:9.5px;font-weight:normal;color:#334155&#39;&gt;Hạng marts (WAP · đọc gold_candidate)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="103" width="540" x="2180" y="1075" as="geometry" />
+        </mxCell>
+        <mxCell id="g_marts_delivery_body" parent="g_marts_delivery" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=9;spacingRight=6;spacingTop=6;overflow=hidden;whiteSpace=wrap;fontFamily=Consolas;fontSize=10.5;fontColor=#0F172A;" value="&lt;div style=&#39;line-height:1.4;text-align:left;&#39;&gt;mart_delivery_performance   (M25–M28, tỷ lệ giao đúng hạn)&lt;br/&gt;mart_delivery_stages        (M29–M31, thời gian từng chặng)&lt;br/&gt;mart_delivery_review        (M32–M35, điểm review theo độ trễ)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="67" width="540" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="gold_note_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#93C5FD;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10.5;fontColor=#1E3A8A;align=left;verticalAlign=top;spacing=10;" value="&lt;b&gt;Ghi chú tầng Gold &amp; Khai thác Trino&lt;/b&gt;&lt;br/&gt;• Toàn bộ 22 bảng Gold dựng trên nhánh &lt;b&gt;wap_gold_&amp;lt;uuid&amp;gt;&lt;/b&gt;.&lt;br/&gt;• Đầu vào Silver được ghim cố định theo &lt;b&gt;VERSION AS OF &amp;lt;snapshot_id&amp;gt;&lt;/b&gt;.&lt;br/&gt;• &lt;b&gt;gold_facts_audit:&lt;/b&gt; kiểm &lt;i&gt;assert_gold_core_contract&lt;/i&gt; &amp; cảnh báo&lt;br/&gt;  &lt;i&gt;warn_orders_payment_item_mismatch&lt;/i&gt; (severity=warn).&lt;br/&gt;• &lt;b&gt;gold_marts_audit:&lt;/b&gt; đối soát &lt;i&gt;assert_gold_marts_contract&lt;/i&gt; (423/423 KPI).&lt;br/&gt;• Người dùng BI &amp; Grafana đọc qua &lt;b&gt;Trino 484&lt;/b&gt; (user chỉ đọc &lt;i&gt;trino_analyst&lt;/i&gt;)." vertex="1">
+          <mxGeometry height="180" width="540" x="2180" y="1365" as="geometry" />
+        </mxCell>
+        <mxCell id="e_13" edge="1" parent="1" source="s_payments" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#EA580C;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.35;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="g_dim_pay" value="distinct payment_type">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="216" />
+              <mxPoint x="960" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_14" edge="1" parent="1" source="s_orders" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#4F46E5;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.0;entryY=0.45;entryDx=0;entryDy=0;" target="g_dim_date" value="min..max mốc ngày">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="418" />
+              <mxPoint x="980" y="377" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_15" edge="1" parent="1" source="s_orders" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#059669;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.65;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="g_dim_status" value="distinct status + cờ">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="511" />
+              <mxPoint x="1010" y="604" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_16" edge="1" parent="1" source="s_customers" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#9333EA;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="g_dim_cust" value="copy 5 cột">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="710" />
+              <mxPoint x="1030" y="784" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_17" edge="1" parent="1" source="s_products" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#0D9488;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.35;exitDx=0;exitDy=0;entryX=0.0;entryY=0.6;entryDx=0;entryDy=0;" target="g_dim_prod" value="copy + join category">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="1156" />
+              <mxPoint x="1050" y="1068" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_18" edge="1" parent="1" source="s_products" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#E11D48;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.72;exitDx=0;exitDy=0;entryX=0.0;entryY=0.3;entryDx=0;entryDy=0;" target="g_dim_cat" value="bổ sung mã chưa dịch">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="1249" />
+              <mxPoint x="1020" y="1266" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_19" edge="1" parent="1" source="s_cat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#E11D48;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.72;entryDx=0;entryDy=0;" target="g_dim_cat" value="tên tiếng Anh + mặc định">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1070" y="1410" />
+              <mxPoint x="1070" y="1309" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_20" edge="1" parent="1" source="s_sellers" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#65A30D;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="g_dim_seller" value="copy 4 cột">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="1584" />
+              <mxPoint x="1090" y="1485" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_21" edge="1" parent="1" source="s_reviews" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#4F46E5;strokeWidth=1.6;dashed=1;dashPattern=6 4;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.3;exitDx=0;exitDy=0;entryX=0.0;entryY=0.82;entryDx=0;entryDy=0;" target="g_dim_date" value="mốc ngày review">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="935" y="1758" />
+              <mxPoint x="935" y="453" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_22" edge="1" parent="1" source="s_payments" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#EA580C;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.72;exitDx=0;exitDy=0;entryX=0.0;entryY=0.3;entryDx=0;entryDy=0;" target="g_fct_pay" value="snapshot Silver payments">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1115" y="283" />
+              <mxPoint x="1115" y="256" />
+              <mxPoint x="1545" y="256" />
+              <mxPoint x="1545" y="198" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_23" edge="1" parent="1" source="s_orders" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#059669;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.48;exitDx=0;exitDy=0;entryX=0.0;entryY=0.14;entryDx=0;entryDy=0;" target="g_fct_orders" value="snapshot Silver orders">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1135" y="472" />
+              <mxPoint x="1135" y="512" />
+              <mxPoint x="1565" y="512" />
+              <mxPoint x="1565" y="464" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_24" edge="1" parent="1" source="s_items" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="g_fct_items" value="join orders lấy purchase_date_key">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1125" y="935" />
+              <mxPoint x="1125" y="890" />
+              <mxPoint x="1585" y="890" />
+              <mxPoint x="1585" y="1169" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_25" edge="1" parent="1" source="s_reviews" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#D97706;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.65;exitDx=0;exitDy=0;entryX=0.0;entryY=0.55;entryDx=0;entryDy=0;" target="g_fct_reviews" value="tính has_comment &amp; answer_days">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1110" y="1833" />
+              <mxPoint x="1110" y="1600" />
+              <mxPoint x="1565" y="1600" />
+              <mxPoint x="1565" y="1468" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_26" edge="1" parent="1" source="g_dim_cat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#E11D48;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" target="g_dim_prod" value="category_key">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1345" y="1199" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_27" edge="1" parent="1" source="g_dim_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#EA580C;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.65;exitDx=0;exitDy=0;entryX=0.0;entryY=0.65;entryDx=0;entryDy=0;" target="g_fct_pay" value="payment_type_key">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1610" y="208" />
+              <mxPoint x="1610" y="252" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_28" edge="1" parent="1" source="g_dim_status" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#059669;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.36;entryDx=0;entryDy=0;" target="g_fct_orders" value="status_key">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1615" y="604" />
+              <mxPoint x="1615" y="587" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_29" edge="1" parent="1" source="g_dim_cust" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#9333EA;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.58;entryDx=0;entryDy=0;" target="g_fct_orders" value="customer_unique_id, state">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1630" y="784" />
+              <mxPoint x="1630" y="711" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_30" edge="1" parent="1" source="g_fct_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#EA580C;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="g_fct_orders" value="payment_agg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1830" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_31" edge="1" parent="1" source="g_fct_items" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" target="g_fct_orders" value="item_agg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1830" y="1011" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_32" edge="1" parent="1" source="g_fct_reviews" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#D97706;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.0;entryY=0.88;entryDx=0;entryDy=0;" target="g_fct_orders" value="review_agg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1635" y="1412" />
+              <mxPoint x="1635" y="880" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_33" edge="1" parent="1" source="g_fct_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#EA580C;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.25;entryDx=0;entryDy=0;" target="g_marts_sales" value="thanh toán">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2050" y="229" />
+              <mxPoint x="2050" y="245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_34" edge="1" parent="1" source="g_fct_orders" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#059669;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.16;exitDx=0;exitDy=0;entryX=0.0;entryY=0.65;entryDx=0;entryDy=0;" target="g_marts_sales" value="đơn hàng &amp; doanh thu">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2030" y="475" />
+              <mxPoint x="2030" y="293" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_35" edge="1" parent="1" source="g_fct_orders" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#0D9488;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.42;exitDx=0;exitDy=0;entryX=0.0;entryY=0.35;entryDx=0;entryDy=0;" target="g_marts_catalog" value="đơn đã giao">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2070" y="621" />
+              <mxPoint x="2070" y="596" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_36" edge="1" parent="1" source="g_fct_items" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.35;exitDx=0;exitDy=0;entryX=0.0;entryY=0.72;entryDx=0;entryDy=0;" target="g_marts_catalog" value="item + dim_product/seller">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2110" y="1141" />
+              <mxPoint x="2110" y="634" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_37" edge="1" parent="1" source="g_fct_orders" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#9333EA;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.68;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="g_marts_customer" value="nhóm customer_unique_id">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2050" y="767" />
+              <mxPoint x="2050" y="908" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_38" edge="1" parent="1" source="g_fct_orders" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#D97706;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.85;exitDx=0;exitDy=0;entryX=0.0;entryY=0.3;entryDx=0;entryDy=0;" target="g_marts_delivery" value="độ trễ &amp; thời gian chặng">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2090" y="863" />
+              <mxPoint x="2090" y="1106" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_39" edge="1" parent="1" source="g_fct_reviews" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;strokeColor=#D97706;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=10;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.75;entryDx=0;entryDy=0;" target="g_marts_delivery" value="điểm review">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2135" y="1459" />
+              <mxPoint x="2135" y="1152" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

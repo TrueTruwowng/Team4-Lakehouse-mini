@@ -1,0 +1,3 @@
+customer_id,customer_unique_id,customer_zip_code_prefix,customer_city,customer_state
+S3B-K2-cityblank,S3B-U2,01001, ,SP
+S3B-K3-stateS1,S3B-U3,01001,sao paulo,S1

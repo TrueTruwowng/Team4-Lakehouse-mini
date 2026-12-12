@@ -1,0 +1,127 @@
+2026-12-10 07:54:38.286 INFO    ::group::Pre Execute
+2026-12-10 07:54:38.459 INFO    DAG bundles loaded: dags-folder
+2026-12-10 07:54:38.461 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 07:54:38.514 INFO    Worker startup parse complete
+2026-12-10 07:54:38.621 INFO    ::endgroup::
+2026-12-10 07:54:38.741 INFO    run_dbt.py gold audit --run-id ae9c7715-d935-53e4-b392-14c5fac96ca4 --tier dims
+2026-12-10 07:54:44.312 INFO    Running with dbt=1.12.7
+2026-12-10 07:54:50.029 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 07:54:51.371 INFO    1 of 37 START test not_null_dim_category_category_key .......................... [RUN]
+2026-12-10 07:54:51.500 INFO    1 of 37 PASS not_null_dim_category_category_key ................................ [PASS in 0.13s]
+2026-12-10 07:54:51.502 INFO    2 of 37 START test not_null_dim_category_product_category_name_english ......... [RUN]
+2026-12-10 07:54:51.593 INFO    2 of 37 PASS not_null_dim_category_product_category_name_english ............... [PASS in 0.09s]
+2026-12-10 07:54:51.596 INFO    3 of 37 START test not_null_dim_customer_customer_city ......................... [RUN]
+2026-12-10 07:54:51.673 INFO    3 of 37 PASS not_null_dim_customer_customer_city ............................... [PASS in 0.08s]
+2026-12-10 07:54:51.676 INFO    4 of 37 START test not_null_dim_customer_customer_id ........................... [RUN]
+2026-12-10 07:54:51.749 INFO    4 of 37 PASS not_null_dim_customer_customer_id ................................. [PASS in 0.07s]
+2026-12-10 07:54:51.750 INFO    5 of 37 START test not_null_dim_customer_customer_state ........................ [RUN]
+2026-12-10 07:54:51.827 INFO    5 of 37 PASS not_null_dim_customer_customer_state .............................. [PASS in 0.08s]
+2026-12-10 07:54:51.829 INFO    6 of 37 START test not_null_dim_customer_customer_unique_id .................... [RUN]
+2026-12-10 07:54:51.901 INFO    6 of 37 PASS not_null_dim_customer_customer_unique_id .......................... [PASS in 0.07s]
+2026-12-10 07:54:51.903 INFO    7 of 37 START test not_null_dim_customer_customer_zip_code_prefix .............. [RUN]
+2026-12-10 07:54:51.995 INFO    7 of 37 PASS not_null_dim_customer_customer_zip_code_prefix .................... [PASS in 0.09s]
+2026-12-10 07:54:51.998 INFO    8 of 37 START test not_null_dim_date_calendar_month ............................ [RUN]
+2026-12-10 07:54:52.156 INFO    8 of 37 PASS not_null_dim_date_calendar_month .................................. [PASS in 0.16s]
+2026-12-10 07:54:52.158 INFO    9 of 37 START test not_null_dim_date_calendar_quarter .......................... [RUN]
+2026-12-10 07:54:52.362 INFO    9 of 37 PASS not_null_dim_date_calendar_quarter ................................ [PASS in 0.20s]
+2026-12-10 07:54:52.365 INFO    10 of 37 START test not_null_dim_date_calendar_year ............................ [RUN]
+2026-12-10 07:54:52.479 INFO    10 of 37 PASS not_null_dim_date_calendar_year .................................. [PASS in 0.11s]
+2026-12-10 07:54:52.480 INFO    11 of 37 START test not_null_dim_date_date_key ................................. [RUN]
+2026-12-10 07:54:52.545 INFO    11 of 37 PASS not_null_dim_date_date_key ....................................... [PASS in 0.06s]
+2026-12-10 07:54:52.547 INFO    12 of 37 START test not_null_dim_date_day_of_month ............................. [RUN]
+2026-12-10 07:54:52.612 INFO    12 of 37 PASS not_null_dim_date_day_of_month ................................... [PASS in 0.06s]
+2026-12-10 07:54:52.614 INFO    13 of 37 START test not_null_dim_date_day_of_week .............................. [RUN]
+2026-12-10 07:54:52.683 INFO    13 of 37 PASS not_null_dim_date_day_of_week .................................... [PASS in 0.07s]
+2026-12-10 07:54:52.685 INFO    14 of 37 START test not_null_dim_date_month_name ............................... [RUN]
+2026-12-10 07:54:52.763 INFO    14 of 37 PASS not_null_dim_date_month_name ..................................... [PASS in 0.08s]
+2026-12-10 07:54:52.765 INFO    15 of 37 START test not_null_dim_date_week_of_year ............................. [RUN]
+2026-12-10 07:54:52.889 INFO    15 of 37 PASS not_null_dim_date_week_of_year ................................... [PASS in 0.12s]
+2026-12-10 07:54:52.894 INFO    16 of 37 START test not_null_dim_order_status_is_cancelled ..................... [RUN]
+2026-12-10 07:54:52.998 INFO    16 of 37 PASS not_null_dim_order_status_is_cancelled ........................... [PASS in 0.10s]
+2026-12-10 07:54:52.999 INFO    17 of 37 START test not_null_dim_order_status_is_delivered ..................... [RUN]
+2026-12-10 07:54:53.065 INFO    17 of 37 PASS not_null_dim_order_status_is_delivered ........................... [PASS in 0.06s]
+2026-12-10 07:54:53.067 INFO    18 of 37 START test not_null_dim_order_status_is_unavailable ................... [RUN]
+2026-12-10 07:54:53.139 INFO    18 of 37 PASS not_null_dim_order_status_is_unavailable ......................... [PASS in 0.07s]
+2026-12-10 07:54:53.144 INFO    19 of 37 START test not_null_dim_order_status_order_status ..................... [RUN]
+2026-12-10 07:54:53.226 INFO    19 of 37 PASS not_null_dim_order_status_order_status ........................... [PASS in 0.08s]
+2026-12-10 07:54:53.229 INFO    20 of 37 START test not_null_dim_order_status_status_key ....................... [RUN]
+2026-12-10 07:54:53.321 INFO    20 of 37 PASS not_null_dim_order_status_status_key ............................. [PASS in 0.09s]
+2026-12-10 07:54:53.322 INFO    21 of 37 START test not_null_dim_payment_type_payment_type ..................... [RUN]
+2026-12-10 07:54:53.407 INFO    21 of 37 PASS not_null_dim_payment_type_payment_type ........................... [PASS in 0.08s]
+2026-12-10 07:54:53.409 INFO    22 of 37 START test not_null_dim_payment_type_payment_type_key ................. [RUN]
+2026-12-10 07:54:53.482 INFO    22 of 37 PASS not_null_dim_payment_type_payment_type_key ....................... [PASS in 0.07s]
+2026-12-10 07:54:53.485 INFO    23 of 37 START test not_null_dim_product_category_key .......................... [RUN]
+2026-12-10 07:54:53.568 INFO    23 of 37 PASS not_null_dim_product_category_key ................................ [PASS in 0.08s]
+2026-12-10 07:54:53.570 INFO    24 of 37 START test not_null_dim_product_product_category_name_english ......... [RUN]
+2026-12-10 07:54:53.646 INFO    24 of 37 PASS not_null_dim_product_product_category_name_english ............... [PASS in 0.07s]
+2026-12-10 07:54:53.649 INFO    25 of 37 START test not_null_dim_product_product_id ............................ [RUN]
+2026-12-10 07:54:53.721 INFO    25 of 37 PASS not_null_dim_product_product_id .................................. [PASS in 0.07s]
+2026-12-10 07:54:53.724 INFO    26 of 37 START test not_null_dim_seller_seller_city ............................ [RUN]
+2026-12-10 07:54:53.804 INFO    26 of 37 PASS not_null_dim_seller_seller_city .................................. [PASS in 0.08s]
+2026-12-10 07:54:53.807 INFO    27 of 37 START test not_null_dim_seller_seller_id .............................. [RUN]
+2026-12-10 07:54:53.886 INFO    27 of 37 PASS not_null_dim_seller_seller_id .................................... [PASS in 0.08s]
+2026-12-10 07:54:53.889 INFO    28 of 37 START test not_null_dim_seller_seller_state ........................... [RUN]
+2026-12-10 07:54:54.044 INFO    28 of 37 PASS not_null_dim_seller_seller_state ................................. [PASS in 0.15s]
+2026-12-10 07:54:54.047 INFO    29 of 37 START test not_null_dim_seller_seller_zip_code_prefix ................. [RUN]
+2026-12-10 07:54:54.125 INFO    29 of 37 PASS not_null_dim_seller_seller_zip_code_prefix ....................... [PASS in 0.08s]
+2026-12-10 07:54:54.135 INFO    30 of 37 START test relationships_dim_product_category_key__category_key__ref_dim_category_  [RUN]
+2026-12-10 07:54:54.593 INFO    30 of 37 PASS relationships_dim_product_category_key__category_key__ref_dim_category_  [PASS in 0.46s]
+2026-12-10 07:54:54.595 INFO    31 of 37 START test unique_dim_category_category_key ........................... [RUN]
+2026-12-10 07:54:54.909 INFO    31 of 37 PASS unique_dim_category_category_key ................................. [PASS in 0.31s]
+2026-12-10 07:54:54.911 INFO    32 of 37 START test unique_dim_customer_customer_id ............................ [RUN]
+2026-12-10 07:54:56.434 INFO    32 of 37 PASS unique_dim_customer_customer_id .................................. [PASS in 1.50s]
+2026-12-10 07:54:56.434 INFO    33 of 37 START test unique_dim_date_date_key ................................... [RUN]
+2026-12-10 07:54:56.659 INFO    33 of 37 PASS unique_dim_date_date_key ......................................... [PASS in 0.25s]
+2026-12-10 07:54:56.661 INFO    34 of 37 START test unique_dim_order_status_status_key ......................... [RUN]
+2026-12-10 07:54:56.860 INFO    34 of 37 PASS unique_dim_order_status_status_key ............................... [PASS in 0.20s]
+2026-12-10 07:54:56.862 INFO    35 of 37 START test unique_dim_payment_type_payment_type_key ................... [RUN]
+2026-12-10 07:54:57.079 INFO    35 of 37 PASS unique_dim_payment_type_payment_type_key ......................... [PASS in 0.22s]
+2026-12-10 07:54:57.081 INFO    36 of 37 START test unique_dim_product_product_id .............................. [RUN]
+2026-12-10 07:54:57.579 INFO    36 of 37 PASS unique_dim_product_product_id .................................... [PASS in 0.49s]
+2026-12-10 07:54:57.583 INFO    37 of 37 START test unique_dim_seller_seller_id ................................ [RUN]
+2026-12-10 07:54:57.805 INFO    37 of 37 PASS unique_dim_seller_seller_id ...................................... [PASS in 0.22s]
+2026-12-10 07:54:58.020 INFO    Completed successfully
+2026-12-10 07:54:58.020 INFO    Done. PASS=37 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=37
+2026-12-10 07:55:01.799 INFO    Audit gold dims [OK]: số dòng ứng viên {'dim_category': 74, 'dim_customer': 308279, 'dim_date': 3772, 'dim_order_status': 9, 'dim_payment_type': 6, 'dim_product': 33259, 'dim_seller': 3151}
+2026-12-10 07:55:01.800 INFO    Test đạt [gold dims] (37):
+  PASS not_null_dim_category_category_key
+  PASS not_null_dim_category_product_category_name_english
+  PASS not_null_dim_customer_customer_city
+  PASS not_null_dim_customer_customer_id
+  PASS not_null_dim_customer_customer_state
+  PASS not_null_dim_customer_customer_unique_id
+  PASS not_null_dim_customer_customer_zip_code_prefix
+  PASS not_null_dim_date_calendar_month
+  PASS not_null_dim_date_calendar_quarter
+  PASS not_null_dim_date_calendar_year
+  PASS not_null_dim_date_date_key
+  PASS not_null_dim_date_day_of_month
+  PASS not_null_dim_date_day_of_week
+  PASS not_null_dim_date_month_name
+  PASS not_null_dim_date_week_of_year
+  PASS not_null_dim_order_status_is_cancelled
+  PASS not_null_dim_order_status_is_delivered
+  PASS not_null_dim_order_status_is_unavailable
+  PASS not_null_dim_order_status_order_status
+  PASS not_null_dim_order_status_status_key
+  PASS not_null_dim_payment_type_payment_type
+  PASS not_null_dim_payment_type_payment_type_key
+  PASS not_null_dim_product_category_key
+  PASS not_null_dim_product_product_category_name_english
+  PASS not_null_dim_product_product_id
+  PASS not_null_dim_seller_seller_city
+  PASS not_null_dim_seller_seller_id
+  PASS not_null_dim_seller_seller_state
+  PASS not_null_dim_seller_seller_zip_code_prefix
+  PASS relationships_dim_product_category_key__category_key__ref_dim_category_
+  PASS unique_dim_category_category_key
+  PASS unique_dim_customer_customer_id
+  PASS unique_dim_date_date_key
+  PASS unique_dim_order_status_status_key
+  PASS unique_dim_payment_type_payment_type_key
+  PASS unique_dim_product_product_id
+  PASS unique_dim_seller_seller_id
+2026-12-10 07:55:01.800 INFO    Done. Returned value was: {'run_id': 'ae9c7715-d935-53e4-b392-14c5fac96ca4', 'layer': 'gold', 'step': 'audit', 'table': 'dims', 'status': 'OK', 'error': None, 'checks': {'row_counts': {'dim_category': 74, 'dim_customer': 308279, 'dim_date': 3772, 'dim_order_status': 9, 'dim_payment_type': 6, 'dim_product': 33259, 'dim_seller': 3151}, 'dbt_invocations': ['5fe0c33b-60dc-4275-8b07-4591b86e52e5'], 'tests_total': 37, 'tests_passed': 37}, 'tests_passed': ['test.lakehouse.not_null_dim_category_category_key.f4d727b6c2', 'test.lakehouse.not_null_dim_category_product_category_name_english.6fe2c781c4', 'test.lakehouse.not_null_dim_customer_customer_city.98bef70201', 'test.lakehouse.not_null_dim_customer_customer_id.9775012dfc', 'test.lakehouse.not_null_dim_customer_customer_state.4dc0500c82', 'test.lakehouse.not_null_dim_customer_customer_unique_id.0020205ea4', 'test.lakehouse.not_null_dim_customer_customer_zip_code_prefix.09a71b4a65', 'test.lakehouse.not_null_dim_date_calendar_month.df6e50e84a', 'test.lakehouse.not_null_dim_date_calendar_quarter.74289957c8', 'test.lakehouse.not_null_dim_date_calendar_year.250e3895a5', 'test.lakehouse.not_null_dim_date_date_key.881d0a31b6', 'test.lakehouse.not_null_dim_date_day_of_month.8ae109937d', 'test.lakehouse.not_null_dim_date_day_of_week.45321d6610', 'test.lakehouse.not_null_dim_date_month_name.f33095fb66', 'test.lakehouse.not_null_dim_date_week_of_year.eb48aa310d', 'test.lakehouse.not_null_dim_order_status_is_cancelled.a1e9259b92', 'test.lakehouse.not_null_dim_order_status_is_delivered.d1d974fa53', 'test.lakehouse.not_null_dim_order_status_is_unavailable.34ffdffbb4', 'test.lakehouse.not_null_dim_order_status_order_status.4126b37c44', 'test.lakehouse.not_null_dim_order_status_status_key.7932cb5755', 'test.lakehouse.not_null_dim_payment_type_payment_type.fc8226f626', 'test.lakehouse.not_null_dim_payment_type_payment_type_key.4606a9d7ca', 'test.lakehouse.not_null_dim_product_category_key.e7519c44d9', 'test.lakehouse.not_null_dim_product_product_category_name_english.923aa216df', 'test.lakehouse.not_null_dim_product_product_id.02b1f06816', 'test.lakehouse.not_null_dim_seller_seller_city.9affaaf52d', 'test.lakehouse.not_null_dim_seller_seller_id.3da5c751a2', 'test.lakehouse.not_null_dim_seller_seller_state.6a5663c3bb', 'test.lakehouse.not_null_dim_seller_seller_zip_code_prefix.78e26fc472', 'test.lakehouse.relationships_dim_product_category_key__category_key__ref_dim_category_.da533aa834', 'test.lakehouse.unique_dim_category_category_key.f5e05b4da7', 'test.lakehouse.unique_dim_customer_customer_id.b42affccd1', 'test.lakehouse.unique_dim_date_date_key.0869fd48f9', 'test.lakehouse.unique_dim_order_status_status_key.13d04d3461', 'test.lakehouse.unique_dim_payment_type_payment_type_key.363fd354bd', 'test.lakehouse.unique_dim_product_product_id.46495bf7fe', 'test.lakehouse.unique_dim_seller_seller_id.a1add5f830']}
+2026-12-10 07:55:01.800 INFO    ::group::Post Execute
+2026-12-10 07:55:01.800 INFO    Pushing xcom
+2026-12-10 07:55:01.954 INFO    ::endgroup::

@@ -1,0 +1,11 @@
+2026-12-09 12:34:23.294 INFO    ::group::Pre Execute
+2026-12-09 12:34:24.116 INFO    DAG bundles loaded: dags-folder
+2026-12-09 12:34:24.133 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 12:34:24.607 INFO    Worker startup parse complete
+2026-12-09 12:34:24.933 INFO    ::endgroup::
+2026-12-09 12:34:25.117 INFO    Launcher: run_silver.py status
+2026-12-09 12:34:27.835 INFO    VERIFY OK: Run caf8f423-e13d-4ebc-87ab-16d71454c87c SUCCEEDED, checkpoint SCN 21235877.
+2026-12-09 12:34:27.840 INFO    Done. Returned value was: {'verified': True, 'message': 'Run caf8f423-e13d-4ebc-87ab-16d71454c87c SUCCEEDED, checkpoint SCN 21235877.'}
+2026-12-09 12:34:27.840 INFO    ::group::Post Execute
+2026-12-09 12:34:27.841 INFO    Pushing xcom
+2026-12-09 12:34:27.903 INFO    ::endgroup::

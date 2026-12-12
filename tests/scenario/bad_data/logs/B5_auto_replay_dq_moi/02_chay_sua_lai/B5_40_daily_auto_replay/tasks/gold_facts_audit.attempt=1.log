@@ -1,0 +1,191 @@
+2026-12-11 01:33:19.033 INFO    ::group::Pre Execute
+2026-12-11 01:33:19.235 INFO    DAG bundles loaded: dags-folder
+2026-12-11 01:33:19.237 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-11 01:33:19.290 INFO    Worker startup parse complete
+2026-12-11 01:33:19.336 INFO    ::endgroup::
+2026-12-11 01:33:19.362 INFO    run_dbt.py gold audit --run-id 1c6e1b4c-fbeb-50cf-9f5a-7524369fe115 --tier facts
+2026-12-11 01:33:23.892 INFO    Running with dbt=1.12.7
+2026-12-11 01:33:29.617 INFO    Found 31 models, 10 analyses, 305 data tests, 18 sources, 541 macros
+2026-12-11 01:33:30.922 INFO    1 of 55 START test accepted_values_fct_orders_delivery_delay_bucket__on_time__late_1_3d__late_4_7d__late_8_14d__late_over_14d__not_delivered_or_unknown  [RUN]
+2026-12-11 01:33:32.134 INFO    1 of 55 PASS accepted_values_fct_orders_delivery_delay_bucket__on_time__late_1_3d__late_4_7d__late_8_14d__late_over_14d__not_delivered_or_unknown  [PASS in 1.21s]
+2026-12-11 01:33:32.136 INFO    2 of 55 START test not_null_fct_order_items_freight_value ...................... [RUN]
+2026-12-11 01:33:32.244 INFO    2 of 55 PASS not_null_fct_order_items_freight_value ............................ [PASS in 0.11s]
+2026-12-11 01:33:32.247 INFO    3 of 55 START test not_null_fct_order_items_item_value ......................... [RUN]
+2026-12-11 01:33:32.326 INFO    3 of 55 PASS not_null_fct_order_items_item_value ............................... [PASS in 0.08s]
+2026-12-11 01:33:32.329 INFO    4 of 55 START test not_null_fct_order_items_order_id ........................... [RUN]
+2026-12-11 01:33:32.446 INFO    4 of 55 PASS not_null_fct_order_items_order_id ................................. [PASS in 0.11s]
+2026-12-11 01:33:32.448 INFO    5 of 55 START test not_null_fct_order_items_order_item_id ...................... [RUN]
+2026-12-11 01:33:32.564 INFO    5 of 55 PASS not_null_fct_order_items_order_item_id ............................ [PASS in 0.11s]
+2026-12-11 01:33:32.566 INFO    6 of 55 START test not_null_fct_order_items_order_item_key ..................... [RUN]
+2026-12-11 01:33:32.771 INFO    6 of 55 PASS not_null_fct_order_items_order_item_key ........................... [PASS in 0.20s]
+2026-12-11 01:33:32.774 INFO    7 of 55 START test not_null_fct_order_items_order_purchase_date_key ............ [RUN]
+2026-12-11 01:33:33.140 INFO    7 of 55 PASS not_null_fct_order_items_order_purchase_date_key .................. [PASS in 0.36s]
+2026-12-11 01:33:33.145 INFO    8 of 55 START test not_null_fct_order_items_product_id ......................... [RUN]
+2026-12-11 01:33:33.257 INFO    8 of 55 PASS not_null_fct_order_items_product_id ............................... [PASS in 0.11s]
+2026-12-11 01:33:33.259 INFO    9 of 55 START test not_null_fct_order_items_seller_id .......................... [RUN]
+2026-12-11 01:33:33.347 INFO    9 of 55 PASS not_null_fct_order_items_seller_id ................................ [PASS in 0.09s]
+2026-12-11 01:33:33.350 INFO    10 of 55 START test not_null_fct_order_payments_order_id ....................... [RUN]
+2026-12-11 01:33:33.449 INFO    10 of 55 PASS not_null_fct_order_payments_order_id ............................. [PASS in 0.10s]
+2026-12-11 01:33:33.451 INFO    11 of 55 START test not_null_fct_order_payments_payment_installments ........... [RUN]
+2026-12-11 01:33:33.527 INFO    11 of 55 PASS not_null_fct_order_payments_payment_installments ................. [PASS in 0.07s]
+2026-12-11 01:33:33.529 INFO    12 of 55 START test not_null_fct_order_payments_payment_key .................... [RUN]
+2026-12-11 01:33:33.605 INFO    12 of 55 PASS not_null_fct_order_payments_payment_key .......................... [PASS in 0.08s]
+2026-12-11 01:33:33.608 INFO    13 of 55 START test not_null_fct_order_payments_payment_sequential ............. [RUN]
+2026-12-11 01:33:33.694 INFO    13 of 55 PASS not_null_fct_order_payments_payment_sequential ................... [PASS in 0.09s]
+2026-12-11 01:33:33.696 INFO    14 of 55 START test not_null_fct_order_payments_payment_type_key ............... [RUN]
+2026-12-11 01:33:33.771 INFO    14 of 55 PASS not_null_fct_order_payments_payment_type_key ..................... [PASS in 0.07s]
+2026-12-11 01:33:33.773 INFO    15 of 55 START test not_null_fct_order_payments_payment_value .................. [RUN]
+2026-12-11 01:33:33.845 INFO    15 of 55 PASS not_null_fct_order_payments_payment_value ........................ [PASS in 0.07s]
+2026-12-11 01:33:33.847 INFO    16 of 55 START test not_null_fct_order_reviews_has_comment ..................... [RUN]
+2026-12-11 01:33:33.931 INFO    16 of 55 PASS not_null_fct_order_reviews_has_comment ........................... [PASS in 0.08s]
+2026-12-11 01:33:33.934 INFO    17 of 55 START test not_null_fct_order_reviews_order_id ........................ [RUN]
+2026-12-11 01:33:34.043 INFO    17 of 55 PASS not_null_fct_order_reviews_order_id .............................. [PASS in 0.11s]
+2026-12-11 01:33:34.046 INFO    18 of 55 START test not_null_fct_order_reviews_review_answer_date_key .......... [RUN]
+2026-12-11 01:33:34.233 INFO    18 of 55 PASS not_null_fct_order_reviews_review_answer_date_key ................ [PASS in 0.18s]
+2026-12-11 01:33:34.236 INFO    19 of 55 START test not_null_fct_order_reviews_review_creation_date_key ........ [RUN]
+2026-12-11 01:33:34.373 INFO    19 of 55 PASS not_null_fct_order_reviews_review_creation_date_key .............. [PASS in 0.14s]
+2026-12-11 01:33:34.376 INFO    20 of 55 START test not_null_fct_order_reviews_review_id ....................... [RUN]
+2026-12-11 01:33:34.576 INFO    20 of 55 PASS not_null_fct_order_reviews_review_id ............................. [PASS in 0.20s]
+2026-12-11 01:33:34.580 INFO    21 of 55 START test not_null_fct_order_reviews_review_key ...................... [RUN]
+2026-12-11 01:33:34.671 INFO    21 of 55 PASS not_null_fct_order_reviews_review_key ............................ [PASS in 0.09s]
+2026-12-11 01:33:34.674 INFO    22 of 55 START test not_null_fct_order_reviews_review_score .................... [RUN]
+2026-12-11 01:33:34.757 INFO    22 of 55 PASS not_null_fct_order_reviews_review_score .......................... [PASS in 0.08s]
+2026-12-11 01:33:34.760 INFO    23 of 55 START test not_null_fct_orders_customer_id ............................ [RUN]
+2026-12-11 01:33:34.845 INFO    23 of 55 PASS not_null_fct_orders_customer_id .................................. [PASS in 0.08s]
+2026-12-11 01:33:34.850 INFO    24 of 55 START test not_null_fct_orders_customer_state ......................... [RUN]
+2026-12-11 01:33:34.950 INFO    24 of 55 PASS not_null_fct_orders_customer_state ............................... [PASS in 0.10s]
+2026-12-11 01:33:34.954 INFO    25 of 55 START test not_null_fct_orders_customer_unique_id ..................... [RUN]
+2026-12-11 01:33:35.065 INFO    25 of 55 PASS not_null_fct_orders_customer_unique_id ........................... [PASS in 0.11s]
+2026-12-11 01:33:35.067 INFO    26 of 55 START test not_null_fct_orders_delivery_delay_bucket .................. [RUN]
+2026-12-11 01:33:35.147 INFO    26 of 55 PASS not_null_fct_orders_delivery_delay_bucket ........................ [PASS in 0.08s]
+2026-12-11 01:33:35.149 INFO    27 of 55 START test not_null_fct_orders_estimated_delivery_date_key ............ [RUN]
+2026-12-11 01:33:35.232 INFO    27 of 55 PASS not_null_fct_orders_estimated_delivery_date_key .................. [PASS in 0.08s]
+2026-12-11 01:33:35.235 INFO    28 of 55 START test not_null_fct_orders_freight_value .......................... [RUN]
+2026-12-11 01:33:35.321 INFO    28 of 55 PASS not_null_fct_orders_freight_value ................................ [PASS in 0.09s]
+2026-12-11 01:33:35.324 INFO    29 of 55 START test not_null_fct_orders_has_delivery_dates ..................... [RUN]
+2026-12-11 01:33:35.415 INFO    29 of 55 PASS not_null_fct_orders_has_delivery_dates ........................... [PASS in 0.09s]
+2026-12-11 01:33:35.418 INFO    30 of 55 START test not_null_fct_orders_is_cancelled ........................... [RUN]
+2026-12-11 01:33:35.504 INFO    30 of 55 PASS not_null_fct_orders_is_cancelled ................................. [PASS in 0.08s]
+2026-12-11 01:33:35.506 INFO    31 of 55 START test not_null_fct_orders_is_delivered ........................... [RUN]
+2026-12-11 01:33:35.599 INFO    31 of 55 PASS not_null_fct_orders_is_delivered ................................. [PASS in 0.09s]
+2026-12-11 01:33:35.601 INFO    32 of 55 START test not_null_fct_orders_is_delivered_on_time ................... [RUN]
+2026-12-11 01:33:35.673 INFO    32 of 55 PASS not_null_fct_orders_is_delivered_on_time ......................... [PASS in 0.07s]
+2026-12-11 01:33:35.675 INFO    33 of 55 START test not_null_fct_orders_is_unavailable ......................... [RUN]
+2026-12-11 01:33:35.801 INFO    33 of 55 PASS not_null_fct_orders_is_unavailable ............................... [PASS in 0.12s]
+2026-12-11 01:33:35.804 INFO    34 of 55 START test not_null_fct_orders_item_value ............................. [RUN]
+2026-12-11 01:33:35.970 INFO    34 of 55 PASS not_null_fct_orders_item_value ................................... [PASS in 0.16s]
+2026-12-11 01:33:35.976 INFO    35 of 55 START test not_null_fct_orders_order_estimated_delivery_date .......... [RUN]
+2026-12-11 01:33:36.075 INFO    35 of 55 PASS not_null_fct_orders_order_estimated_delivery_date ................ [PASS in 0.10s]
+2026-12-11 01:33:36.076 INFO    36 of 55 START test not_null_fct_orders_order_id ............................... [RUN]
+2026-12-11 01:33:36.165 INFO    36 of 55 PASS not_null_fct_orders_order_id ..................................... [PASS in 0.09s]
+2026-12-11 01:33:36.167 INFO    37 of 55 START test not_null_fct_orders_order_item_count ....................... [RUN]
+2026-12-11 01:33:36.244 INFO    37 of 55 PASS not_null_fct_orders_order_item_count ............................. [PASS in 0.07s]
+2026-12-11 01:33:36.248 INFO    38 of 55 START test not_null_fct_orders_order_purchase_date_key ................ [RUN]
+2026-12-11 01:33:36.331 INFO    38 of 55 PASS not_null_fct_orders_order_purchase_date_key ...................... [PASS in 0.08s]
+2026-12-11 01:33:36.334 INFO    39 of 55 START test not_null_fct_orders_order_purchase_month ................... [RUN]
+2026-12-11 01:33:36.410 INFO    39 of 55 PASS not_null_fct_orders_order_purchase_month ......................... [PASS in 0.08s]
+2026-12-11 01:33:36.412 INFO    40 of 55 START test not_null_fct_orders_order_purchase_quarter ................. [RUN]
+2026-12-11 01:33:36.488 INFO    40 of 55 PASS not_null_fct_orders_order_purchase_quarter ....................... [PASS in 0.07s]
+2026-12-11 01:33:36.490 INFO    41 of 55 START test not_null_fct_orders_order_purchase_timestamp ............... [RUN]
+2026-12-11 01:33:36.583 INFO    41 of 55 PASS not_null_fct_orders_order_purchase_timestamp ..................... [PASS in 0.09s]
+2026-12-11 01:33:36.586 INFO    42 of 55 START test not_null_fct_orders_order_status ........................... [RUN]
+2026-12-11 01:33:36.675 INFO    42 of 55 PASS not_null_fct_orders_order_status ................................. [PASS in 0.09s]
+2026-12-11 01:33:36.678 INFO    43 of 55 START test not_null_fct_orders_order_value ............................ [RUN]
+2026-12-11 01:33:36.775 INFO    43 of 55 PASS not_null_fct_orders_order_value .................................. [PASS in 0.10s]
+2026-12-11 01:33:36.778 INFO    44 of 55 START test not_null_fct_orders_payment_count .......................... [RUN]
+2026-12-11 01:33:36.866 INFO    44 of 55 PASS not_null_fct_orders_payment_count ................................ [PASS in 0.09s]
+2026-12-11 01:33:36.868 INFO    45 of 55 START test not_null_fct_orders_payment_value .......................... [RUN]
+2026-12-11 01:33:36.980 INFO    45 of 55 PASS not_null_fct_orders_payment_value ................................ [PASS in 0.11s]
+2026-12-11 01:33:36.983 INFO    46 of 55 START test not_null_fct_orders_review_count ........................... [RUN]
+2026-12-11 01:33:37.162 INFO    46 of 55 PASS not_null_fct_orders_review_count ................................. [PASS in 0.18s]
+2026-12-11 01:33:37.164 INFO    47 of 55 START test not_null_fct_orders_status_key ............................. [RUN]
+2026-12-11 01:33:37.299 INFO    47 of 55 PASS not_null_fct_orders_status_key ................................... [PASS in 0.13s]
+2026-12-11 01:33:37.301 INFO    48 of 55 START test relationships_fct_order_items_order_id__order_id__ref_fct_orders_  [RUN]
+2026-12-11 01:33:39.905 INFO    48 of 55 PASS relationships_fct_order_items_order_id__order_id__ref_fct_orders_  [PASS in 2.60s]
+2026-12-11 01:33:39.911 INFO    49 of 55 START test relationships_fct_order_payments_order_id__order_id__ref_fct_orders_  [RUN]
+2026-12-11 01:33:42.205 INFO    49 of 55 PASS relationships_fct_order_payments_order_id__order_id__ref_fct_orders_  [PASS in 2.29s]
+2026-12-11 01:33:42.207 INFO    50 of 55 START test relationships_fct_order_reviews_order_id__order_id__ref_fct_orders_  [RUN]
+2026-12-11 01:33:44.408 INFO    50 of 55 PASS relationships_fct_order_reviews_order_id__order_id__ref_fct_orders_  [PASS in 2.20s]
+2026-12-11 01:33:44.410 INFO    51 of 55 START test unique_fct_order_items_order_item_key ...................... [RUN]
+2026-12-11 01:33:45.668 INFO    51 of 55 PASS unique_fct_order_items_order_item_key ............................ [PASS in 1.26s]
+2026-12-11 01:33:45.671 INFO    52 of 55 START test unique_fct_order_payments_payment_key ...................... [RUN]
+2026-12-11 01:33:46.691 INFO    52 of 55 PASS unique_fct_order_payments_payment_key ............................ [PASS in 1.02s]
+2026-12-11 01:33:46.693 INFO    53 of 55 START test unique_fct_order_reviews_review_key ........................ [RUN]
+2026-12-11 01:33:47.448 INFO    53 of 55 PASS unique_fct_order_reviews_review_key .............................. [PASS in 0.75s]
+2026-12-11 01:33:47.450 INFO    54 of 55 START test unique_fct_orders_order_id ................................. [RUN]
+2026-12-11 01:33:48.856 INFO    54 of 55 PASS unique_fct_orders_order_id ....................................... [PASS in 1.41s]
+2026-12-11 01:33:48.857 INFO    55 of 55 START test warn_orders_payment_item_mismatch .......................... [RUN]
+2026-12-11 01:33:50.749 WARNING 55 of 55 WARN 13562 warn_orders_payment_item_mismatch .......................... [WARN 13562 in 1.89s]
+2026-12-11 01:33:51.015 INFO    Completed with 1 warning:
+2026-12-11 01:33:51.015 WARNING [WARNING]: in test warn_orders_payment_item_mismatch (tests/gold/warn_orders_payment_item_mismatch.sql)
+2026-12-11 01:33:51.016 WARNING [WARNING]: Got 13562 results, configured to warn if != 0
+2026-12-11 01:33:51.019 WARNING Done. PASS=54 WARN=1 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=55
+2026-12-11 01:33:53.595 INFO    Running with dbt=1.12.7
+2026-12-11 01:33:59.177 INFO    Found 31 models, 10 analyses, 305 data tests, 18 sources, 541 macros
+2026-12-11 01:34:00.339 INFO    1 of 1 START test assert_gold_core_contract .................................... [RUN]
+2026-12-11 01:34:19.179 INFO    1 of 1 PASS assert_gold_core_contract .......................................... [PASS in 18.84s]
+2026-12-11 01:34:19.498 INFO    Completed successfully
+2026-12-11 01:34:19.498 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-11 01:34:22.582 INFO    Audit gold facts [OK]: số dòng ứng viên {'fct_order_items': 406540, 'fct_order_payments': 329363, 'fct_order_reviews': 213453, 'fct_orders': 309782}
+2026-12-11 01:34:22.582 INFO    Test đạt [gold facts] (56):
+  PASS accepted_values_fct_orders_delivery_delay_bucket__on_time__late_1_3d__late_4_7d__late_8_14d__late_over_14d__not_delivered_or_unknown
+  PASS assert_gold_core_contract — tổng hợp theo đơn (số item/payment/review, tổng tiền) khớp Silver (order_aggregate_payload)
+  PASS not_null_fct_order_items_freight_value
+  PASS not_null_fct_order_items_item_value
+  PASS not_null_fct_order_items_order_id
+  PASS not_null_fct_order_items_order_item_id
+  PASS not_null_fct_order_items_order_item_key
+  PASS not_null_fct_order_items_order_purchase_date_key
+  PASS not_null_fct_order_items_product_id
+  PASS not_null_fct_order_items_seller_id
+  PASS not_null_fct_order_payments_order_id
+  PASS not_null_fct_order_payments_payment_installments
+  PASS not_null_fct_order_payments_payment_key
+  PASS not_null_fct_order_payments_payment_sequential
+  PASS not_null_fct_order_payments_payment_type_key
+  PASS not_null_fct_order_payments_payment_value
+  PASS not_null_fct_order_reviews_has_comment
+  PASS not_null_fct_order_reviews_order_id
+  PASS not_null_fct_order_reviews_review_answer_date_key
+  PASS not_null_fct_order_reviews_review_creation_date_key
+  PASS not_null_fct_order_reviews_review_id
+  PASS not_null_fct_order_reviews_review_key
+  PASS not_null_fct_order_reviews_review_score
+  PASS not_null_fct_orders_customer_id
+  PASS not_null_fct_orders_customer_state
+  PASS not_null_fct_orders_customer_unique_id
+  PASS not_null_fct_orders_delivery_delay_bucket
+  PASS not_null_fct_orders_estimated_delivery_date_key
+  PASS not_null_fct_orders_freight_value
+  PASS not_null_fct_orders_has_delivery_dates
+  PASS not_null_fct_orders_is_cancelled
+  PASS not_null_fct_orders_is_delivered
+  PASS not_null_fct_orders_is_delivered_on_time
+  PASS not_null_fct_orders_is_unavailable
+  PASS not_null_fct_orders_item_value
+  PASS not_null_fct_orders_order_estimated_delivery_date
+  PASS not_null_fct_orders_order_id
+  PASS not_null_fct_orders_order_item_count
+  PASS not_null_fct_orders_order_purchase_date_key
+  PASS not_null_fct_orders_order_purchase_month
+  PASS not_null_fct_orders_order_purchase_quarter
+  PASS not_null_fct_orders_order_purchase_timestamp
+  PASS not_null_fct_orders_order_status
+  PASS not_null_fct_orders_order_value
+  PASS not_null_fct_orders_payment_count
+  PASS not_null_fct_orders_payment_value
+  PASS not_null_fct_orders_review_count
+  PASS not_null_fct_orders_status_key
+  PASS relationships_fct_order_items_order_id__order_id__ref_fct_orders_
+  PASS relationships_fct_order_payments_order_id__order_id__ref_fct_orders_
+  PASS relationships_fct_order_reviews_order_id__order_id__ref_fct_orders_
+  PASS unique_fct_order_items_order_item_key
+  PASS unique_fct_order_payments_payment_key
+  PASS unique_fct_order_reviews_review_key
+  PASS unique_fct_orders_order_id
+  PASS warn_orders_payment_item_mismatch
+2026-12-11 01:34:22.582 WARNING Cảnh báo DQ nghiệp vụ (dbt severity=warn) [gold facts]: warn_orders_payment_item_mismatch=13562
+2026-12-11 01:34:22.583 INFO    Done. Returned value was: {'run_id': '1c6e1b4c-fbeb-50cf-9f5a-7524369fe115', 'layer': 'gold', 'step': 'audit', 'table': 'facts', 'status': 'OK', 'error': None, 'checks': {'row_counts': {'fct_order_items': 406540, 'fct_order_payments': 329363, 'fct_order_reviews': 213453, 'fct_orders': 309782}, 'warnings': {'dbt_warn_tests': {'test.lakehouse.warn_orders_payment_item_mismatch': 13562}}, 'dbt_invocations': ['659c168e-08aa-46dd-ad86-68b616a7eefb', '322547a3-b74d-4dfd-9dbb-1c5e9ed5bc10'], 'tests_total': 56, 'tests_passed': 56}, 'tests_passed': ['test.lakehouse.accepted_values_fct_orders_delivery_delay_bucket__on_time__late_1_3d__late_4_7d__late_8_14d__late_over_14d__not_delivered_or_unknown.39095b6905', 'test.lakehouse.assert_gold_core_contract', 'test.lakehouse.not_null_fct_order_items_freight_value.e7c91a228b', 'test.lakehouse.not_null_fct_order_items_item_value.bb7bc77879', 'test.lakehouse.not_null_fct_order_items_order_id.e887a2de02', 'test.lakehouse.not_null_fct_order_items_order_item_id.dbaab21f55', 'test.lakehouse.not_null_fct_order_items_order_item_key.47516a6371', 'test.lakehouse.not_null_fct_order_items_order_purchase_date_key.1b9ff6f4b4', 'test.lakehouse.not_null_fct_order_items_product_id.6fbedef7dc', 'test.lakehouse.not_null_fct_order_items_seller_id.a52070d28f', 'test.lakehouse.not_null_fct_order_payments_order_id.29d92a8406', 'test.lakehouse.not_null_fct_order_payments_payment_installments.62c43d8c2f', 'test.lakehouse.not_null_fct_order_payments_payment_key.d5e0694443', 'test.lakehouse.not_null_fct_order_payments_payment_sequential.0ba57d56ca', 'test.lakehouse.not_null_fct_order_payments_payment_type_key.be92ea8971', 'test.lakehouse.not_null_fct_order_payments_payment_value.d76781c809', 'test.lakehouse.not_null_fct_order_reviews_has_comment.002f007d56', 'test.lakehouse.not_null_fct_order_reviews_order_id.fbfbc6d1dc', 'test.lakehouse.not_null_fct_order_reviews_review_answer_date_key.2984139d7b', 'test.lakehouse.not_null_fct_order_reviews_review_creation_date_key.b3c40a607a', 'test.lakehouse.not_null_fct_order_reviews_review_id.0acc56d150', 'test.lakehouse.not_null_fct_order_reviews_review_key.6e866e722a', 'test.lakehouse.not_null_fct_order_reviews_review_score.902b8d3bc5', 'test.lakehouse.not_null_fct_orders_customer_id.16fe324f7b', 'test.lakehouse.not_null_fct_orders_customer_state.fb01da5051', 'test.lakehouse.not_null_fct_orders_customer_unique_id.7193037620', 'test.lakehouse.not_null_fct_orders_delivery_delay_bucket.4a45bc6429', 'test.lakehouse.not_null_fct_orders_estimated_delivery_date_key.3c00c68b29', 'test.lakehouse.not_null_fct_orders_freight_value.8065a9c5c1', 'test.lakehouse.not_null_fct_orders_has_delivery_dates.3e7b28e75f', 'test.lakehouse.not_null_fct_orders_is_cancelled.a247e74efa', 'test.lakehouse.not_null_fct_orders_is_delivered.6c24198ecb', 'test.lakehouse.not_null_fct_orders_is_delivered_on_time.88427a7596', 'test.lakehouse.not_null_fct_orders_is_unavailable.b00f6a85e3', 'test.lakehouse.not_null_fct_orders_item_value.014097e110', 'test.lakehouse.not_null_fct_orders_order_estimated_delivery_date.c73191f925', 'test.lakehouse.not_null_fct_orders_order_id.4e687af8d0', 'test.lakehouse.not_null_fct_orders_order_item_count.194633c6ba', 'test.lakehouse.not_null_fct_orders_order_purchase_date_key.9469b533eb', 'test.lakehouse.not_null_fct_orders_order_purchase_month.2051284123', 'test.lakehouse.not_null_fct_orders_order_purchase_quarter.cde9279c72', 'test.lakehouse.not_null_fct_orders_order_purchase_timestamp.32d66bb8ef', 'test.lakehouse.not_null_fct_orders_order_status.b83f07f66b', 'test.lakehouse.not_null_fct_orders_order_value.eebcc52971', 'test.lakehouse.not_null_fct_orders_payment_count.aec66ad68c', 'test.lakehouse.not_null_fct_orders_payment_value.92aeb94b3c', 'test.lakehouse.not_null_fct_orders_review_count.ceb233b2ed', 'test.lakehouse.not_null_fct_orders_status_key.9ba3e0a57b', 'test.lakehouse.relationships_fct_order_items_order_id__order_id__ref_fct_orders_.f1e7dbc0ec', 'test.lakehouse.relationships_fct_order_payments_order_id__order_id__ref_fct_orders_.bfcbb4bad2', 'test.lakehouse.relationships_fct_order_reviews_order_id__order_id__ref_fct_orders_.6cd2c10865', 'test.lakehouse.unique_fct_order_items_order_item_key.4d6426a255', 'test.lakehouse.unique_fct_order_payments_payment_key.794eae7ac6', 'test.lakehouse.unique_fct_order_reviews_review_key.fb2d3b6355', 'test.lakehouse.unique_fct_orders_order_id.523ddb6ce5', 'test.lakehouse.warn_orders_payment_item_mismatch']}
+2026-12-11 01:34:22.583 INFO    ::group::Post Execute
+2026-12-11 01:34:22.583 INFO    Pushing xcom
+2026-12-11 01:34:22.653 INFO    ::endgroup::

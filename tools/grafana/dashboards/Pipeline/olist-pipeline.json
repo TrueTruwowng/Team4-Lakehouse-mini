@@ -1,0 +1,2575 @@
+{
+  "uid": "olist-pipeline",
+  "title": "Olist Pipeline",
+  "description": "Batch pipeline health. Follows every DAG that pushes lakehouse_job_* metrics. Oracle is not monitored.",
+  "tags": [
+    "lakehouse",
+    "olist",
+    "dataops"
+  ],
+  "timezone": "Asia/Ho_Chi_Minh",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "pipeline",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": "label_values(lakehouse_job_last_status, pipeline)",
+        "definition": "label_values(lakehouse_job_last_status, pipeline)",
+        "refresh": 2,
+        "includeAll": true,
+        "multi": true,
+        "allValue": ".*",
+        "sort": 1,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        }
+      },
+      {
+        "name": "job",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": "label_values(lakehouse_job_last_status{pipeline=~\"$pipeline\"}, job)",
+        "definition": "label_values(lakehouse_job_last_status{pipeline=~\"$pipeline\"}, job)",
+        "refresh": 2,
+        "includeAll": true,
+        "multi": true,
+        "allValue": ".*",
+        "sort": 1,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        }
+      },
+      {
+        "name": "dag_type",
+        "label": "DAG type",
+        "type": "custom",
+        "description": "Lọc theo nhóm job. Backfill chạy chung DAG olist_lakehouse_pipeline (tab Backfill) nên không còn nhóm riêng.",
+        "query": "All : .*, Pipeline (Bronze / Silver / Gold) : olist_(lakehouse_pipeline|silver_commit|gold_commit), Bảo trì / phục hồi : olist_(cleanup|recovery)",
+        "multi": false,
+        "includeAll": false,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": ".*"
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": ".*"
+          },
+          {
+            "selected": false,
+            "text": "Pipeline (Bronze / Silver / Gold)",
+            "value": "olist_(lakehouse_pipeline|silver_commit|gold_commit)"
+          },
+          {
+            "selected": false,
+            "text": "Bảo trì / phục hồi",
+            "value": "olist_(cleanup|recovery)"
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "custom",
+        "description": "Filter by the result of the last run: success (1), failed (0) or all.",
+        "query": "All : >= 0, Success : == 1, Failed : == 0",
+        "multi": false,
+        "includeAll": false,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": ">= 0"
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": ">= 0"
+          },
+          {
+            "selected": false,
+            "text": "Success",
+            "value": "== 1"
+          },
+          {
+            "selected": false,
+            "text": "Failed",
+            "value": "== 0"
+          }
+        ]
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [
+    {
+      "title": "Olist Overview",
+      "type": "link",
+      "url": "/d/olist-overview/olist-overview",
+      "icon": "dashboard",
+      "keepTime": true,
+      "targetBlank": false,
+      "asDropdown": false,
+      "includeVars": false,
+      "tags": [],
+      "tooltip": "At-a-glance health (Tier 1)"
+    },
+    {
+      "title": "Olist Platform",
+      "type": "link",
+      "url": "/d/olist-platform/olist-platform",
+      "icon": "dashboard",
+      "keepTime": true,
+      "targetBlank": false,
+      "asDropdown": false,
+      "includeVars": false,
+      "tags": [],
+      "tooltip": "Resources, throughput and data lake files (Tier 3)"
+    }
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Overview",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Last Run",
+      "description": "Trạng thái lần chạy gần nhất của pipeline (Bronze → Silver → Gold). Running khi đang chạy; Success khi hoàn tất; Failed khi lỗi (xem panel Run lỗi và dòng lỗi bên dưới).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 10,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max by (job) (lakehouse_run_state{job=\"olist_lakehouse_pipeline\", task_id=\"dag_run\"}) or max by (job) (lakehouse_job_last_status{job=\"olist_lakehouse_pipeline\", task_id=\"dag_run\"}) $status",
+          "legendFormat": "{{name}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Failed",
+                  "color": "red",
+                  "index": 0
+                },
+                "1": {
+                  "text": "Success",
+                  "color": "green",
+                  "index": 1
+                },
+                "2": {
+                  "text": "Running",
+                  "color": "blue",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              },
+              {
+                "color": "blue",
+                "value": 2
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "auto"
+      },
+      "links": [
+        {
+          "title": "Filter the dashboard to this pipeline",
+          "url": "/d/olist-pipeline/olist-pipeline?orgId=1&var-job=${__field.labels.job}&from=${__from}&to=${__to}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Time Since Last Success",
+      "description": "Time since the latest successful run.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 10,
+        "y": 1,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "label_replace(label_replace(((time() - max by (job) (lakehouse_job_last_success_timestamp{job=~\"olist_lakehouse_pipeline|olist_lakehouse_backfill\", task_id=\"dag_run\"})) and on (job) topk(1, max by (job) ({__name__=~\"lakehouse_job_last_run_timestamp|lakehouse_run_started_timestamp\", job=~\"olist_lakehouse_pipeline|olist_lakehouse_backfill\", task_id=\"dag_run\"}))), \"name\", \"Full Incremental\", \"job\", \"olist_lakehouse_pipeline\"), \"name\", \"Full Backfill\", \"job\", \"olist_lakehouse_backfill\")",
+          "legendFormat": "{{name}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "No data",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 40,
+      "type": "stat",
+      "title": "Full Pipeline Duration",
+      "description": "Duration of the whole latest full run (Bronze, Silver and Gold), incremental or backfill.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 1,
+        "w": 6,
+        "h": 3
+      },
+      "targets": [
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "((max by (job) (lakehouse_job_duration_seconds{job=~\"olist_lakehouse_pipeline|olist_lakehouse_backfill\", task_id=\"dag_run\"})) and on (job) topk(1, max by (job) ({__name__=~\"lakehouse_job_last_run_timestamp|lakehouse_run_started_timestamp\", job=~\"olist_lakehouse_pipeline|olist_lakehouse_backfill\", task_id=\"dag_run\"})))",
+          "legendFormat": "{{job}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "No data",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Schedule Interval",
+      "description": "Schedule configured on the DAG of the latest full run (for example Daily at 20:00). Manual = that DAG has no schedule (backfill).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 4,
+        "w": 6,
+        "h": 3
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "((max by (job, schedule) (lakehouse_job_schedule_info{job=~\"olist_lakehouse_pipeline|olist_lakehouse_backfill\", task_id=\"dag_run\"})) and on (job) topk(1, max by (job) ({__name__=~\"lakehouse_job_last_run_timestamp|lakehouse_run_started_timestamp\", job=~\"olist_lakehouse_pipeline|olist_lakehouse_backfill\", task_id=\"dag_run\"})))",
+          "legendFormat": "{{schedule}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "name",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "state-timeline",
+      "title": "Full Pipeline Run History",
+      "description": "Mỗi DAG run tô từ lúc bắt đầu tới lúc kết thúc theo TRẠNG THÁI CUỐI (iceberg.ops.pipeline_runs: task guard ghi Running, gold_commit ghi Success, task lỗi hẳn ghi Failed). Run đang chạy kéo dài tới hiện tại.",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 24,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "SELECT \"time\", \"olist_lakehouse_pipeline\" FROM (\n  SELECT started_at AS \"time\", 0 AS ord,\n         CASE status WHEN 'SUCCEEDED' THEN 'Success' WHEN 'FAILED' THEN 'Failed' ELSE 'Running' END AS \"olist_lakehouse_pipeline\"\n  FROM iceberg.ops.pipeline_runs\n  WHERE dag_id = 'olist_lakehouse_pipeline' AND started_at > current_timestamp - INTERVAL '30' DAY\n  UNION ALL\n  SELECT GREATEST(finished_at, started_at + INTERVAL '1' SECOND), 1, 'Không chạy'\n  FROM iceberg.ops.pipeline_runs\n  WHERE dag_id = 'olist_lakehouse_pipeline' AND finished_at IS NOT NULL AND finished_at > current_timestamp - INTERVAL '30' DAY\n) t ORDER BY \"time\", ord",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "Success": {
+                  "color": "green",
+                  "index": 0
+                },
+                "Failed": {
+                  "color": "red",
+                  "index": 1
+                },
+                "Running": {
+                  "color": "blue",
+                  "index": 2
+                },
+                "Không chạy": {
+                  "color": "transparent",
+                  "text": " ",
+                  "index": 3
+                }
+              }
+            }
+          ],
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showValue": "never",
+        "mergeValues": true,
+        "alignValue": "left",
+        "rowHeight": 0.9,
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 50,
+      "type": "table",
+      "title": "Lịch sử run",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "50 DAG run gần nhất (olist_lakehouse_pipeline, olist_recovery, olist_cleanup): DAG, chế độ/hành động, bắt đầu, kết thúc, thời lượng, trạng thái cuối, mã lỗi (tra runbook mục 6).",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "SELECT dag_id AS \"DAG\", airflow_run_id AS \"DAG run\", COALESCE(NULLIF(mode, ''), '-') AS \"Chế độ / Hành động\",\n       status AS \"Trạng thái\", started_at AS \"Bắt đầu\", finished_at AS \"Kết thúc\",\n       CAST(round(date_diff('second', started_at, coalesce(finished_at, current_timestamp)) / 60.0, 1) AS DOUBLE) AS \"Phút\",\n       COALESCE(NULLIF(error_code, ''), '-') AS \"Mã lỗi\", run_id AS \"run_id (UUID)\"\nFROM iceberg.ops.pipeline_runs\nORDER BY started_at DESC\nLIMIT 50",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Trạng thái"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "SUCCEEDED": {
+                        "color": "green",
+                        "index": 0
+                      },
+                      "FAILED": {
+                        "color": "red",
+                        "index": 1
+                      },
+                      "RUNNING": {
+                        "color": "blue",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 24,
+        "h": 7
+      }
+    },
+    {
+      "id": 45,
+      "type": "table",
+      "title": "Run lỗi và dòng lỗi",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Run lỗi còn tồn đọng (FAILED trong 7 ngày, chưa có run cùng tầng thành công sau đó) và dòng đang cách ly (PENDING/DEAD). error_code: mã lỗi của run (tra runbook mục 6.1-6.3) hoặc reason_code của dòng (mục 6.4). Lịch sử đầy đủ: panel Lịch sử run.",
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "SELECT * FROM (\n  -- 1) Run lỗi còn tồn đọng: FAILED trong 7 ngày, chưa có run cùng tầng thành công sau đó (ABANDONED = đã xử lý)\n  SELECT f.run_id AS \"run_id\", f.layer AS \"layer\", f.status AS \"run_status\", '-' AS \"table_name\", '-' AS \"record_pk\",\n         COALESCE(NULLIF(f.error_kind, ''), '-') AS \"error_code\",\n         COALESCE(NULLIF(f.error_message, ''), '-') AS \"detail\",\n         '-' AS \"row_status\", '-' AS \"payload_json\", f.updated_at AS \"event_time\"\n  FROM iceberg.ops.run_status f\n  WHERE f.status = 'FAILED'\n    AND f.updated_at > current_timestamp - INTERVAL '7' DAY\n    AND NOT EXISTS (\n      SELECT 1 FROM iceberg.ops.run_status s\n      WHERE s.layer = f.layer AND s.status IN ('SUCCEEDED', 'NO_CHANGES') AND s.updated_at > f.updated_at)\n  UNION ALL\n  -- 2) Dòng đang cách ly (PENDING/DEAD) kèm trạng thái run Silver đã ghi ra nó\n  SELECT q.run_id, 'silver', COALESCE(r.status, '-'), q.table_name, q.record_pk,\n         q.reason_code, COALESCE(q.reason_detail, '-'), q.status, COALESCE(q.payload_json, '-'), q.quarantined_at\n  FROM iceberg.silver_quarantine.rejected_records q\n  LEFT JOIN iceberg.ops.run_status r ON r.run_id = q.run_id AND r.layer = 'silver'\n  WHERE q.status IN ('PENDING', 'DEAD')\n) t\nORDER BY \"event_time\" DESC\nLIMIT 200",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "Không có run lỗi tồn đọng hay dòng đang cách ly",
+          "custom": {
+            "align": "left",
+            "filterable": true,
+            "cellOptions": {
+              "type": "auto",
+              "wrapText": false
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Time"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Details"
+            },
+            "properties": [
+              {
+                "id": "custom.inspect",
+                "value": true
+              },
+              {
+                "id": "custom.width",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Snapshots at failure"
+            },
+            "properties": [
+              {
+                "id": "custom.inspect",
+                "value": true
+              },
+              {
+                "id": "custom.width",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "detail"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 520
+              },
+              {
+                "id": "custom.inspect",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "layer"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "run_status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "SUCCEEDED": {
+                        "color": "green",
+                        "index": 0
+                      },
+                      "NO_CHANGES": {
+                        "color": "green",
+                        "index": 1
+                      },
+                      "FAILED": {
+                        "color": "red",
+                        "index": 2
+                      },
+                      "RUNNING": {
+                        "color": "blue",
+                        "index": 3
+                      },
+                      "ABANDONED": {
+                        "color": "orange",
+                        "index": 4
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "error_code"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 195
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "row_status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 115
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "PENDING": {
+                        "color": "orange",
+                        "index": 0
+                      },
+                      "DEAD": {
+                        "color": "red",
+                        "index": 1
+                      },
+                      "RESOLVED": {
+                        "color": "green",
+                        "index": 2
+                      },
+                      "REJECTED": {
+                        "color": "purple",
+                        "index": 3
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 9,
+      "type": "row",
+      "title": "Bronze: Ingest",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 41,
+      "type": "state-timeline",
+      "title": "Bronze Run History",
+      "description": "Khoảng chạy thật của tầng Bronze theo iceberg.ops.run_status: đang chạy tô xanh dương (Running), khi xong toàn bộ khoảng [started_at, finished_at] chuyển sang xanh lá (Success) hoặc đỏ (Failed).",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 29,
+        "w": 24,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "SELECT \"time\", \"Bronze\" FROM (\n  SELECT COALESCE(started_at, updated_at) AS \"time\", 0 AS ord,\n         CASE status\n           WHEN 'SUCCEEDED' THEN 'Success'\n           WHEN 'NO_CHANGES' THEN 'Success'\n           WHEN 'FAILED' THEN 'Failed'\n           WHEN 'ABANDONED' THEN 'Failed'\n           ELSE 'Running'\n         END AS \"Bronze\"\n  FROM iceberg.ops.run_status\n  WHERE layer = 'bronze' AND COALESCE(started_at, updated_at) > current_timestamp - INTERVAL '30' DAY\n  UNION ALL\n  SELECT GREATEST(finished_at, COALESCE(started_at, finished_at) + INTERVAL '1' SECOND), 1, 'Không chạy'\n  FROM iceberg.ops.run_status\n  WHERE layer = 'bronze' AND finished_at IS NOT NULL AND finished_at > current_timestamp - INTERVAL '30' DAY\n) t ORDER BY \"time\", ord",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "Success": {
+                  "color": "green",
+                  "index": 0
+                },
+                "Failed": {
+                  "color": "red",
+                  "index": 1
+                },
+                "Running": {
+                  "color": "blue",
+                  "index": 2
+                },
+                "Không chạy": {
+                  "color": "transparent",
+                  "text": " ",
+                  "index": 3
+                }
+              }
+            }
+          ],
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showValue": "never",
+        "mergeValues": true,
+        "alignValue": "left",
+        "rowHeight": 0.9,
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Last Successful Batch",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 34,
+        "w": 18,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "label_replace(label_replace(lakehouse_job_batch_info{pipeline=~\"$pipeline\", job=~\"$job\", job=~\"$dag_type\"}, \"run_type\", \"Backfill\", \"job\", \".*_backfill\"), \"run_type\", \"Regular\", \"job\", \".*_pipeline\")",
+          "legendFormat": "",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No data",
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "dag_id": true,
+              "instance": true,
+              "pipeline": true,
+              "Value": true,
+              "task_id": true
+            },
+            "renameByName": {
+              "job": "Job",
+              "mode": "Mode",
+              "run_type": "Run type"
+            },
+            "indexByName": {
+              "job": 0,
+              "run_type": 1
+            }
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "description": "Use the filter icon in a column header to filter this table by Run type (Regular / Backfill), Job or other columns; it does not change the other panels."
+    },
+    {
+      "id": 47,
+      "type": "timeseries",
+      "title": "Bronze Run Duration",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 34,
+        "w": 6,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "lakehouse_job_duration_seconds{pipeline=\"olist_bronze\"}",
+          "legendFormat": "{{job}} / {{task_id}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "lineInterpolation": "stepAfter",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "type": "table",
+      "title": "Bronze Delta Completeness (Source vs Captured vs Current)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max by (table) (lakehouse_job_rows{pipeline=\"olist_bronze\", kind=\"source\"})",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "B",
+          "expr": "max by (table) (lakehouse_job_rows{pipeline=\"olist_bronze\", kind=\"captured\"})",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "C",
+          "expr": "max by (table) (lakehouse_job_rows{pipeline=\"olist_bronze\", kind=\"bronze_live\"})",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No data",
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "dag_id": true,
+              "instance": true,
+              "pipeline": true,
+              "kind": true,
+              "task_id": true,
+              "result_kind": true
+            }
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "renameByName": {
+              "job": "Job",
+              "table": "Table",
+              "Value #A": "Oracle",
+              "Value #B": "Bronze live",
+              "Value #C": "Bronze deleted",
+              "Value #D": "Delta",
+              "run_type": "Run type"
+            },
+            "indexByName": {
+              "job": 0,
+              "run_type": 1,
+              "table": 2
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Table"
+              }
+            ]
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "description": "Use the filter icon in a column header to filter this table by Run type (Regular / Backfill), Job or other columns; it does not change the other panels. Cột chênh lệch nguồn - nhận phải = 0; khác 0 thì bronze_audit fail ngay."
+    },
+    {
+      "id": 15,
+      "type": "stat",
+      "title": "Bronze Checks",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 49,
+        "w": 24,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min by (check) (lakehouse_job_check_status{pipeline=\"olist_bronze\", job!~\".*_backfill\", job=~\"$job\"})",
+          "legendFormat": "{{check}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "OK",
+                  "color": "green",
+                  "index": 0
+                },
+                "0": {
+                  "text": "FAIL",
+                  "color": "red",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5b6270",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      },
+      "description": "Kết quả kiểm tra ở lần chạy gần nhất (run thường và Backfill dùng chung DAG olist_lakehouse_pipeline)."
+    },
+    {
+      "id": 24,
+      "type": "row",
+      "title": "Silver: Transform",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 53,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 42,
+      "type": "state-timeline",
+      "title": "Silver Run History",
+      "description": "Khoảng chạy thật của tầng Silver theo iceberg.ops.run_status: đang chạy tô xanh dương (Running), khi xong toàn bộ khoảng [started_at, finished_at] chuyển sang xanh lá (Success) hoặc đỏ (Failed).",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 54,
+        "w": 24,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "SELECT \"time\", \"Silver\" FROM (\n  SELECT COALESCE(started_at, updated_at) AS \"time\", 0 AS ord,\n         CASE status\n           WHEN 'SUCCEEDED' THEN 'Success'\n           WHEN 'NO_CHANGES' THEN 'Success'\n           WHEN 'FAILED' THEN 'Failed'\n           WHEN 'ABANDONED' THEN 'Failed'\n           ELSE 'Running'\n         END AS \"Silver\"\n  FROM iceberg.ops.run_status\n  WHERE layer = 'silver' AND COALESCE(started_at, updated_at) > current_timestamp - INTERVAL '30' DAY\n  UNION ALL\n  SELECT GREATEST(finished_at, COALESCE(started_at, finished_at) + INTERVAL '1' SECOND), 1, 'Không chạy'\n  FROM iceberg.ops.run_status\n  WHERE layer = 'silver' AND finished_at IS NOT NULL AND finished_at > current_timestamp - INTERVAL '30' DAY\n) t ORDER BY \"time\", ord",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "Success": {
+                  "color": "green",
+                  "index": 0
+                },
+                "Failed": {
+                  "color": "red",
+                  "index": 1
+                },
+                "Running": {
+                  "color": "blue",
+                  "index": 2
+                },
+                "Không chạy": {
+                  "color": "transparent",
+                  "text": " ",
+                  "index": 3
+                }
+              }
+            }
+          ],
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showValue": "never",
+        "mergeValues": true,
+        "alignValue": "left",
+        "rowHeight": 0.9,
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 25,
+      "type": "stat",
+      "title": "Silver: dữ liệu Oracle tới lúc",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Giờ thật lúc Bronze chụp SCN Oracle mà Silver đang phản ánh (ingestion_batches.created_at của batch có source_scn tương ứng). Độ cũ = hiện tại - mốc này.",
+      "gridPos": {
+        "x": 0,
+        "y": 59,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max(lakehouse_data_as_of_timestamp{layer=\"silver\"}) * 1000",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dateTimeAsLocal",
+          "noValue": "No data",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 26,
+      "type": "stat",
+      "title": "Độ trễ: Bronze - Silver",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Bronze đang phản ánh Oracle mới hơn Silver bao lâu (giờ thật, theo giờ chụp SCN của batch Bronze). 0 = cùng một lần chụp.",
+      "gridPos": {
+        "x": 8,
+        "y": 59,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max(lakehouse_data_as_of_timestamp{layer=\"bronze\"}) - max(lakehouse_data_as_of_timestamp{layer=\"silver\"})",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "No data",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Up to date",
+                  "color": "green",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 27,
+      "type": "stat",
+      "title": "Silver Checks",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 59,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min by (check) (lakehouse_job_check_status{job=~\"olist_silver_.*\", job!~\".*_backfill\", job=~\"$job\"})",
+          "legendFormat": "{{check}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "OK",
+                  "color": "green",
+                  "index": 0
+                },
+                "0": {
+                  "text": "FAIL",
+                  "color": "red",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5b6270",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      },
+      "description": "Kết quả kiểm tra ở lần chạy gần nhất (run thường và Backfill dùng chung DAG olist_lakehouse_pipeline)."
+    },
+    {
+      "id": 16,
+      "type": "stat",
+      "title": "Silver Quarantine Rows vs Threshold",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 65,
+        "w": 24,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max by (table) (lakehouse_silver_new_rejected_rows)",
+          "legendFormat": "{{table}} lỗi mới",
+          "instant": true
+        },
+        {
+          "refId": "B",
+          "expr": "max by (table) (lakehouse_silver_threshold_rows)",
+          "legendFormat": "{{table}} ngưỡng dừng",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "lỗi mới$"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "ngưỡng dừng$"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "blue",
+                      "value": null
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      },
+      "description": "Số dòng lỗi mới phát sinh trong lượt chạy Silver gần nhất so với ngưỡng dừng của từng bảng (dim: 0,5% / sàn 20; fact: 2% / sàn 100; trần cứng 10%). Các bảng không có dữ liệu thay đổi (NO_CHANGES) hiển thị lỗi mới = 0 và ngưỡng sàn mặc định. Tổng dòng đang tồn đọng xem ở panel Run lỗi và dòng lỗi."
+    },
+    {
+      "id": 28,
+      "type": "timeseries",
+      "title": "Silver Run Duration",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 71,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "lakehouse_job_duration_seconds{pipeline=\"olist_silver\"}",
+          "legendFormat": "{{job}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "lineInterpolation": "stepAfter",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "type": "table",
+      "title": "Last Silver Batch",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Use the filter icon in a column header to filter this table by Run type (Regular / Backfill), Job or other columns; it does not change the other panels.",
+      "gridPos": {
+        "x": 8,
+        "y": 71,
+        "w": 16,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "label_replace(label_replace(lakehouse_job_batch_info{pipeline=\"olist_silver\"}, \"run_type\", \"Backfill\", \"job\", \".*_backfill\"), \"run_type\", \"Regular\", \"job\", \".*_pipeline\")",
+          "legendFormat": "",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No data",
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "dag_id": true,
+              "instance": true,
+              "pipeline": true,
+              "task_id": true,
+              "kind": true
+            },
+            "renameByName": {
+              "job": "Job",
+              "mode": "Mode",
+              "batch_id": "Bronze batch",
+              "run_type": "Run type"
+            },
+            "indexByName": {
+              "job": 0,
+              "run_type": 1
+            }
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 30,
+      "type": "row",
+      "title": "Gold: Build",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 77,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 43,
+      "type": "state-timeline",
+      "title": "Gold Run History",
+      "description": "Khoảng chạy thật của tầng Gold theo iceberg.ops.run_status: đang chạy tô xanh dương (Running), khi xong toàn bộ khoảng [started_at, finished_at] chuyển sang xanh lá (Success) hoặc đỏ (Failed).",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 78,
+        "w": 24,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "SELECT \"time\", \"Gold\" FROM (\n  SELECT COALESCE(started_at, updated_at) AS \"time\", 0 AS ord,\n         CASE status\n           WHEN 'SUCCEEDED' THEN 'Success'\n           WHEN 'NO_CHANGES' THEN 'Success'\n           WHEN 'FAILED' THEN 'Failed'\n           WHEN 'ABANDONED' THEN 'Failed'\n           ELSE 'Running'\n         END AS \"Gold\"\n  FROM iceberg.ops.run_status\n  WHERE layer = 'gold' AND COALESCE(started_at, updated_at) > current_timestamp - INTERVAL '30' DAY\n  UNION ALL\n  SELECT GREATEST(finished_at, COALESCE(started_at, finished_at) + INTERVAL '1' SECOND), 1, 'Không chạy'\n  FROM iceberg.ops.run_status\n  WHERE layer = 'gold' AND finished_at IS NOT NULL AND finished_at > current_timestamp - INTERVAL '30' DAY\n) t ORDER BY \"time\", ord",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "Success": {
+                  "color": "green",
+                  "index": 0
+                },
+                "Failed": {
+                  "color": "red",
+                  "index": 1
+                },
+                "Running": {
+                  "color": "blue",
+                  "index": 2
+                },
+                "Không chạy": {
+                  "color": "transparent",
+                  "text": " ",
+                  "index": 3
+                }
+              }
+            }
+          ],
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showValue": "never",
+        "mergeValues": true,
+        "alignValue": "left",
+        "rowHeight": 0.9,
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 31,
+      "type": "stat",
+      "title": "Gold: dữ liệu Oracle tới lúc",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Giờ thật lúc Bronze chụp SCN Oracle mà Gold đang phản ánh (ingestion_batches.created_at của batch có source_scn tương ứng). Độ cũ = hiện tại - mốc này.",
+      "gridPos": {
+        "x": 0,
+        "y": 83,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max(lakehouse_data_as_of_timestamp{layer=\"gold\"}) * 1000",
+          "legendFormat": "Dữ liệu tới"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "time() - max(lakehouse_data_as_of_timestamp{layer=\"gold\"})",
+          "legendFormat": "Độ cũ",
+          "hide": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dateTimeAsLocal",
+          "noValue": "No data",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 0
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 108000
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 32,
+      "type": "stat",
+      "title": "Độ trễ: Silver - Gold",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Silver đang phản ánh Oracle mới hơn Gold bao lâu (giờ thật, theo giờ chụp SCN của batch Bronze). 0 = cùng một lần chụp.",
+      "gridPos": {
+        "x": 8,
+        "y": 83,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max(lakehouse_data_as_of_timestamp{layer=\"silver\"}) - max(lakehouse_data_as_of_timestamp{layer=\"gold\"})",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "No data",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Up to date",
+                  "color": "green",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 33,
+      "type": "stat",
+      "title": "Gold Checks",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 83,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min by (check) (lakehouse_job_check_status{job=~\"olist_gold_.*\", job!~\".*_backfill\", job=~\"$job\"})",
+          "legendFormat": "{{check}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "OK",
+                  "color": "green",
+                  "index": 0
+                },
+                "0": {
+                  "text": "FAIL",
+                  "color": "red",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5b6270",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      },
+      "description": "Kết quả kiểm tra ở lần chạy gần nhất (run thường và Backfill dùng chung DAG olist_lakehouse_pipeline)."
+    },
+    {
+      "id": 34,
+      "type": "table",
+      "title": "Rows per Gold Table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Row counts written by the launcher in gold_runs.checks.row_counts. Use the filter icon in a column header to filter this table by Run type (Regular / Backfill), Job or other columns; it does not change the other panels.",
+      "gridPos": {
+        "x": 0,
+        "y": 89,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "label_replace(label_replace(lakehouse_job_rows{pipeline=\"olist_gold\", kind=\"gold\"}, \"run_type\", \"Backfill\", \"job\", \".*_backfill\"), \"run_type\", \"Regular\", \"job\", \".*_pipeline\")",
+          "legendFormat": "",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No data",
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "dag_id": true,
+              "instance": true,
+              "pipeline": true,
+              "task_id": true,
+              "kind": true
+            },
+            "renameByName": {
+              "job": "Job",
+              "table": "Table",
+              "Value": "Rows",
+              "run_type": "Run type"
+            },
+            "indexByName": {
+              "job": 0,
+              "run_type": 1,
+              "table": 2
+            }
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 35,
+      "type": "timeseries",
+      "title": "Gold Run Duration",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 89,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "lakehouse_job_duration_seconds{pipeline=\"olist_gold\"}",
+          "legendFormat": "{{job}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "lineInterpolation": "stepAfter",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 114,
+      "type": "row",
+      "title": "Throughput",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 97,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 113,
+      "type": "timeseries",
+      "title": "Throughput: Rows per Second",
+      "description": "Rows processed per second by the last run of each layer: Bronze = rows captured from Oracle divided by the ingest time of the batch; Gold = rows built divided by the build time.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 98,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "legendFormat": "Bronze {{job}}",
+          "expr": "sum by (job) (lakehouse_job_rows{kind=\"captured\", pipeline=\"olist_bronze\"}) / on (job) max by (job) (lakehouse_job_duration_seconds{pipeline=\"olist_bronze\"})"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "legendFormat": "Gold {{job}}",
+          "expr": "sum by (job) (lakehouse_job_rows{kind=\"gold\", pipeline=\"olist_gold\"}) / on (job) max by (job) (lakehouse_job_duration_seconds{pipeline=\"olist_gold\"})"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "rps",
+          "min": 0,
+          "noValue": "No data (start cAdvisor: docker compose --profile resources up -d cadvisor)",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "points",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "always",
+            "spanNulls": false,
+            "insertNulls": 900000,
+            "lineInterpolation": "linear",
+            "thresholdsStyle": {
+              "mode": "off"
+            },
+            "pointSize": 7
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 2,
+          "axisSoftMin": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 115,
+      "type": "row",
+      "title": "Maintenance: Cleanup",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 105,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 116,
+      "type": "stat",
+      "title": "Cleanup: Last Run",
+      "description": "Result of the latest run of the olist_cleanup DAG (drops old failed_* tags and failure-log rows, then expires old snapshots; the default is a dry run). Pushed by the last task, so a run that never finished shows the previous result.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 106,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max(lakehouse_job_last_status{job=\"olist_cleanup\"})",
+          "legendFormat": "Cleanup",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No run yet",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "Success",
+                  "color": "green",
+                  "index": 0
+                },
+                "0": {
+                  "text": "Failed",
+                  "color": "red",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 117,
+      "type": "stat",
+      "title": "Cleanup: Time Since Last Success",
+      "description": "Time since the latest successful cleanup run. The DAG runs daily, so yellow means more than 25 h and red more than 50 h.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 106,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "time() - max(lakehouse_job_last_success_timestamp{job=\"olist_cleanup\"})",
+          "legendFormat": "Cleanup",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "No success yet",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 90000
+              },
+              {
+                "color": "red",
+                "value": 180000
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 118,
+      "type": "stat",
+      "title": "Cleanup: Last Error",
+      "description": "Error of the latest failed cleanup run (type / code: message). Empty when the last run succeeded.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 106,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "lakehouse_job_last_error_info{job=\"olist_cleanup\"} == 1",
+          "legendFormat": "{{category}} / {{error_code}}: {{error_message}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No error",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "name",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    }
+  ]
+}

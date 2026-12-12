@@ -1,0 +1,49 @@
+# trino tests/scenario/bad_data/sql/40_check_trino.sql — bắt đầu 2026-12-10 14:59:25
+          layer          | n 
+-------------------------+---
+ silver.order_payments   | 1 
+ gold.dim_seller         | 0 
+ bronze.orders           | 4 
+ bronze.customers        | 3 
+ silver.order_reviews    | 0 
+ gold.fct_order_payments | 1 
+ gold.dim_customer       | 2 
+ silver.order_items      | 1 
+ silver.customers        | 2 
+ silver.sellers          | 0 
+ silver.orders           | 3 
+ gold.fct_orders         | 3 
+(12 rows)
+   run    |   table_name   |                       record_pk                        |     reason_code      |       reason_detail       |  status  | resolved_by_run | abandon_dead | rejected_by 
+----------+----------------+--------------------------------------------------------+----------------------+---------------------------+----------+-----------------+--------------+-------------
+ c429f25b | customers      | {"customer_id":"S3B-K2-cityblank"}                     | REQUIRED_NULL        | customer_city             | RESOLVED | ae9c7715        | false        | NULL        
+ c429f25b | customers      | {"customer_id":"S3B-K3-stateS1"}                       | INVALID_FORMAT       | customer_state            | DEAD     |                 | false        | NULL        
+ c429f25b | order_items    | {"order_id":"S3B-O2-badstatus","order_item_id":1}      | ORPHAN_FK            | order_id->orders.order_id | PENDING  |                 | false        | NULL        
+ c429f25b | order_payments | {"order_id":"S3B-O2-badstatus","payment_sequential":1} | ORPHAN_FK            | order_id->orders.order_id | PENDING  |                 | false        | NULL        
+ c429f25b | order_payments | {"order_id":"S3B-O4-ok","payment_sequential":1}        | INVALID_PAYMENT_TYPE | payment_type              | RESOLVED | ae9c7715        | false        | NULL        
+ c429f25b | order_reviews  | {"review_id":"S3B-R2","order_id":"S3B-O2-badstatus"}   | ORPHAN_FK            | order_id->orders.order_id | PENDING  |                 | false        | NULL        
+ c429f25b | order_reviews  | {"review_id":"S3B-R4-future","order_id":"S3B-O4-ok"}   | INVALID_DATE         | review_creation_date      | DEAD     |                 | false        | NULL        
+ c429f25b | orders         | {"order_id":"S3B-O2-badstatus"}                        | INVALID_ORDER_STATUS | order_status              | RESOLVED | ae9c7715        | false        | NULL        
+ c429f25b | orders         | {"order_id":"S3B-O3-future"}                           | INVALID_DATE         | order_purchase_timestamp  | DEAD     |                 | false        | NULL        
+ c429f25b | sellers        | {"seller_id":"S3B-S1-stateX9"}                         | INVALID_FORMAT       | seller_state              | DEAD     |                 | false        | NULL        
+(10 rows)
+ run | table_name | reason_code | status | abandon_dead | n 
+-----+------------+-------------+--------+--------------+---
+(0 rows)
+   run    | layer  |   status   | mode  | error_kind |                                 error_message                                  |           updated_at           
+----------+--------+------------+-------+------------+--------------------------------------------------------------------------------+--------------------------------
+ ae9c7715 | gold   | SUCCEEDED  | daily |            |                                                                                | 2026-12-10 07:58:20.000000 UTC 
+ ae9c7715 | silver | SUCCEEDED  | daily |            |                                                                                | 2026-12-10 07:51:01.000000 UTC 
+ ae9c7715 | bronze | SUCCEEDED  | daily |            |                                                                                | 2026-12-10 07:43:09.000000 UTC 
+ c429f25b | gold   | SUCCEEDED  | daily |            |                                                                                | 2026-12-10 07:32:40.000000 UTC 
+ c429f25b | silver | SUCCEEDED  | daily |            |                                                                                | 2026-12-10 07:24:15.000000 UTC 
+ c429f25b | bronze | SUCCEEDED  | daily |            |                                                                                | 2026-12-10 07:12:36.000000 UTC 
+ fbb421e7 | gold   | SUCCEEDED  | daily |            |                                                                                | 2026-12-10 06:50:36.000000 UTC 
+ fbb421e7 | silver | SUCCEEDED  | daily |            |                                                                                | 2026-12-10 06:42:15.000000 UTC 
+ fbb421e7 | bronze | SUCCEEDED  | daily |            |                                                                                | 2026-12-10 06:36:59.000000 UTC 
+ fd885b1c | bronze | ABANDONED  | daily | ABANDONED  | Da sua ngay 1500 cua don S3B-O1-ts1500 tren Oracle; bo batch Bronze loi schema | 2026-12-10 06:30:35.000000 UTC 
+ d9904c0b | gold   | NO_CHANGES | daily |            |                                                                                | 2026-12-10 06:21:51.000000 UTC 
+ d9904c0b | silver | NO_CHANGES | daily |            |                                                                                | 2026-12-10 06:21:16.000000 UTC 
+(12 rows)
+
+# kết thúc 2026-12-10 14:59:55

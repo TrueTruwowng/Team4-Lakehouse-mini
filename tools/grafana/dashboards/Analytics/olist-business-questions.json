@@ -1,0 +1,2650 @@
+{
+  "uid": "olist-business",
+  "title": "Business Questions (Q01-Q10)",
+  "description": "Trả lời 10 câu hỏi kinh doanh của docs/nghiepvu.xlsx (sheet Danh mục câu hỏi) bằng KPI M01-M35, truy vấn trực tiếp Gold qua Trino (user chỉ đọc). Bộ chọn thời gian lọc theo ngày đặt hàng.",
+  "tags": [
+    "lakehouse",
+    "olist",
+    "kpi",
+    "business"
+  ],
+  "timezone": "Asia/Ho_Chi_Minh",
+  "schemaVersion": 39,
+  "version": 2,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "",
+  "time": {
+    "from": "2016-09-01T00:00:00.000Z",
+    "to": "now"
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [],
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "type": "row",
+      "title": "Q01 · Số đơn và giá trị hàng bán thay đổi thế nào theo tháng/quý? Có giai đoạn tăng hoặc giảm bất thường không?",
+      "collapsed": false,
+      "panels": [],
+      "id": 1,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "text",
+      "title": "",
+      "options": {
+        "mode": "markdown",
+        "content": "**Bên ra quyết định:** Ban điều hành  \n**Quyết định cần hỗ trợ:** Xác định giai đoạn tăng trưởng, suy giảm cần theo dõi hoặc điều tra.  \n**Dữ liệu:** Mã đơn, ngày đặt, trạng thái đơn, giá trị từng dòng hàng  \n**Bảng nguồn:** orders, order_items · KPI M01, M02, M03, M04"
+      },
+      "id": 2,
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 1
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Tổng số đơn đã giao (M01)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT count(DISTINCT order_id) AS \"M01\" FROM o WHERE order_status = 'delivered'",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      },
+      "id": 3,
+      "gridPos": {
+        "h": 8,
+        "w": 4,
+        "x": 0,
+        "y": 4
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Tổng giá trị hàng đã giao (M02)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id)\nSELECT sum(price) AS \"M02\" FROM i WHERE order_status = 'delivered'",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyBRL",
+          "noValue": "No data",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      },
+      "id": 4,
+      "gridPos": {
+        "h": 8,
+        "w": 4,
+        "x": 4,
+        "y": 4
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Số đơn đã giao theo tháng (M01)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT CAST(date_trunc('month', ts) AS timestamp) AS time, count(DISTINCT order_id) AS \"Số đơn đã giao (M01)\" FROM o WHERE order_status = 'delivered' GROUP BY 1 ORDER BY 1",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 5,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 4
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Giá trị hàng đã giao theo tháng (M02)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id)\nSELECT CAST(date_trunc('month', ts) AS timestamp) AS time, sum(price) AS \"Giá trị hàng đã giao (M02)\" FROM i WHERE order_status = 'delivered' GROUP BY 1 ORDER BY 1",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyBRL",
+          "noValue": "No data",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 6,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 4
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Tăng trưởng số đơn theo tháng (M03)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "So với tháng liền kề; tháng trước không có đơn hoặc bằng 0 thì bỏ qua. Tháng cuối của dữ liệu có thể chưa đủ.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\np AS (SELECT CAST(date_trunc('month', ts) AS timestamp) AS time, count(DISTINCT order_id) AS v FROM o WHERE order_status = 'delivered' GROUP BY 1)\nSELECT a.time, CAST(a.v AS double) / b.v - 1 AS \"Tăng trưởng M03\" FROM p a JOIN p b ON b.time = date_add('month', -1, a.time) WHERE b.v > 0 ORDER BY 1",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 7,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 12
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Tăng trưởng giá trị hàng theo quý (M04)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "So với quý liền kề.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\np AS (SELECT CAST(date_trunc('quarter', ts) AS timestamp) AS time, sum(price) AS v FROM i WHERE order_status = 'delivered' GROUP BY 1)\nSELECT a.time, CAST(a.v AS double) / b.v - 1 AS \"Tăng trưởng M04\" FROM p a JOIN p b ON b.time = date_add('quarter', -1, a.time) WHERE b.v > 0 ORDER BY 1",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 8,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "type": "row",
+      "title": "Q02 · Bang nào của khách hàng đóng góp nhiều đơn và giá trị hàng bán nhất? Tỷ trọng giữa các bang thay đổi ra sao theo thời gian?",
+      "collapsed": false,
+      "panels": [],
+      "id": 9,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 20
+      }
+    },
+    {
+      "type": "text",
+      "title": "",
+      "options": {
+        "mode": "markdown",
+        "content": "**Bên ra quyết định:** Quản lý kinh doanh  \n**Quyết định cần hỗ trợ:** Xác định thị trường cần ưu tiên phát triển hoặc theo dõi.  \n**Dữ liệu:** Dữ liệu Q01 và bang của khách hàng  \n**Bảng nguồn:** orders, order_items, customers · KPI M01, M02, M05, M06"
+      },
+      "id": 10,
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 21
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Tỷ trọng số đơn theo bang, top 10 (M05)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT state AS \"Bang\", CAST(c AS double) / sum(c) OVER () AS \"Tỷ trọng\" FROM (SELECT state, count(DISTINCT order_id) AS c FROM o WHERE order_status = 'delivered' GROUP BY 1) ORDER BY 2 DESC LIMIT 10",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 11,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 24
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Tỷ trọng giá trị hàng theo bang, top 10 (M06)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id)\nSELECT state AS \"Bang\", CAST(c AS double) / sum(c) OVER () AS \"Tỷ trọng\" FROM (SELECT state, sum(price) AS c FROM i WHERE order_status = 'delivered' GROUP BY 1) ORDER BY 2 DESC LIMIT 10",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 12,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 24
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Tỷ trọng số đơn của 8 bang đầu qua các quý (M05)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\ns AS (SELECT CAST(date_trunc('quarter', ts) AS timestamp) AS time, state, count(DISTINCT order_id) AS c FROM o WHERE order_status = 'delivered' GROUP BY 1, 2),\nt AS (SELECT time, state, CAST(c AS double) / sum(c) OVER (PARTITION BY time) AS share FROM s),\ntop8 AS (SELECT state FROM s GROUP BY state ORDER BY sum(c) DESC LIMIT 8)\nSELECT t.time, t.state AS \"Bang\", t.share AS \"Tỷ trọng M05\" FROM t JOIN top8 ON t.state = top8.state ORDER BY 1",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "Bang"
+            ],
+            "naming": {
+              "asLabels": false
+            }
+          }
+        }
+      ],
+      "id": 13,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 32
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Tỷ trọng giá trị hàng của 8 bang đầu qua các quý (M06)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\ns AS (SELECT CAST(date_trunc('quarter', ts) AS timestamp) AS time, state, sum(price) AS c FROM i WHERE order_status = 'delivered' GROUP BY 1, 2),\nt AS (SELECT time, state, CAST(c AS double) / sum(c) OVER (PARTITION BY time) AS share FROM s),\ntop8 AS (SELECT state FROM s GROUP BY state ORDER BY sum(c) DESC LIMIT 8)\nSELECT t.time, t.state AS \"Bang\", t.share AS \"Tỷ trọng M06\" FROM t JOIN top8 ON t.state = top8.state ORDER BY 1",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "Bang"
+            ],
+            "naming": {
+              "asLabels": false
+            }
+          }
+        }
+      ],
+      "id": 14,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 32
+      }
+    },
+    {
+      "type": "row",
+      "title": "Q03 · Trong các đơn được tạo, tỷ lệ giao thành công, hủy và unavailable thay đổi thế nào theo kỳ đặt hàng?",
+      "collapsed": false,
+      "panels": [],
+      "id": 15,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 40
+      }
+    },
+    {
+      "type": "text",
+      "title": "",
+      "options": {
+        "mode": "markdown",
+        "content": "**Bên ra quyết định:** Quản lý vận hành đơn hàng  \n**Quyết định cần hỗ trợ:** Xác định tình trạng đơn không đi đến giao thành công cần kiểm tra.  \n**Dữ liệu:** Mã đơn, ngày đặt, trạng thái đơn  \n**Bảng nguồn:** orders · KPI M07, M08, M09"
+      },
+      "id": 16,
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 41
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Tổng số đơn được tạo theo tháng (M07)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT CAST(date_trunc('month', ts) AS timestamp) AS time, count(DISTINCT order_id) AS \"Số đơn được tạo (M07)\" FROM o GROUP BY 1 ORDER BY 1",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 17,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 44
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Cơ cấu trạng thái đơn theo tháng (M09)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Trạng thái là ảnh chụp dữ liệu; kỳ đặt gần cuối có thể chưa hoàn tất.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ns AS (SELECT CAST(date_trunc('month', ts) AS timestamp) AS time, order_status, count(DISTINCT order_id) AS c FROM o GROUP BY 1, 2)\nSELECT time, order_status AS \"Trạng thái\", CAST(c AS double) / sum(c) OVER (PARTITION BY time) AS \"Tỷ trọng M09\" FROM s ORDER BY 1",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "percent",
+              "group": "A"
+            },
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "Trạng thái"
+            ],
+            "naming": {
+              "asLabels": false
+            }
+          }
+        }
+      ],
+      "id": 18,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 44
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Số đơn theo trạng thái, toàn kỳ (M08)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT order_status AS \"Trạng thái\", count(DISTINCT order_id) AS \"Số đơn M08\" FROM o GROUP BY 1 ORDER BY 2 DESC",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 19,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 44
+      }
+    },
+    {
+      "type": "row",
+      "title": "Q04 · Khách hàng mua nhóm sản phẩm nào nhiều nhất theo số đơn, số dòng hàng và giá trị hàng? Các cách xếp hạng có khác nhau không?",
+      "collapsed": false,
+      "panels": [],
+      "id": 20,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 52
+      }
+    },
+    {
+      "type": "text",
+      "title": "",
+      "options": {
+        "mode": "markdown",
+        "content": "**Bên ra quyết định:** Quản lý danh mục  \n**Quyết định cần hỗ trợ:** Xác định nhóm hàng bán thường xuyên và nhóm tạo giá trị lớn.  \n**Dữ liệu:** Mã đơn, dòng hàng, giá trị hàng, nhóm sản phẩm  \n**Bảng nguồn:** orders, order_items, products, category_translation · KPI M02, M10, M11"
+      },
+      "id": 21,
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 53
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Top 15 category theo số sản phẩm bán (M11)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id)\nSELECT category AS \"Category\", count(*) AS \"Số sản phẩm M11\" FROM i WHERE order_status = 'delivered' GROUP BY 1 ORDER BY 2 DESC LIMIT 15",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 22,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 56
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Top 15 category theo số đơn có mua (M10)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id)\nSELECT category AS \"Category\", count(DISTINCT order_id) AS \"Số đơn M10\" FROM i WHERE order_status = 'delivered' GROUP BY 1 ORDER BY 2 DESC LIMIT 15",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 23,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 56
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Top 15 category theo giá trị hàng (M02)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id)\nSELECT category AS \"Category\", sum(price) AS \"Giá trị M02\" FROM i WHERE order_status = 'delivered' GROUP BY 1 ORDER BY 2 DESC LIMIT 15",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyBRL",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 24,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 56
+      }
+    },
+    {
+      "type": "table",
+      "title": "So sánh ba cách xếp hạng, top 10 category",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Một đơn có nhiều category được tính cho mỗi category (M10).",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id)\nSELECT category AS \"Category\", count(DISTINCT order_id) AS \"M10 Số đơn\", count(*) AS \"M11 Số sản phẩm\",\n       sum(price) AS \"M02 Giá trị hàng (BRL)\",\n       sum(price) / sum(sum(price)) OVER () AS \"Tỷ trọng giá trị\"\nFROM i WHERE order_status = 'delivered' GROUP BY 1 ORDER BY 3 DESC LIMIT 10",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No data",
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tỷ trọng giá trị"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "id": 25,
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 64
+      }
+    },
+    {
+      "type": "row",
+      "title": "Q05 · Tỷ trọng mua của từng nhóm sản phẩm tăng hay giảm theo thời gian? Nhóm nào nổi lên trong giai đoạn dữ liệu quan sát?",
+      "collapsed": false,
+      "panels": [],
+      "id": 26,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 72
+      }
+    },
+    {
+      "type": "text",
+      "title": "",
+      "options": {
+        "mode": "markdown",
+        "content": "**Bên ra quyết định:** Quản lý danh mục  \n**Quyết định cần hỗ trợ:** Điều chỉnh mức ưu tiên cho các nhóm sản phẩm.  \n**Dữ liệu:** Dữ liệu Q04 và ngày đặt hàng để theo dõi tỷ trọng qua thời gian  \n**Bảng nguồn:** orders, order_items, products, category_translation · KPI M11, M12, M13"
+      },
+      "id": 27,
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 73
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Tỷ trọng số sản phẩm theo category qua các quý (M12)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "10 category đầu theo số sản phẩm bán; phần còn lại gộp thành Khác. Thay đổi tính bằng điểm phần trăm.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\ntopcat AS (\n  SELECT category FROM i WHERE order_status = 'delivered' GROUP BY category ORDER BY count(*) DESC, category LIMIT 10),\ng AS (SELECT CAST(date_trunc('quarter', ts) AS timestamp) AS time,\n       CASE WHEN i.category IN (SELECT category FROM topcat) THEN i.category ELSE 'Khác' END AS grp, count(*) AS c\n       FROM i WHERE order_status = 'delivered' GROUP BY 1, 2)\nSELECT time, grp AS \"Category\", CAST(c AS double) / sum(c) OVER (PARTITION BY time) AS \"Tỷ trọng M12\" FROM g ORDER BY 1",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "percent",
+              "group": "A"
+            },
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "Category"
+            ],
+            "naming": {
+              "asLabels": false
+            }
+          }
+        }
+      ],
+      "id": 28,
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 76
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Tỷ trọng giá trị hàng theo category qua các quý (M13)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Giá trị cao không đồng nghĩa số lượng mua cao.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\ntopcat AS (\n  SELECT category FROM i WHERE order_status = 'delivered' GROUP BY category ORDER BY count(*) DESC, category LIMIT 10),\ng AS (SELECT CAST(date_trunc('quarter', ts) AS timestamp) AS time,\n       CASE WHEN i.category IN (SELECT category FROM topcat) THEN i.category ELSE 'Khác' END AS grp, sum(price) AS c\n       FROM i WHERE order_status = 'delivered' GROUP BY 1, 2)\nSELECT time, grp AS \"Category\", CAST(c AS double) / sum(c) OVER (PARTITION BY time) AS \"Tỷ trọng M13\" FROM g ORDER BY 1",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "percent",
+              "group": "A"
+            },
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "Category"
+            ],
+            "naming": {
+              "asLabels": false
+            }
+          }
+        }
+      ],
+      "id": 29,
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 76
+      }
+    },
+    {
+      "type": "row",
+      "title": "Q06 · Giá trị hàng bán tập trung vào một số ít seller đến mức nào? Seller nào có nhiều đơn và tiếp cận nhiều khách hàng khác nhau?",
+      "collapsed": false,
+      "panels": [],
+      "id": 30,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 85
+      }
+    },
+    {
+      "type": "text",
+      "title": "",
+      "options": {
+        "mode": "markdown",
+        "content": "**Bên ra quyết định:** Quản lý đối tác/người bán  \n**Quyết định cần hỗ trợ:** Nhận diện seller trọng yếu và mức phụ thuộc vào nhóm seller lớn.  \n**Dữ liệu:** Mã seller, mã đơn, giá trị hàng, mã khách duy nhất  \n**Bảng nguồn:** order_items, orders, customers · KPI M02, M14, M15, M16, M17"
+      },
+      "id": 31,
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 86
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Tỷ trọng giá trị hàng của top 10% seller (M17)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Top 10% lấy làm tròn lên theo số seller hoạt động (có ít nhất một dòng hàng delivered).",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\nsv AS (SELECT seller_id, count(DISTINCT order_id) AS m14, count(DISTINCT customer_unique_id) AS m15, sum(price) AS m02 FROM i WHERE order_status = 'delivered' GROUP BY 1),\nr AS (SELECT m02, row_number() OVER (ORDER BY m02 DESC, seller_id) AS rn, count(*) OVER () AS n, sum(m02) OVER () AS tot FROM sv)\nSELECT CAST(sum(CASE WHEN rn <= ceil(0.1 * n) THEN m02 END) AS double) / max(tot) AS \"M17\" FROM r",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      },
+      "id": 32,
+      "gridPos": {
+        "h": 9,
+        "w": 6,
+        "x": 0,
+        "y": 89
+      }
+    },
+    {
+      "type": "table",
+      "title": "Top 20 seller theo giá trị hàng (M14, M15, M16)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Một đơn có thể thuộc nhiều seller; không cộng số đơn các seller thành tổng đơn. Tỷ trọng tính trên toàn sàn.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\nsv AS (SELECT seller_id, count(DISTINCT order_id) AS m14, count(DISTINCT customer_unique_id) AS m15, sum(price) AS m02 FROM i WHERE order_status = 'delivered' GROUP BY 1)\nSELECT seller_id AS \"Seller\", m14 AS \"M14 Số đơn\", m15 AS \"M15 Số khách duy nhất\",\n       m02 AS \"M02 Giá trị hàng (BRL)\", m02 / sum(m02) OVER () AS \"M16 Tỷ trọng giá trị\"\nFROM sv ORDER BY m02 DESC, seller_id LIMIT 20",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No data",
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "M16 Tỷ trọng giá trị"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "id": 33,
+      "gridPos": {
+        "h": 9,
+        "w": 18,
+        "x": 6,
+        "y": 89
+      }
+    },
+    {
+      "type": "row",
+      "title": "Q07 · Giá trị mua phân bố ra sao giữa các khách hàng? Khách mua nhiều lần khác khách mua một lần thế nào về số đơn và giá trị mua?",
+      "collapsed": false,
+      "panels": [],
+      "id": 34,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 98
+      }
+    },
+    {
+      "type": "text",
+      "title": "",
+      "options": {
+        "mode": "markdown",
+        "content": "**Bên ra quyết định:** Quản lý khách hàng  \n**Quyết định cần hỗ trợ:** Mô tả các nhóm khách theo hành vi mua để xác định nhóm cần tìm hiểu sâu hơn.  \n**Dữ liệu:** Mã khách duy nhất, các đơn của khách, ngày đặt và giá trị hàng  \n**Bảng nguồn:** customers, orders, order_items · KPI M18-M24"
+      },
+      "id": 35,
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 99
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Số khách đã mua (M20)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\nc AS (SELECT customer_unique_id, count(DISTINCT order_id) AS m18 FROM o\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\nv AS (SELECT customer_unique_id, sum(price) AS m19 FROM i\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\ncust AS (SELECT c.customer_unique_id, c.m18, coalesce(v.m19, 0) AS m19,\n                CASE WHEN c.m18 >= 2 THEN '>=2 đơn' ELSE '1 đơn' END AS grp\n         FROM c LEFT JOIN v ON c.customer_unique_id = v.customer_unique_id)\nSELECT count(*) AS \"M20\" FROM cust",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      },
+      "id": 36,
+      "gridPos": {
+        "h": 8,
+        "w": 4,
+        "x": 0,
+        "y": 102
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Số khách mua nhiều lần (M21)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\nc AS (SELECT customer_unique_id, count(DISTINCT order_id) AS m18 FROM o\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\nv AS (SELECT customer_unique_id, sum(price) AS m19 FROM i\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\ncust AS (SELECT c.customer_unique_id, c.m18, coalesce(v.m19, 0) AS m19,\n                CASE WHEN c.m18 >= 2 THEN '>=2 đơn' ELSE '1 đơn' END AS grp\n         FROM c LEFT JOIN v ON c.customer_unique_id = v.customer_unique_id)\nSELECT count_if(m18 >= 2) AS \"M21\" FROM cust",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      },
+      "id": 37,
+      "gridPos": {
+        "h": 8,
+        "w": 4,
+        "x": 4,
+        "y": 102
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Tỷ lệ khách mua nhiều lần (M22)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Phụ thuộc độ dài cửa sổ quan sát; không suy diễn thành tỷ lệ giữ chân dài hạn.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\nc AS (SELECT customer_unique_id, count(DISTINCT order_id) AS m18 FROM o\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\nv AS (SELECT customer_unique_id, sum(price) AS m19 FROM i\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\ncust AS (SELECT c.customer_unique_id, c.m18, coalesce(v.m19, 0) AS m19,\n                CASE WHEN c.m18 >= 2 THEN '>=2 đơn' ELSE '1 đơn' END AS grp\n         FROM c LEFT JOIN v ON c.customer_unique_id = v.customer_unique_id)\nSELECT CAST(count_if(m18 >= 2) AS double) / count(*) AS \"M22\" FROM cust",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      },
+      "id": 38,
+      "gridPos": {
+        "h": 8,
+        "w": 4,
+        "x": 8,
+        "y": 102
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Giá trị mua bình quân mỗi khách theo nhóm (M23)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\nc AS (SELECT customer_unique_id, count(DISTINCT order_id) AS m18 FROM o\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\nv AS (SELECT customer_unique_id, sum(price) AS m19 FROM i\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\ncust AS (SELECT c.customer_unique_id, c.m18, coalesce(v.m19, 0) AS m19,\n                CASE WHEN c.m18 >= 2 THEN '>=2 đơn' ELSE '1 đơn' END AS grp\n         FROM c LEFT JOIN v ON c.customer_unique_id = v.customer_unique_id)\nSELECT grp AS \"Nhóm khách\", sum(m19) / count(*) AS \"M23 BRL/khách\" FROM cust GROUP BY 1 ORDER BY 1",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyBRL",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 39,
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 12,
+        "y": 102
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Tỷ trọng giá trị hàng theo nhóm khách (M24)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\nc AS (SELECT customer_unique_id, count(DISTINCT order_id) AS m18 FROM o\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\nv AS (SELECT customer_unique_id, sum(price) AS m19 FROM i\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\ncust AS (SELECT c.customer_unique_id, c.m18, coalesce(v.m19, 0) AS m19,\n                CASE WHEN c.m18 >= 2 THEN '>=2 đơn' ELSE '1 đơn' END AS grp\n         FROM c LEFT JOIN v ON c.customer_unique_id = v.customer_unique_id)\nSELECT grp AS \"Nhóm khách\", sum(m19) / sum(sum(m19)) OVER () AS \"M24 Tỷ trọng\" FROM cust GROUP BY 1 ORDER BY 1",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 40,
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 102
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Số khách theo số đơn đã giao (M18)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\nc AS (SELECT customer_unique_id, count(DISTINCT order_id) AS m18 FROM o\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\nv AS (SELECT customer_unique_id, sum(price) AS m19 FROM i\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\ncust AS (SELECT c.customer_unique_id, c.m18, coalesce(v.m19, 0) AS m19,\n                CASE WHEN c.m18 >= 2 THEN '>=2 đơn' ELSE '1 đơn' END AS grp\n         FROM c LEFT JOIN v ON c.customer_unique_id = v.customer_unique_id)\nSELECT CASE WHEN m18 >= 4 THEN '4+' ELSE CAST(m18 AS varchar) END AS \"Số đơn\", count(*) AS \"Số khách\" FROM cust GROUP BY 1 ORDER BY 1",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 41,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 110
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Phân bố giá trị mua của khách (M19), nhóm BRL",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Các mốc nhóm chỉ để vẽ phân bố, không phải ngưỡng nghiệp vụ. Không gọi là customer lifetime value.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\nc AS (SELECT customer_unique_id, count(DISTINCT order_id) AS m18 FROM o\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\nv AS (SELECT customer_unique_id, sum(price) AS m19 FROM i\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\ncust AS (SELECT c.customer_unique_id, c.m18, coalesce(v.m19, 0) AS m19,\n                CASE WHEN c.m18 >= 2 THEN '>=2 đơn' ELSE '1 đơn' END AS grp\n         FROM c LEFT JOIN v ON c.customer_unique_id = v.customer_unique_id)\nSELECT CASE WHEN m19 < 50 THEN '0000-0050' WHEN m19 < 100 THEN '0050-0100' WHEN m19 < 200 THEN '0100-0200' WHEN m19 < 500 THEN '0200-0500' WHEN m19 < 1000 THEN '0500-1000' ELSE '1000+' END AS \"Nhóm giá trị\", count(*) AS \"Số khách\" FROM cust GROUP BY 1 ORDER BY 1",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 42,
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 8,
+        "y": 110
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Giá trị mua mỗi khách: trung vị, p90, lớn nhất (M19)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "p50 và p90 là xấp xỉ (approx_percentile của Trino).",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\ni AS (\n  SELECT fi.order_id, fi.seller_id, CAST(fi.item_value AS double) AS price, CASE WHEN dp.product_category_name_english IS NULL OR dp.product_category_name_english = 'Unknown' THEN 'Chưa xác định' ELSE dp.product_category_name_english END AS category,\n         o.order_status, o.ts, o.state, o.customer_unique_id\n  FROM iceberg.gold.fct_order_items fi\n  JOIN o ON fi.order_id = o.order_id\n  LEFT JOIN iceberg.gold.dim_product dp ON fi.product_id = dp.product_id),\nc AS (SELECT customer_unique_id, count(DISTINCT order_id) AS m18 FROM o\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\nv AS (SELECT customer_unique_id, sum(price) AS m19 FROM i\n       WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL GROUP BY 1),\ncust AS (SELECT c.customer_unique_id, c.m18, coalesce(v.m19, 0) AS m19,\n                CASE WHEN c.m18 >= 2 THEN '>=2 đơn' ELSE '1 đơn' END AS grp\n         FROM c LEFT JOIN v ON c.customer_unique_id = v.customer_unique_id)\nSELECT 'p50' AS \"Chỉ số\", approx_percentile(CAST(m19 AS double), 0.5) AS \"BRL\" FROM cust\nUNION ALL SELECT 'p90', approx_percentile(CAST(m19 AS double), 0.9) FROM cust UNION ALL SELECT 'max', max(m19) FROM cust",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyBRL",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 43,
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 110
+      }
+    },
+    {
+      "type": "row",
+      "title": "Q08 · Trong các đơn đã giao, tỷ lệ giao đúng hạn thay đổi thế nào theo thời gian và bang nhận hàng?",
+      "collapsed": false,
+      "panels": [],
+      "id": 44,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 118
+      }
+    },
+    {
+      "type": "text",
+      "title": "",
+      "options": {
+        "mode": "markdown",
+        "content": "**Bên ra quyết định:** Quản lý giao vận  \n**Quyết định cần hỗ trợ:** Xác định thời điểm và địa bàn thường không đạt ngày giao dự kiến.  \n**Dữ liệu:** Trạng thái, ngày giao thực tế, ngày giao dự kiến, thời gian phân tích và bang nhận hàng  \n**Bảng nguồn:** orders, customers · KPI M25, M26, M27, M28"
+      },
+      "id": 45,
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 119
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Tỷ lệ giao đúng hạn toàn kỳ (M27)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Mẫu số M25: đơn delivered đủ hai ngày giao và hợp lệ theo Gold (is_delivery_eligible).",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT avg(CASE WHEN is_on_time THEN 1e0 ELSE 0e0 END) AS \"M27\" FROM o WHERE is_delivery_eligible",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      },
+      "id": 46,
+      "gridPos": {
+        "h": 8,
+        "w": 4,
+        "x": 0,
+        "y": 122
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Số đơn xét đúng hạn (M25)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT count(*) AS \"M25\" FROM o WHERE is_delivery_eligible",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center"
+      },
+      "id": 47,
+      "gridPos": {
+        "h": 8,
+        "w": 4,
+        "x": 4,
+        "y": 122
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Tỷ lệ giao đúng hạn theo tháng (M27)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT CAST(date_trunc('month', ts) AS timestamp) AS time, avg(CASE WHEN is_on_time THEN 1e0 ELSE 0e0 END) AS \"Tỷ lệ đúng hạn M27\" FROM o WHERE is_delivery_eligible GROUP BY 1 ORDER BY 1",
+          "format": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 48,
+      "gridPos": {
+        "h": 8,
+        "w": 16,
+        "x": 8,
+        "y": 122
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Tỷ lệ giao đúng hạn theo bang (M27), thấp nhất ở đầu",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Mọi nhóm dùng cùng điều kiện đủ dữ liệu; bang có ít đơn có tỷ lệ kém ổn định.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT state AS \"Bang\", avg(CASE WHEN is_on_time THEN 1e0 ELSE 0e0 END) AS \"Tỷ lệ đúng hạn M27\" FROM o WHERE is_delivery_eligible GROUP BY 1 ORDER BY 2 ASC",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 49,
+      "gridPos": {
+        "h": 8,
+        "w": 14,
+        "x": 0,
+        "y": 130
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Số đơn giao theo mức trễ (M28), ngày",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Mức trễ 0 nghĩa là đúng hạn hoặc sớm.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT delivery_delay_band AS \"Mức trễ (ngày)\", count(*) AS \"Số đơn\" FROM o WHERE is_delivery_eligible GROUP BY 1 ORDER BY 1",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 50,
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 14,
+        "y": 130
+      }
+    },
+    {
+      "type": "row",
+      "title": "Q09 · Thời gian từ đặt đến duyệt, từ duyệt đến bàn giao vận chuyển và từ bàn giao đến giao khách khác nhau ra sao giữa đơn đúng hạn và trễ hạn?",
+      "collapsed": false,
+      "panels": [],
+      "id": 51,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 138
+      }
+    },
+    {
+      "type": "text",
+      "title": "",
+      "options": {
+        "mode": "markdown",
+        "content": "**Bên ra quyết định:** Quản lý giao vận  \n**Quyết định cần hỗ trợ:** Khoanh vùng chặng xử lý cần điều tra thêm.  \n**Dữ liệu:** Các mốc đặt, duyệt, bàn giao vận chuyển, giao khách và ngày giao dự kiến  \n**Bảng nguồn:** orders · KPI M28, M29, M30, M31"
+      },
+      "id": 52,
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 139
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Trung vị đặt đến duyệt (M29), giờ",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Trung vị xấp xỉ (approx_percentile).",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT CASE WHEN is_on_time THEN 'Đúng hạn' ELSE 'Trễ hạn' END AS \"Nhóm\", approx_percentile(CAST(approval_hours AS double), 0.5) AS \"Giờ M29\" FROM o WHERE is_delivery_eligible AND approval_hours IS NOT NULL GROUP BY 1 ORDER BY 1",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "h",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 53,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 142
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Trung vị duyệt đến bàn giao (M30), giờ",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT CASE WHEN is_on_time THEN 'Đúng hạn' ELSE 'Trễ hạn' END AS \"Nhóm\", approx_percentile(CAST(handoff_hours AS double), 0.5) AS \"Giờ M30\" FROM o WHERE is_delivery_eligible AND handoff_hours IS NOT NULL GROUP BY 1 ORDER BY 1",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "h",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 54,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 142
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Trung vị bàn giao đến giao khách (M31), ngày",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Không diễn giải chặng dài là nguyên nhân duy nhất của giao trễ.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT CASE WHEN is_on_time THEN 'Đúng hạn' ELSE 'Trễ hạn' END AS \"Nhóm\", approx_percentile(CAST(transit_days AS double), 0.5) AS \"Ngày M31\" FROM o WHERE is_delivery_eligible AND transit_days IS NOT NULL GROUP BY 1 ORDER BY 1",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "d",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 55,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 142
+      }
+    },
+    {
+      "type": "table",
+      "title": "Số đơn hợp lệ của từng chặng (M29, M30, M31)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Hiển thị số đơn hợp lệ của từng chặng; thiếu mốc được loại riêng cho chặng đó.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp))\nSELECT CASE WHEN is_on_time THEN 'Đúng hạn' ELSE 'Trễ hạn' END AS \"Nhóm\", count(approval_hours) AS \"M29 Đặt-duyệt\", count(handoff_hours) AS \"M30 Duyệt-bàn giao\",\n       count(transit_days) AS \"M31 Bàn giao-giao khách\"\nFROM o WHERE is_delivery_eligible GROUP BY 1 ORDER BY 1",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No data",
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "id": 56,
+      "gridPos": {
+        "h": 5,
+        "w": 24,
+        "x": 0,
+        "y": 150
+      }
+    },
+    {
+      "type": "row",
+      "title": "Q10 · Mức độ trễ giao hàng có liên hệ thế nào với điểm đánh giá và tỷ lệ đánh giá 1-2 sao?",
+      "collapsed": false,
+      "panels": [],
+      "id": 57,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 155
+      }
+    },
+    {
+      "type": "text",
+      "title": "",
+      "options": {
+        "mode": "markdown",
+        "content": "**Bên ra quyết định:** Quản lý chăm sóc khách hàng  \n**Quyết định cần hỗ trợ:** Xác định mức độ ưu tiên của vấn đề giao trễ đối với trải nghiệm khách hàng.  \n**Dữ liệu:** Ngày giao thực tế/dự kiến và điểm đánh giá của đơn  \n**Bảng nguồn:** orders, order_reviews · KPI M28, M32, M33, M34, M35"
+      },
+      "id": 58,
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 156
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Điểm review trung bình theo mức độ trễ (M33)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Mối liên hệ quan sát được, không khẳng định nhân quả.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\nr AS (SELECT o.delivery_delay_band AS band, fr.review_score AS score\n  FROM iceberg.gold.fct_order_reviews fr JOIN o ON fr.order_id = o.order_id\n  WHERE o.is_delivery_eligible AND fr.review_score BETWEEN 1 AND 5)\nSELECT band AS \"Mức trễ (ngày)\", avg(score) AS \"Điểm M33\" FROM r GROUP BY 1 ORDER BY 1",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 59,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 159
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Tỷ lệ review 1-2 sao theo mức độ trễ (M35)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Mẫu số là review, không phải số đơn.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\nr AS (SELECT o.delivery_delay_band AS band, fr.review_score AS score\n  FROM iceberg.gold.fct_order_reviews fr JOIN o ON fr.order_id = o.order_id\n  WHERE o.is_delivery_eligible AND fr.review_score BETWEEN 1 AND 5)\nSELECT band AS \"Mức trễ (ngày)\", avg(CASE WHEN score IN (1, 2) THEN 1e0 ELSE 0e0 END) AS \"Tỷ lệ M35\" FROM r GROUP BY 1 ORDER BY 1",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "custom": {
+            "fillOpacity": 80
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "barWidth": 0.85,
+        "groupWidth": 0.7,
+        "xTickLabelRotation": -45,
+        "xTickLabelMaxLength": 14,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "id": 60,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 159
+      }
+    },
+    {
+      "type": "table",
+      "title": "Số review theo mức trễ (M32, M34)",
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Một đơn có nhiều review thì tính nhiều review.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "rawSQL": "WITH o AS (\n  SELECT fo.order_id, fo.order_status, fo.has_delivery_dates AS is_delivery_eligible, fo.is_delivered_on_time AS is_on_time, fo.delivery_delay_days,\n         CASE fo.delivery_delay_bucket WHEN 'on_time' THEN '0' WHEN 'late_1_3d' THEN '1-3' WHEN 'late_4_7d' THEN '4-7' WHEN 'late_8_14d' THEN '8+' WHEN 'late_over_14d' THEN '8+' END AS delivery_delay_band, fo.purchase_to_approved_hours AS approval_hours, fo.approved_to_carrier_hours AS handoff_hours, fo.carrier_to_customer_exact_days AS transit_days,\n         fo.order_purchase_timestamp AS ts, coalesce(dc.customer_state, 'Chưa xác định') AS state, dc.customer_unique_id\n  FROM iceberg.gold.fct_orders fo\n  LEFT JOIN iceberg.gold.dim_customer dc ON fo.customer_id = dc.customer_id\n  WHERE $__timeFilter(fo.order_purchase_timestamp)),\nr AS (SELECT o.delivery_delay_band AS band, fr.review_score AS score\n  FROM iceberg.gold.fct_order_reviews fr JOIN o ON fr.order_id = o.order_id\n  WHERE o.is_delivery_eligible AND fr.review_score BETWEEN 1 AND 5)\nSELECT band AS \"Mức trễ (ngày)\", count(*) AS \"M32 Review hợp lệ\", count_if(score IN (1, 2)) AS \"M34 Review 1-2 sao\"\nFROM r GROUP BY 1 ORDER BY 1",
+          "format": 1
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No data",
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "id": 61,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 159
+      }
+    }
+  ]
+}

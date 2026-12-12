@@ -1,0 +1,22 @@
+# trino tests/scenario/idempotent/sql/10_main_snapshots_trino.sql — bắt đầu 2026-12-10 12:58:14 (Asia/Ho_Chi_Minh)
+                tbl                 |    main_snapshot    |   n    
+------------------------------------+---------------------+--------
+ silver.order_items                 | 2133271359940075868 | 406537 
+ silver.order_payments              | 2427630072349597920 | 329361 
+ gold.dim_customer                  | 7812936258333484213 | 308277 
+ silver.customers                   | 6501377649171026497 | 308277 
+ silver_quarantine.rejected_records | 7186905383342939585 |      0 
+ silver.orders                      | 8204526559583274276 | 308277 
+ gold.mart_orders_monthly           | 3926103119836132924 |     26 
+ bronze.orders                      | 8682026970509134028 | 308277 
+ gold.fct_order_items               | 4823809718474962491 | 406537 
+ gold.fct_orders                    | 5156647358545510367 | 308277 
+ silver.order_reviews               |  636165743770322773 | 213452 
+(11 rows)
+            kiem_tra            | so_trung 
+--------------------------------+----------
+ silver.orders trùng order_id   |        0 
+ bronze.orders trùng order_id   |        0 
+ gold.fct_orders trùng order_id |        0 
+(3 rows)
+# kết thúc 2026-12-10 12:58:59 (Asia/Ho_Chi_Minh)

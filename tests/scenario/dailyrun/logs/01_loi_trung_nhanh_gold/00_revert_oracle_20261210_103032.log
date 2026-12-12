@@ -1,0 +1,43 @@
+# Revert Oracle (98_revert_oracle.sql) bắt đầu 2026-12-10 10:30:32 +0700
+
+Session altered.
+
+
+110179 rows deleted.
+
+
+216015 rows deleted.
+
+
+280146 rows deleted.
+
+
+200000 rows deleted.
+
+
+200000 rows deleted.
+
+
+300 rows deleted.
+
+
+50 rows deleted.
+
+
+Commit complete.
+
+
+TBL					   N
+--------------------------------- ----------
+customers			      108277
+order_items			      126391
+order_payments			      113346
+order_reviews			      103273
+orders				      108277
+product_category_name_translation	  71
+products			       32959
+sellers 				3101
+
+8 rows selected.
+
+# kết thúc 2026-12-10 10:34:56 +0700

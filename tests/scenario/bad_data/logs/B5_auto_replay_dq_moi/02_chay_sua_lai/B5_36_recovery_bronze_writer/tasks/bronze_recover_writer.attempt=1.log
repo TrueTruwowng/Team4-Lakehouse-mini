@@ -1,0 +1,77 @@
+2026-12-11 01:04:40.302 INFO    ::group::Pre Execute
+2026-12-11 01:04:40.500 INFO    DAG bundles loaded: dags-folder
+2026-12-11 01:04:40.502 INFO    Filling up the DagBag from /opt/airflow/dags/4_recovery/olist_recovery.py
+2026-12-11 01:04:40.535 INFO    Worker startup parse complete
+2026-12-11 01:04:40.602 INFO    ::endgroup::
+2026-12-11 01:04:40.796 INFO    Command: spark-submit --master spark://spark-master-1:7077 --deploy-mode client --name olist-recovery-bronze-writer --py-files /tmp/olist_bronze_ingest_740.zip /opt/airflow/spark-jobs/ingest_olist.py recover --run-id 2fab24ae-b581-4cbf-aa1c-e929d677f2cf --confirm-writer-stopped
+2026-12-11 01:04:48.642 INFO    	com.oracle.database.jdbc#ojdbc11;23.26.3.0.0 from central in [default]
+2026-12-11 01:04:48.642 INFO    	org.apache.iceberg#iceberg-aws-bundle;1.8.1 from central in [default]
+2026-12-11 01:04:48.642 INFO    	org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.8.1 from central in [default]
+2026-12-11 01:04:48.642 INFO    	org.checkerframework#checker-qual;3.55.1 from central in [default]
+2026-12-11 01:04:48.642 INFO    	org.postgresql#postgresql;42.7.14 from central in [default]
+2026-12-11 01:04:49.430 WARNING 26/12/11 01:04:49 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-11 01:04:53.256 INFO    26/12/11 01:04:53 INFO SparkContext: Running Spark version 3.5.5
+2026-12-11 01:04:53.256 INFO    26/12/11 01:04:53 INFO SparkContext: OS info Linux, 5.15.167.4-microsoft-standard-WSL2, amd64
+2026-12-11 01:04:53.257 INFO    26/12/11 01:04:53 INFO SparkContext: Java version 17.0.21.1
+2026-12-11 01:04:53.286 INFO    26/12/11 01:04:53 INFO ResourceUtils: ==============================================================
+2026-12-11 01:04:53.287 INFO    26/12/11 01:04:53 INFO ResourceUtils: No custom resources configured for spark.driver.
+2026-12-11 01:04:53.287 INFO    26/12/11 01:04:53 INFO ResourceUtils: ==============================================================
+2026-12-11 01:04:53.288 INFO    26/12/11 01:04:53 INFO SparkContext: Submitted application: olist-oracle-bronze-recover
+2026-12-11 01:04:53.354 INFO    26/12/11 01:04:53 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 512, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+2026-12-11 01:04:53.368 INFO    26/12/11 01:04:53 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+2026-12-11 01:04:53.431 INFO    26/12/11 01:04:53 INFO ResourceProfileManager: Added ResourceProfile id: 0
+2026-12-11 01:04:53.557 INFO    26/12/11 01:04:53 INFO SecurityManager: Changing view acls to: airflow
+2026-12-11 01:04:53.567 INFO    26/12/11 01:04:53 INFO SecurityManager: Changing modify acls to: airflow
+2026-12-11 01:04:53.568 INFO    26/12/11 01:04:53 INFO SecurityManager: Changing view acls groups to: 
+2026-12-11 01:04:53.568 INFO    26/12/11 01:04:53 INFO SecurityManager: Changing modify acls groups to: 
+2026-12-11 01:04:53.569 INFO    26/12/11 01:04:53 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: airflow; groups with view permissions: EMPTY; users with modify permissions: airflow; groups with modify permissions: EMPTY
+2026-12-11 01:04:54.036 INFO    26/12/11 01:04:54 INFO Utils: Successfully started service 'sparkDriver' on port 41553.
+2026-12-11 01:04:54.068 INFO    26/12/11 01:04:54 INFO SparkEnv: Registering MapOutputTracker
+2026-12-11 01:04:54.101 INFO    26/12/11 01:04:54 INFO SparkEnv: Registering BlockManagerMaster
+2026-12-11 01:04:54.177 INFO    26/12/11 01:04:54 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+2026-12-11 01:04:54.178 INFO    26/12/11 01:04:54 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+2026-12-11 01:04:54.182 INFO    26/12/11 01:04:54 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+2026-12-11 01:04:54.232 INFO    26/12/11 01:04:54 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-d830f35b-4ec0-4138-aa67-70863bac6f2a
+2026-12-11 01:04:54.250 INFO    26/12/11 01:04:54 INFO MemoryStore: MemoryStore started with capacity 117.0 MiB
+2026-12-11 01:04:54.266 INFO    26/12/11 01:04:54 INFO SparkEnv: Registering OutputCommitCoordinator
+2026-12-11 01:04:54.542 INFO    26/12/11 01:04:54 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+2026-12-11 01:04:54.638 INFO    26/12/11 01:04:54 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+2026-12-11 01:04:54.674 INFO    26/12/11 01:04:54 INFO SparkContext: Added JAR file:///opt/airflow/ivy/jars/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar at spark://0a72511f55c1:41553/jars/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar with timestamp 1796951093248
+2026-12-11 01:04:54.674 INFO    26/12/11 01:04:54 INFO SparkContext: Added JAR file:///opt/airflow/ivy/jars/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar at spark://0a72511f55c1:41553/jars/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar with timestamp 1796951093248
+2026-12-11 01:04:54.674 INFO    26/12/11 01:04:54 INFO SparkContext: Added JAR file:///opt/airflow/ivy/jars/org.postgresql_postgresql-42.7.14.jar at spark://0a72511f55c1:41553/jars/org.postgresql_postgresql-42.7.14.jar with timestamp 1796951093248
+2026-12-11 01:04:54.674 INFO    26/12/11 01:04:54 INFO SparkContext: Added JAR file:///opt/airflow/ivy/jars/com.oracle.database.jdbc_ojdbc11-23.26.3.0.0.jar at spark://0a72511f55c1:41553/jars/com.oracle.database.jdbc_ojdbc11-23.26.3.0.0.jar with timestamp 1796951093248
+2026-12-11 01:04:54.675 INFO    26/12/11 01:04:54 INFO SparkContext: Added JAR file:///opt/airflow/ivy/jars/org.checkerframework_checker-qual-3.55.1.jar at spark://0a72511f55c1:41553/jars/org.checkerframework_checker-qual-3.55.1.jar with timestamp 1796951093248
+2026-12-11 01:04:54.677 INFO    26/12/11 01:04:54 INFO SparkContext: Added file file:///tmp/olist_bronze_ingest_740.zip at spark://0a72511f55c1:41553/files/olist_bronze_ingest_740.zip with timestamp 1796951093248
+2026-12-11 01:04:54.679 INFO    26/12/11 01:04:54 INFO Utils: Copying /tmp/olist_bronze_ingest_740.zip to /tmp/spark-ad606dbf-13a3-4406-85b4-dd85d6f53850/userFiles-24f9ec4f-4981-4e1c-9e8b-15090c66a59f/olist_bronze_ingest_740.zip
+2026-12-11 01:04:54.737 INFO    26/12/11 01:04:54 INFO SparkContext: Added file file:///opt/airflow/ivy/jars/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar at spark://0a72511f55c1:41553/files/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar with timestamp 1796951093248
+2026-12-11 01:04:54.737 INFO    26/12/11 01:04:54 INFO Utils: Copying /opt/airflow/ivy/jars/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar to /tmp/spark-ad606dbf-13a3-4406-85b4-dd85d6f53850/userFiles-24f9ec4f-4981-4e1c-9e8b-15090c66a59f/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar
+2026-12-11 01:04:54.966 INFO    26/12/11 01:04:54 INFO SparkContext: Added file file:///opt/airflow/ivy/jars/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar at spark://0a72511f55c1:41553/files/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar with timestamp 1796951093248
+2026-12-11 01:04:54.966 INFO    26/12/11 01:04:54 INFO Utils: Copying /opt/airflow/ivy/jars/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar to /tmp/spark-ad606dbf-13a3-4406-85b4-dd85d6f53850/userFiles-24f9ec4f-4981-4e1c-9e8b-15090c66a59f/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar
+2026-12-11 01:04:55.159 INFO    26/12/11 01:04:55 INFO SparkContext: Added file file:///opt/airflow/ivy/jars/org.postgresql_postgresql-42.7.14.jar at spark://0a72511f55c1:41553/files/org.postgresql_postgresql-42.7.14.jar with timestamp 1796951093248
+2026-12-11 01:04:55.160 INFO    26/12/11 01:04:55 INFO Utils: Copying /opt/airflow/ivy/jars/org.postgresql_postgresql-42.7.14.jar to /tmp/spark-ad606dbf-13a3-4406-85b4-dd85d6f53850/userFiles-24f9ec4f-4981-4e1c-9e8b-15090c66a59f/org.postgresql_postgresql-42.7.14.jar
+2026-12-11 01:04:55.168 INFO    26/12/11 01:04:55 INFO SparkContext: Added file file:///opt/airflow/ivy/jars/com.oracle.database.jdbc_ojdbc11-23.26.3.0.0.jar at spark://0a72511f55c1:41553/files/com.oracle.database.jdbc_ojdbc11-23.26.3.0.0.jar with timestamp 1796951093248
+2026-12-11 01:04:55.169 INFO    26/12/11 01:04:55 INFO Utils: Copying /opt/airflow/ivy/jars/com.oracle.database.jdbc_ojdbc11-23.26.3.0.0.jar to /tmp/spark-ad606dbf-13a3-4406-85b4-dd85d6f53850/userFiles-24f9ec4f-4981-4e1c-9e8b-15090c66a59f/com.oracle.database.jdbc_ojdbc11-23.26.3.0.0.jar
+2026-12-11 01:04:55.186 INFO    26/12/11 01:04:55 INFO SparkContext: Added file file:///opt/airflow/ivy/jars/org.checkerframework_checker-qual-3.55.1.jar at spark://0a72511f55c1:41553/files/org.checkerframework_checker-qual-3.55.1.jar with timestamp 1796951093248
+2026-12-11 01:04:55.186 INFO    26/12/11 01:04:55 INFO Utils: Copying /opt/airflow/ivy/jars/org.checkerframework_checker-qual-3.55.1.jar to /tmp/spark-ad606dbf-13a3-4406-85b4-dd85d6f53850/userFiles-24f9ec4f-4981-4e1c-9e8b-15090c66a59f/org.checkerframework_checker-qual-3.55.1.jar
+2026-12-11 01:04:55.430 INFO    26/12/11 01:04:55 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master-1:7077...
+2026-12-11 01:04:55.536 INFO    26/12/11 01:04:55 INFO TransportClientFactory: Successfully created connection to spark-master-1/172.26.0.2:7077 after 84 ms (0 ms spent in bootstraps)
+2026-12-11 01:04:55.837 INFO    26/12/11 01:04:55 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261211010455-0003
+2026-12-11 01:04:55.841 INFO    26/12/11 01:04:55 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261211010455-0003/0 on worker-20261211005457-172.26.0.18-45467 (172.26.0.18:45467) with 1 core(s)
+2026-12-11 01:04:55.845 INFO    26/12/11 01:04:55 INFO StandaloneSchedulerBackend: Granted executor ID app-20261211010455-0003/0 on hostPort 172.26.0.18:45467 with 1 core(s), 512.0 MiB RAM
+2026-12-11 01:04:55.846 INFO    26/12/11 01:04:55 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261211010455-0003/1 on worker-20261211005457-172.26.0.18-45467 (172.26.0.18:45467) with 1 core(s)
+2026-12-11 01:04:55.929 INFO    26/12/11 01:04:55 INFO StandaloneSchedulerBackend: Granted executor ID app-20261211010455-0003/1 on hostPort 172.26.0.18:45467 with 1 core(s), 512.0 MiB RAM
+2026-12-11 01:04:55.935 INFO    26/12/11 01:04:55 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261211010455-0003/0 is now RUNNING
+2026-12-11 01:04:55.935 INFO    26/12/11 01:04:55 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39127.
+2026-12-11 01:04:55.935 INFO    26/12/11 01:04:55 INFO NettyBlockTransferService: Server created on 0a72511f55c1:39127
+2026-12-11 01:04:55.938 INFO    26/12/11 01:04:55 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+2026-12-11 01:04:55.943 INFO    26/12/11 01:04:55 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261211010455-0003/1 is now RUNNING
+2026-12-11 01:04:55.948 INFO    26/12/11 01:04:55 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 0a72511f55c1, 39127, None)
+2026-12-11 01:04:55.953 INFO    26/12/11 01:04:55 INFO BlockManagerMasterEndpoint: Registering block manager 0a72511f55c1:39127 with 117.0 MiB RAM, BlockManagerId(driver, 0a72511f55c1, 39127, None)
+2026-12-11 01:04:55.971 INFO    26/12/11 01:04:55 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 0a72511f55c1, 39127, None)
+2026-12-11 01:04:55.973 INFO    26/12/11 01:04:55 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 0a72511f55c1, 39127, None)
+2026-12-11 01:04:56.752 INFO    26/12/11 01:04:56 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+2026-12-11 01:05:40.584 INFO    {"at": "2026-12-11T01:05:40.583560+00:00", "job": "olist_oracle_bronze", "event": "recovered", "run_id": "2fab24ae-b581-4cbf-aa1c-e929d677f2cf", "batch_id": "737a5d82-a243-5194-b1d0-c08dbcb681d6", "recovered": true}
+2026-12-11 01:05:41.108 INFO    Done. Returned value was: {'action': 'bronze_recover_writer', 'target_id': '2fab24ae-b581-4cbf-aa1c-e929d677f2cf', 'status': 'OK', 'result': {'exit_code': 0, 'seconds': 60.3, 'action': 'success', 'category': 'ok', 'code': 'OK'}}
+2026-12-11 01:05:41.108 INFO    ::group::Post Execute
+2026-12-11 01:05:41.109 INFO    Pushing xcom
+2026-12-11 01:05:41.273 INFO    ::endgroup::

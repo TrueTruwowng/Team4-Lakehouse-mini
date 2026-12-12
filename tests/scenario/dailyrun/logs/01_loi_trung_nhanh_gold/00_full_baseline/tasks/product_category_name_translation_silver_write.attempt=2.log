@@ -1,0 +1,14 @@
+2026-12-10 03:50:13.684 INFO    ::group::Pre Execute
+2026-12-10 03:50:13.924 INFO    DAG bundles loaded: dags-folder
+2026-12-10 03:50:13.927 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 03:50:13.980 INFO    Worker startup parse complete
+2026-12-10 03:50:14.028 INFO    ::endgroup::
+2026-12-10 03:50:14.058 INFO    run_dbt.py silver write --run-id c80191e3-3a8e-5761-af2d-53cb7182da34 --table product_category_name_translation
+2026-12-10 03:50:26.932 INFO    Completed successfully
+2026-12-10 03:50:26.933 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 03:50:37.001 ERROR   Server indicated the task shouldn't be running anymore. Terminating process
+2026-12-10 03:50:51.303 ERROR   Task failed with exception
+                               -> AirflowException: [ERROR_CODE=SILVER_INFRA] [CATEGORY=infrastructure] Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 03:50:51.327 INFO    ::group::Post Execute
+2026-12-10 03:50:51.337 INFO    ::endgroup::
+2026-12-10 03:50:51.387 ERROR   Task killed!

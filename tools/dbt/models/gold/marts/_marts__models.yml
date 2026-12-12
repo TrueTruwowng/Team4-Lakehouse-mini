@@ -1,0 +1,676 @@
+version: 2
+models:
+- name: mart_orders_monthly
+  description: '[Q01] Biến động quy mô đơn giao thành công, giá trị hàng hóa, phí
+    vận chuyển, AOV và tăng trưởng MoM theo tháng (`M01–M04`, `M36–M37`; chỉ tính
+    MoM trên các tháng đủ dữ liệu `2017-01` đến `2018-08`).'
+  columns:
+  - name: order_purchase_month
+    description: 'Tháng đặt hàng (Grain: 1 dòng / tháng).'
+    data_type: date
+    data_tests:
+    - not_null
+    - unique
+  - name: order_purchase_quarter
+    description: Quý đặt hàng tương ứng.
+    data_type: date
+    data_tests:
+    - not_null
+  - name: is_complete_month
+    description: Cờ tháng đủ dữ liệu (`2017-01-01` đến `2018-08-01`) để tính MoM không
+      méo biên.
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: delivered_order_count
+    description: '[M01] Số đơn hàng giao thành công (`order_status = ''delivered''`).'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: delivered_item_count
+    description: Tổng số dòng sản phẩm trong các đơn đã giao thành công.
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: delivered_item_value
+    description: '[M02] Tổng giá trị hàng hóa thuần (`price`, BRL) của đơn giao thành
+      công.'
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: delivered_freight_value
+    description: '[M37] Tổng phí vận chuyển (BRL) của đơn giao thành công.'
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: delivered_order_value
+    description: Tổng giá trị đơn hàng giao thành công = `M02 + M37` (BRL).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: average_order_item_value
+    description: '[M36] Giá trị hàng hóa trung bình trên mỗi đơn giao thành công (AOV
+      = `M02 / M01`, BRL).'
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: freight_to_item_ratio
+    description: '[M37 ratio] Tỷ lệ phí vận chuyển trên giá trị hàng hóa (`delivered_freight_value
+      / delivered_item_value`).'
+    data_type: decimal(9,6)
+  - name: order_growth_mom
+    description: '[M03] Tốc độ tăng trưởng số đơn giao thành công so với tháng liền
+      trước (MoM).'
+    data_type: decimal(12,6)
+  - name: item_value_growth_mom
+    description: '[M04] Tốc độ tăng trưởng giá trị hàng hóa thuần so với tháng liền
+      trước (MoM).'
+    data_type: decimal(12,6)
+- name: mart_orders_by_state
+  description: '[Q02] Phân bố quy mô đơn giao thành công, giá trị hàng hóa, AOV, tỷ
+    lệ phí vận chuyển và tỷ trọng đóng góp theo bang khách hàng mỗi tháng (`M01–M02`,
+    `M05–M06`, `M36–M37`; Grain: `(order_purchase_month, customer_state)`).'
+  columns:
+  - name: order_purchase_month
+    description: Tháng đặt hàng.
+    data_type: date
+    data_tests:
+    - not_null
+  - name: order_purchase_quarter
+    description: Quý đặt hàng.
+    data_type: date
+    data_tests:
+    - not_null
+  - name: customer_state
+    description: Mã bang Brazil 2 ký tự của khách hàng.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: delivered_order_count
+    description: '[M01] Số đơn giao thành công tại bang trong tháng.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: delivered_item_count
+    description: Tổng số sản phẩm giao thành công tại bang.
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: delivered_item_value
+    description: '[M02] Tổng giá trị hàng hóa thuần giao thành công tại bang (BRL).'
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: delivered_freight_value
+    description: '[M37] Tổng phí vận chuyển tại bang (BRL).'
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: delivered_order_value
+    description: Tổng giá trị đơn hàng tại bang (BRL).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: average_order_item_value
+    description: '[M36] AOV thuần tại bang trong tháng (BRL).'
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: freight_to_item_ratio
+    description: Tỷ lệ phí vận chuyển trên giá trị hàng hóa tại bang.
+    data_type: decimal(9,6)
+  - name: state_order_share
+    description: '[M05] Tỷ trọng số đơn giao thành công của bang trong tổng tháng
+      (tổng các bang = 1).'
+    data_type: decimal(9,6)
+    data_tests:
+    - not_null
+  - name: state_item_value_share
+    description: '[M06] Tỷ trọng giá trị hàng hóa thuần của bang trong tổng tháng
+      (tổng các bang = 1).'
+    data_type: decimal(9,6)
+- name: mart_order_status
+  description: '[Q03] Cơ cấu toàn bộ đơn hàng được tạo theo trạng thái mỗi tháng,
+    tỷ lệ hoàn tất và thất thoát (`canceled`/`unavailable`) (`M07–M09`; Grain: `(order_purchase_month,
+    order_status)`).'
+  columns:
+  - name: order_purchase_month
+    description: Tháng đặt hàng.
+    data_type: date
+    data_tests:
+    - not_null
+  - name: order_purchase_quarter
+    description: Quý đặt hàng.
+    data_type: date
+    data_tests:
+    - not_null
+  - name: order_status
+    description: Trạng thái đơn hàng (`delivered`, `canceled`, `unavailable`, `shipped`,
+      ...).
+    data_type: string
+    data_tests:
+    - not_null
+  - name: month_total_orders
+    description: '[M07] Tổng toàn bộ đơn hàng phát sinh trong tháng (mọi trạng thái).'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: status_order_count
+    description: '[M08] Số lượng đơn hàng thuộc trạng thái trong tháng.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: status_order_share
+    description: '[M09] Tỷ trọng trạng thái trong tổng đơn tháng (tổng mọi trạng thái
+      = 1).'
+    data_type: decimal(9,6)
+    data_tests:
+    - not_null
+  - name: status_item_value
+    description: Tổng giá trị hàng hóa của nhóm trạng thái (BRL).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: status_order_value
+    description: Tổng giá trị đơn hàng của nhóm trạng thái (BRL).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+- name: mart_product_sales
+  description: '[Q04] Xếp hạng danh mục sản phẩm dẫn đầu theo đa tiêu chí (số đơn,
+    số item, giá trị hàng hóa giao thành công) (`M02`, `M10–M11`; Grain: 1 dòng /
+    `category_key`).'
+  columns:
+  - name: category_key
+    description: Khóa chính danh mục (liên kết `dim_category`).
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+    - relationships:
+        arguments:
+          to: ref('dim_category')
+          field: category_key
+  - name: product_category_name
+    description: Tên danh mục gốc tiếng Bồ Đào Nha.
+    data_type: string
+  - name: product_category_name_english
+    description: Tên danh mục chuẩn hóa tiếng Anh.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: distinct_product_count
+    description: Số mã sản phẩm (`product_id`) khác nhau đã bán trong danh mục.
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: delivered_order_count
+    description: '[M10] Số đơn hàng giao thành công có chứa sản phẩm thuộc danh mục.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: delivered_item_count
+    description: '[M11] Tổng số dòng sản phẩm (items) giao thành công của danh mục.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: delivered_item_value
+    description: '[M02] Tổng giá trị hàng hóa thuần giao thành công của danh mục (BRL).'
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: delivered_freight_value
+    description: Tổng phí vận chuyển của danh mục (BRL).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: rank_by_orders
+    description: Xếp hạng danh mục theo số đơn giao thành công (`M10`).
+    data_type: int
+    data_tests:
+    - not_null
+  - name: rank_by_items
+    description: Xếp hạng danh mục theo số lượng item (`M11`).
+    data_type: int
+    data_tests:
+    - not_null
+  - name: rank_by_item_value
+    description: Xếp hạng danh mục theo giá trị hàng hóa thuần (`M02`).
+    data_type: int
+    data_tests:
+    - not_null
+- name: mart_category_share_monthly
+  description: '[Q05] Biến động tỷ trọng số lượng item và tỷ trọng giá trị hàng hóa
+    theo danh mục qua từng tháng (`M02`, `M10–M13`; Grain: `(order_purchase_month,
+    category_key)`).'
+  columns:
+  - name: order_purchase_month
+    description: Tháng đặt hàng.
+    data_type: date
+    data_tests:
+    - not_null
+  - name: order_purchase_quarter
+    description: Quý đặt hàng.
+    data_type: date
+    data_tests:
+    - not_null
+  - name: category_key
+    description: Khóa ngoại tới `dim_category.category_key`.
+    data_type: string
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_category')
+          field: category_key
+  - name: product_category_name_english
+    description: Tên danh mục tiếng Anh chuẩn hóa.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: delivered_order_count
+    description: '[M10] Số đơn giao thành công có danh mục trong tháng.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: delivered_item_count
+    description: '[M11] Số item giao thành công của danh mục trong tháng.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: delivered_item_value
+    description: '[M02] Giá trị hàng hóa thuần của danh mục trong tháng (BRL).'
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: category_item_share
+    description: '[M12] Tỷ trọng số lượng item của danh mục trong tháng (tổng tháng
+      = 1).'
+    data_type: decimal(9,6)
+    data_tests:
+    - not_null
+  - name: category_value_share
+    description: '[M13] Tỷ trọng giá trị hàng hóa thuần của danh mục trong tháng (tổng
+      tháng = 1).'
+    data_type: decimal(9,6)
+- name: mart_seller_sales
+  description: '[Q06] Hiệu quả kinh doanh của người bán có phát sinh đơn giao thành
+    công và mức độ tập trung doanh số nhóm Top 10% seller (`M02`, `M14–M17`; Grain:
+    1 dòng / `seller_id` hoạt động).'
+  columns:
+  - name: seller_id
+    description: Khóa chính người bán có ít nhất 1 đơn giao thành công.
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+  - name: seller_city
+    description: Thành phố của người bán.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: seller_state
+    description: Bang của người bán.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: delivered_item_count
+    description: Tổng số item seller đã giao thành công.
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: delivered_order_count
+    description: '[M14] Số đơn hàng giao thành công của seller.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: delivered_unique_customer_count
+    description: '[M15] Số khách hàng thực tế (`customer_unique_id`) khác nhau đã
+      mua của seller.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: delivered_item_value
+    description: '[M02] Tổng giá trị hàng hóa thuần seller bán được (BRL).'
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: delivered_freight_value
+    description: Tổng phí vận chuyển trên các đơn của seller (BRL).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: seller_value_share
+    description: '[M16] Tỷ trọng giá trị hàng hóa của seller trong toàn sàn (tổng
+      = 1). NULL khi tổng giá trị hàng hóa bằng 0 (mẫu số không xác định).'
+    data_type: decimal(9,6)
+  - name: seller_value_rank
+    description: Xếp hạng doanh số seller toàn sàn (1 là cao nhất).
+    data_type: int
+    data_tests:
+    - not_null
+    - unique
+  - name: active_seller_count
+    description: Tổng số người bán có ít nhất một dòng hàng thuộc đơn giao thành công;
+      dùng xác định nhóm Top 10% seller cho M17.
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: is_top_10pct_seller
+    description: Cờ xác định seller thuộc nhóm Top 10% theo giá trị hàng hóa.
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: top_10pct_value_share
+    description: '[M17] Tỷ trọng tập trung doanh số của nhóm Top 10% seller dẫn đầu.
+      NULL khi tổng giá trị hàng hóa bằng 0 (mẫu số không xác định).'
+    data_type: decimal(9,6)
+- name: mart_customer_value
+  description: '[Q07] Phân bố giá trị khách hàng theo định danh thực tế `customer_unique_id`
+    và so sánh nhóm mua 1 lần (`one_time`) vs mua lặp lại (`repeat`) (`M18–M24`, `M38`;
+    Grain: 1 dòng / `customer_unique_id` có đơn giao thành công).'
+  columns:
+  - name: customer_unique_id
+    description: Khóa chính định danh khách hàng thực tế.
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+  - name: customer_state
+    description: Bang gần nhất của khách hàng.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: delivered_order_count
+    description: '[M18] Số đơn hàng giao thành công của khách hàng.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: delivered_item_value
+    description: '[M19] Tổng chi tiêu hàng hóa thuần tích lũy của khách hàng (BRL).'
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: delivered_freight_value
+    description: Tổng phí vận chuyển tích lũy của khách hàng (BRL).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: average_order_item_value
+    description: Giá trị trung bình mỗi đơn hàng của khách hàng (BRL).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: is_repeat_customer
+    description: Cờ khách hàng mua lặp lại (`delivered_order_count >= 2`).
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: customer_segment
+    description: Phân khúc khách hàng (`one_time` hoặc `repeat`).
+    data_type: string
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - one_time
+          - repeat
+  - name: first_order_timestamp
+    description: Thời điểm đơn giao thành công đầu tiên của khách hàng.
+    data_type: timestamp_ntz
+    data_tests:
+    - not_null
+  - name: last_order_timestamp
+    description: Thời điểm đơn giao thành công gần nhất của khách hàng.
+    data_type: timestamp_ntz
+    data_tests:
+    - not_null
+  - name: segment_customer_count
+    description: '[M20/M21] Tổng số khách hàng trong phân khúc (`one_time` hoặc `repeat`).'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: repeat_customer_rate
+    description: '[M22] Tỷ lệ khách hàng mua lặp lại trên tổng khách hàng giao thành
+      công.'
+    data_type: decimal(9,6)
+    data_tests:
+    - not_null
+  - name: segment_avg_customer_value
+    description: '[M23] Chi tiêu bình quân mỗi khách hàng theo phân khúc (BRL).'
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: segment_value_share
+    description: '[M24] Tỷ trọng đóng góp giá trị hàng hóa của phân khúc (tổng 2 phân
+      khúc = 1). NULL khi tổng giá trị hàng hóa bằng 0 (mẫu số không xác định).'
+    data_type: decimal(9,6)
+  - name: segment_avg_orders_per_customer
+    description: '[M38] Số đơn hàng giao thành công bình quân trên mỗi khách trong
+      phân khúc.'
+    data_type: decimal(12,4)
+    data_tests:
+    - not_null
+- name: mart_delivery_performance
+  description: '[Q08] Hiệu suất giao hàng đúng hạn / trễ hạn theo tháng và bang khách
+    hàng trên tập mẫu số đánh giá chuẩn `M25` (`M25–M28`; Grain: `(order_purchase_month,
+    customer_state)`).'
+  columns:
+  - name: order_purchase_month
+    description: Tháng đặt hàng.
+    data_type: date
+    data_tests:
+    - not_null
+  - name: order_purchase_quarter
+    description: Quý đặt hàng.
+    data_type: date
+    data_tests:
+    - not_null
+  - name: customer_state
+    description: Mã bang Brazil 2 ký tự của khách hàng.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: delivered_order_count
+    description: Tổng số đơn `delivered` (gồm cả đơn khuyết ngày giao).
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: evaluable_order_count
+    description: '[M25] Số đơn `delivered` đủ cả ngày giao thực tế & ngày dự kiến
+      (mẫu số chuẩn).'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: on_time_order_count
+    description: '[M26] Số đơn giao đúng hoặc sớm hơn ngày dự kiến.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: late_order_count
+    description: Số đơn giao trễ hơn ngày dự kiến (`evaluable_order_count - on_time_order_count`).
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: on_time_rate
+    description: '[M27] Tỷ lệ giao hàng đúng hạn = `M26 / M25`.'
+    data_type: decimal(9,6)
+  - name: average_delay_days
+    description: '[M28] Số ngày giao trễ trung bình trên toàn bộ đơn thuộc M25 (đã
+      giao và đủ hai ngày); đơn đúng hoặc sớm hạn có số ngày trễ bằng 0.'
+    data_type: decimal(12,2)
+  - name: median_delay_days
+    description: '[M28] Trung vị số ngày giao trễ trên toàn bộ đơn thuộc M25 (đã giao
+      và đủ hai ngày); đơn đúng hoặc sớm hạn có số ngày trễ bằng 0.'
+    data_type: decimal(12,2)
+- name: mart_delivery_stages
+  description: '[Q09] Phân rã trung vị thời gian 3 chặng vận hành và tổng thời gian
+    giao hàng giữa nhóm đúng hạn vs trễ hạn (`M28–M31`, `M39`; loại các chặng có mốc
+    đảo ngược để không tạo thời lượng âm; Grain: `delivery_timeliness`).'
+  columns:
+  - name: delivery_timeliness
+    description: Nhóm phân tích (`on_time` hoặc `late`).
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+    - accepted_values:
+        arguments:
+          values:
+          - on_time
+          - late
+  - name: evaluable_order_count
+    description: '[M25] Số đơn hợp lệ đánh giá tiến độ giao hàng trong nhóm.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: approved_stage_valid_count
+    description: Số đơn có thời lượng chặng 1 hợp lệ (>= 0).
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: median_purchase_to_approved_hours
+    description: '[M29] Trung vị chặng 1: đặt hàng → duyệt đơn (giờ).'
+    data_type: decimal(12,2)
+  - name: carrier_stage_valid_count
+    description: Số đơn có thời lượng chặng 2 hợp lệ (>= 0).
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: median_approved_to_carrier_hours
+    description: '[M30] Trung vị chặng 2: duyệt đơn → bàn giao vận chuyển (giờ).'
+    data_type: decimal(12,2)
+  - name: delivery_stage_valid_count
+    description: Số đơn có thời lượng chặng 3 hợp lệ (>= 0).
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: median_carrier_to_customer_days
+    description: '[M31] Trung vị chặng 3: đơn vị vận chuyển → khách nhận (ngày).'
+    data_type: decimal(12,2)
+  - name: total_delivery_valid_count
+    description: Số đơn có tổng thời gian giao hàng hợp lệ (>= 0).
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: median_purchase_to_customer_days
+    description: '[M39] Trung vị tổng thời gian từ đặt hàng → khách nhận (ngày).'
+    data_type: decimal(12,2)
+- name: mart_delivery_review
+  description: '[Q10] Mối liên hệ giữa 5 mức độ trễ giao hàng chuẩn (`M28`) với điểm
+    đánh giá trung bình và tỷ lệ đánh giá 1–2 sao (`M32–M35`; Grain: 1 dòng / `delivery_delay_bucket`).'
+  columns:
+  - name: delivery_delay_bucket
+    description: Nhóm độ trễ giao hàng 5 mức chuẩn (`on_time` đến `late_over_14d`).
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+    - accepted_values:
+        arguments:
+          values:
+          - on_time
+          - late_1_3d
+          - late_4_7d
+          - late_8_14d
+          - late_over_14d
+  - name: bucket_sort_order
+    description: Thứ tự sắp xếp biểu đồ từ đúng hạn (1) đến trễ trên 14 ngày (5).
+    data_type: int
+    data_tests:
+    - not_null
+    - unique
+  - name: reviewed_order_count
+    description: Số đơn trong nhóm có ít nhất 1 bản ghi đánh giá.
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: valid_review_count
+    description: '[M32] Tổng số đánh giá hợp lệ (theo khóa ghép `(review_id, order_id)`)
+      trong nhóm.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: average_review_score
+    description: '[M33] Điểm đánh giá trung bình (thang 1–5 sao) theo nhóm độ trễ.'
+    data_type: decimal(4,2)
+    data_tests:
+    - not_null
+  - name: low_score_review_count
+    description: '[M34] Số lượt đánh giá 1–2 sao trong nhóm.'
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: low_score_review_rate
+    description: '[M35] Tỷ lệ đánh giá 1–2 sao trên tổng đánh giá hợp lệ.'
+    data_type: decimal(9,6)
+    data_tests:
+    - not_null
+  - name: average_review_answer_days
+    description: Chỉ số bổ trợ — số ngày phản hồi đánh giá trung bình trong nhóm;
+      không thuộc M35.
+    data_type: decimal(12,2)
+- name: mart_payment_summary
+  description: '[M40] Tổng hợp cơ cấu phương thức thanh toán, tỷ trọng giá trị thanh
+    toán và tỷ lệ giao dịch trả góp theo tháng (phục vụ tab Tổng quan BI; Grain: `(order_purchase_month,
+    payment_type_key)`).'
+  columns:
+  - name: order_purchase_month
+    description: Tháng đặt hàng.
+    data_type: date
+    data_tests:
+    - not_null
+  - name: order_purchase_quarter
+    description: Quý đặt hàng.
+    data_type: date
+    data_tests:
+    - not_null
+  - name: payment_type_key
+    description: Khóa ngoại tới `dim_payment_type.payment_type_key`.
+    data_type: string
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_payment_type')
+          field: payment_type_key
+  - name: payment_type
+    description: Tên phương thức thanh toán.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: payment_count
+    description: Số lượt thanh toán theo phương thức trong tháng.
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: order_count
+    description: Số đơn hàng sử dụng phương thức thanh toán trong tháng.
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: payment_value
+    description: '[M40] Tổng giá trị thanh toán theo phương thức trong tháng (BRL).'
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: payment_value_share
+    description: '[M40 share] Tỷ trọng giá trị thanh toán của phương thức trong tháng.'
+    data_type: decimal(9,6)
+  - name: installment_payment_count
+    description: Số lượt thanh toán trả góp (`payment_installments > 1`).
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: installment_payment_rate
+    description: '[M40 installment rate] Tỷ lệ giao dịch trả góp theo phương thức
+      trong tháng.'
+    data_type: decimal(9,6)
+    data_tests:
+    - not_null
+  - name: delivered_payment_value
+    description: Giá trị thanh toán gắn với các đơn giao thành công (BRL).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null

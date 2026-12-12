@@ -1,0 +1,69 @@
+2026-12-09 09:52:02.981 INFO    ::group::Pre Execute
+2026-12-09 09:52:03.313 INFO    DAG bundles loaded: dags-folder
+2026-12-09 09:52:03.317 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 09:52:03.355 INFO    Worker startup parse complete
+2026-12-09 09:52:03.400 INFO    ::endgroup::
+2026-12-09 09:52:03.401 INFO    Launcher: run_silver.py status
+2026-12-09 09:52:04.112 INFO    Silver action: incremental 
+2026-12-09 09:52:04.113 INFO    Launcher: run_silver.py incremental
+2026-12-09 09:52:04.824 INFO    {"at": "2026-12-09T09:52:04.821420+00:00", "event": "INCREMENTAL_STARTED", "run_id": "129c3ed7-a9b4-4447-8976-67a824a2d074", "batch_id": "358879eb-001d-4be9-968e-aeb40eedb9fc", "scn_from": "20215718", "source_scn": "20221949", "retry_of": null}
+2026-12-09 09:54:31.590 INFO    Silver input: product_category_name_translation, stored=71, live=71, deleted=0
+2026-12-09 09:54:33.105 INFO    Silver Full input: product_category_name_translation, rows=71, missing_translations=0
+2026-12-09 09:54:54.002 INFO    Silver input: customers, stored=308277, live=308277, deleted=0
+2026-12-09 09:55:04.016 INFO    Silver Full input: customers, rows=308277, missing_translations=0
+2026-12-09 09:55:04.589 INFO    Silver input: sellers, stored=3151, live=3151, deleted=0
+2026-12-09 09:55:05.251 INFO    Silver Full input: sellers, rows=3151, missing_translations=0
+2026-12-09 09:55:06.934 INFO    Silver input: products, stored=33259, live=33259, deleted=0
+2026-12-09 09:55:09.203 INFO    Silver Full input: products, rows=33259, missing_translations=13
+2026-12-09 09:55:09.204 INFO    Silver Full products: category_null=610, zero_measurement_rows=3
+2026-12-09 09:55:09.206 INFO    Silver Full warning: products giữ nguyên các dòng thiếu bản dịch hoặc số đo bằng 0.
+2026-12-09 09:55:12.309 INFO    Silver input: orders, stored=308277, live=308277, deleted=0
+2026-12-09 09:55:22.359 INFO    Silver Full input: orders, rows=308277, missing_translations=0
+2026-12-09 09:55:22.364 INFO    Silver Full quality: orders, {"approved_null":9555,"carrier_null":49329,"delivered_null":69194,"time_order_warnings":166}
+2026-12-09 09:55:35.558 INFO    Silver input: order_items, stored=406537, live=406537, deleted=0
+2026-12-09 09:55:46.452 INFO    Silver Full input: order_items, rows=406537, missing_translations=0
+2026-12-09 09:55:46.452 INFO    Silver Full quality: order_items, {"zero_price":0,"zero_freight":393}
+2026-12-09 09:55:49.017 INFO    Silver input: order_payments, stored=329361, live=329361, deleted=0
+2026-12-09 09:55:52.622 INFO    Silver Full input: order_payments, rows=329361, missing_translations=0
+2026-12-09 09:55:52.624 INFO    Silver Full quality: order_payments, {"not_defined_warning":3,"zero_installments":2,"zero_payment_value":9}
+2026-12-09 09:55:55.241 INFO    Silver input: order_reviews, stored=213452, live=213452, deleted=0
+2026-12-09 09:56:05.267 INFO    Silver Full input: order_reviews, rows=213452, missing_translations=0
+2026-12-09 09:56:05.270 INFO    Silver Full quality: order_reviews, {"title_null":190327,"message_null":159721,"answer_null":11119,"answer_before_creation_warning":0,"repeated_review_id_rows":814}
+2026-12-09 09:56:05.548 INFO    1 of 1 START hook: lakehouse.on-run-start.0 .................................... [RUN]
+2026-12-09 09:56:05.635 INFO    1 of 1 OK hook: lakehouse.on-run-start.0 ....................................... [OK in 107.64s]
+2026-12-09 09:56:26.907 INFO    1 of 12 START sql table model silver.customers ................................. [RUN]
+2026-12-09 09:56:51.813 INFO    1 of 12 OK created sql table model silver.customers ............................ [OK in 24.88s]
+2026-12-09 09:56:51.871 INFO    2 of 12 START sql incremental model silver.order_items_base .................... [RUN]
+2026-12-09 09:57:13.893 INFO    2 of 12 OK created sql incremental model silver.order_items_base ............... [OK in 22.06s]
+2026-12-09 09:57:13.898 INFO    3 of 12 START sql incremental model silver.order_payments_base ................. [RUN]
+2026-12-09 09:57:39.298 INFO    3 of 12 OK created sql incremental model silver.order_payments_base ............ [OK in 25.39s]
+2026-12-09 09:57:39.300 INFO    4 of 12 START sql incremental model silver.order_reviews_base .................. [RUN]
+2026-12-09 09:58:01.324 INFO    4 of 12 OK created sql incremental model silver.order_reviews_base ............. [OK in 22.02s]
+2026-12-09 09:58:01.325 INFO    5 of 12 START sql incremental model silver.orders_base ......................... [RUN]
+2026-12-09 09:58:23.116 INFO    5 of 12 OK created sql incremental model silver.orders_base .................... [OK in 21.79s]
+2026-12-09 09:58:23.119 INFO    6 of 12 START sql table model silver.product_category_name_translation ......... [RUN]
+2026-12-09 09:58:45.648 INFO    6 of 12 OK created sql table model silver.product_category_name_translation .... [OK in 22.53s]
+2026-12-09 09:58:45.651 INFO    7 of 12 START sql table model silver.products .................................. [RUN]
+2026-12-09 09:59:07.263 INFO    7 of 12 OK created sql table model silver.products ............................. [OK in 21.61s]
+2026-12-09 09:59:07.264 INFO    8 of 12 START sql table model silver.sellers ................................... [RUN]
+2026-12-09 09:59:28.561 INFO    8 of 12 OK created sql table model silver.sellers .............................. [OK in 21.29s]
+2026-12-09 09:59:28.563 INFO    9 of 12 START sql view model silver.order_items ................................ [RUN]
+2026-12-09 09:59:49.643 INFO    9 of 12 OK created sql view model silver.order_items ........................... [OK in 21.08s]
+2026-12-09 09:59:49.646 INFO    10 of 12 START sql view model silver.order_payments ............................ [RUN]
+2026-12-09 10:00:10.990 INFO    10 of 12 OK created sql view model silver.order_payments ....................... [OK in 21.34s]
+2026-12-09 10:00:10.993 INFO    11 of 12 START sql view model silver.order_reviews ............................. [RUN]
+2026-12-09 10:00:31.883 INFO    11 of 12 OK created sql view model silver.order_reviews ........................ [OK in 20.89s]
+2026-12-09 10:00:31.887 INFO    12 of 12 START sql view model silver.orders .................................... [RUN]
+2026-12-09 10:00:52.685 INFO    12 of 12 OK created sql view model silver.orders ............................... [OK in 20.80s]
+2026-12-09 10:00:53.560 INFO    Completed successfully
+2026-12-09 10:00:53.564 INFO    Done. PASS=13 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=13
+2026-12-09 10:03:45.110 INFO    1 of 1 START hook: lakehouse.on-run-start.0 .................................... [RUN]
+2026-12-09 10:03:45.183 INFO    1 of 1 OK hook: lakehouse.on-run-start.0 ....................................... [OK in 0.14s]
+2026-12-09 10:03:46.386 INFO    time="2026-12-09T10:03:46Z" level=error msg="error waiting for container: unexpected EOF"
+2026-12-09 10:03:46.491 INFO    {"at": "2026-12-09T10:03:46.490437+00:00", "event": "RECOVERY_REQUIRED", "run_id": "129c3ed7-a9b4-4447-8976-67a824a2d074"}
+2026-12-09 10:03:46.494 ERROR   {"at": "2026-12-09T10:03:46.492778+00:00", "event": "ERROR", "message": "Worker không trả kết quả; kiểm tra writer/Spark trước retry."}
+2026-12-09 10:03:46.676 ERROR   Task failed with exception
+                               -> AirflowException: [ERROR_CODE=SILVER_LAUNCHER_FAILED] [CATEGORY=transform] Worker không trả kết quả; kiểm tra writer/Spark trước retry.
+2026-12-09 10:03:46.699 INFO    ::group::Post Execute
+2026-12-09 10:03:46.766 WARNING Will retry: SILVER_LAUNCHER_FAILED (attempt 1)
+2026-12-09 10:03:46.771 INFO    ::endgroup::

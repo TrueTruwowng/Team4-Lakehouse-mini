@@ -1,0 +1,15 @@
+2026-12-10 07:14:36.213 INFO    ::group::Pre Execute
+2026-12-10 07:14:36.911 INFO    DAG bundles loaded: dags-folder
+2026-12-10 07:14:36.917 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 07:14:37.204 INFO    Worker startup parse complete
+2026-12-10 07:14:37.300 INFO    ::endgroup::
+2026-12-10 07:14:37.389 INFO    run_dbt.py silver write --run-id c429f25b-122a-5fdd-9481-06cee4871427 --table orders
+2026-12-10 07:14:58.738 INFO    Completed successfully
+2026-12-10 07:14:58.738 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 07:15:13.514 INFO    Completed successfully
+2026-12-10 07:15:13.515 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 07:15:16.635 INFO    Write silver orders [OK]: ghi lên nhánh wap_silver_c429f25b122a5fdd948106cee4871427, snapshot ứng viên 3862935189107499306; đầu vào 3 dòng thay đổi (dòng sạch lên nhánh, dòng lỗi vào quarantine).
+2026-12-10 07:15:16.636 INFO    Done. Returned value was: {'run_id': 'c429f25b-122a-5fdd-9481-06cee4871427', 'layer': 'silver', 'step': 'write', 'table': 'orders', 'status': 'OK', 'error': None, 'candidate_snapshot': '3862935189107499306'}
+2026-12-10 07:15:16.636 INFO    ::group::Post Execute
+2026-12-10 07:15:16.636 INFO    Pushing xcom
+2026-12-10 07:15:16.757 INFO    ::endgroup::

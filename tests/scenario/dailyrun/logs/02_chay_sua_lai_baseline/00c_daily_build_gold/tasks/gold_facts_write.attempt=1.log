@@ -1,0 +1,12 @@
+2026-12-10 04:20:00.512 INFO    ::group::Pre Execute
+2026-12-10 04:20:00.674 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:20:00.676 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:20:00.754 INFO    Worker startup parse complete
+2026-12-10 04:20:00.816 INFO    ::endgroup::
+2026-12-10 04:20:00.842 INFO    run_dbt.py gold write --run-id 2634d9f1-eb15-5940-90b3-456ecedd1a16 --tier facts
+2026-12-10 04:20:44.594 INFO    Completed successfully
+2026-12-10 04:20:44.594 INFO    Done. PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=4
+2026-12-10 04:20:46.614 INFO    Done. Returned value was: {'run_id': '2634d9f1-eb15-5940-90b3-456ecedd1a16', 'layer': 'gold', 'step': 'write', 'table': 'facts', 'status': 'OK', 'error': None, 'candidate_snapshots': {'fct_order_items': '4863872418649196831', 'fct_order_payments': '5525019054917136972', 'fct_order_reviews': '1079576183164101075', 'fct_orders': '4620045593934821145'}}
+2026-12-10 04:20:46.614 INFO    ::group::Post Execute
+2026-12-10 04:20:46.615 INFO    Pushing xcom
+2026-12-10 04:20:46.755 INFO    ::endgroup::

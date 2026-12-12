@@ -1,0 +1,11 @@
+2026-12-10 06:39:35.638 INFO    ::group::Pre Execute
+2026-12-10 06:39:35.878 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:39:35.880 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:39:35.959 INFO    Worker startup parse complete
+2026-12-10 06:39:36.059 INFO    ::endgroup::
+2026-12-10 06:39:36.084 INFO    run_dbt.py silver write --run-id fbb421e7-c424-5829-acde-5b680ff1f8ce --table products
+2026-12-10 06:39:37.618 INFO    Write silver products [NO_CHANGES]: không có dòng thay đổi, không ghi.
+2026-12-10 06:39:37.618 INFO    Done. Returned value was: {'run_id': 'fbb421e7-c424-5829-acde-5b680ff1f8ce', 'layer': 'silver', 'step': 'write', 'table': 'products', 'status': 'NO_CHANGES', 'error': None}
+2026-12-10 06:39:37.618 INFO    ::group::Post Execute
+2026-12-10 06:39:37.619 INFO    Pushing xcom
+2026-12-10 06:39:37.671 INFO    ::endgroup::

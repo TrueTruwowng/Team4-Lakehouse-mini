@@ -1,0 +1,14 @@
+2026-12-09 10:56:33.221 INFO    ::group::Pre Execute
+2026-12-09 10:56:33.710 INFO    DAG bundles loaded: dags-folder
+2026-12-09 10:56:33.712 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 10:56:33.744 INFO    Worker startup parse complete
+2026-12-09 10:56:37.802 WARNING Pushgateway push failed: <urlopen error [Errno -5] No address associated with hostname>
+2026-12-09 10:56:37.802 INFO    ::endgroup::
+2026-12-09 10:56:37.805 INFO    Launcher: run_silver.py status
+2026-12-09 10:56:39.177 INFO    Silver action: blocked 129c3ed7-a9b4-4447-8976-67a824a2d074
+2026-12-09 10:56:39.177 ERROR   Task failed with exception
+                               -> AirflowFailException: [ERROR_CODE=SILVER_NEEDS_OPERATOR] [CATEGORY=ops] Run Silver 129c3ed7-a9b4-4447-8976-67a824a2d074 đang RUNNING; xác minh writer đã dừng rồi chạy tay `run_silver.py retry --run-id 129c3ed7-a9b4-4447-8976-67a824a2d074 --confirm-writer-stopped` (recovery).
+2026-12-09 10:56:39.186 INFO    ::group::Post Execute
+2026-12-09 10:56:43.164 WARNING Pushgateway push failed: <urlopen error [Errno -2] Name or service not known>
+2026-12-09 10:57:03.261 INFO    Run failure log: ghi silver/SILVER_NEEDS_OPERATOR vào iceberg.ops.run_failures
+2026-12-09 10:57:03.262 INFO    ::endgroup::

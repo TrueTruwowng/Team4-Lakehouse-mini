@@ -1,0 +1,2 @@
+# 2026-12-09 20:01:23 SEAST - orders-only-oracle
+Session altered.1 row selected.2 rows deleted.2 rows deleted.1 row created.1 row created.1 row created.Commit complete.1 row selected.INFO--------------------------------------------------------------------------------Vong 2: con 1 customer hop le + 2 don ngay sai. SCN truoc=  21239676 sau=  212396831 row selected.T		   N--------- ----------customers     308278orders	      3082792 rows selected.

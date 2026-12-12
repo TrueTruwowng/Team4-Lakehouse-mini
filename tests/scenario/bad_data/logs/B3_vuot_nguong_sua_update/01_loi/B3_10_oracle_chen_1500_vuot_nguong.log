@@ -1,0 +1,34 @@
+# ora tests/scenario/bad_data/sql/30_silver_over_threshold.sql — bắt đầu 2026-12-10 15:08:53
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+
+
+
+1 row selected.
+
+
+1500 rows created.
+
+
+Commit complete.
+
+
+
+
+
+1 row selected.
+
+
+INFO
+-----------------------------------------------------------------------
+B3: chèn 1500 đơn status sai. SCN trước=  23452165 sau=  23452202
+
+1 row selected.
+
+
+# kết thúc 2026-12-10 15:08:54

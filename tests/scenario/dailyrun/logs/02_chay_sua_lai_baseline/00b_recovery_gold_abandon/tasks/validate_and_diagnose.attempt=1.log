@@ -1,0 +1,25 @@
+2026-12-10 04:10:48.979 INFO    ::group::Pre Execute
+2026-12-10 04:10:49.162 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:10:49.165 INFO    Filling up the DagBag from /opt/airflow/dags/4_recovery/olist_recovery.py
+2026-12-10 04:10:49.206 INFO    Worker startup parse complete
+2026-12-10 04:10:49.252 INFO    ::endgroup::
+2026-12-10 04:10:49.305 INFO    run_dbt.py silver status
+2026-12-10 04:10:49.466 INFO    run_dbt.py gold status
+2026-12-10 04:10:49.885 INFO    
+=== BÁO CÁO CHẨN ĐOÁN LAKEHOUSE (Bronze / Silver / Gold) ===
+Trạng thái tổng thể: CẦN XỬ LÝ
+Container writer (lakehouse-silver/gold-*): không có container đang chạy.
+Bronze watermark: current_scn=22321482 | last_batch=c80191e3-3a8e-5761-af2d-53cb7182da34 | baseline=c80191e3-3a8e-5761-af2d-53cb7182da34
+Bronze unresolved runs: 0 | failed/pending/invalid batches: 0
+Silver: active_run=(không có) | checkpoint=(run=c80191e3-3a8e-5761-af2d-53cb7182da34 scn=None)
+Gold: active_run=(run=c80191e3-3a8e-5761-af2d-53cb7182da34 status=FAILED phase=WRITE) | checkpoint=(chưa có) | stale=False
+--- KHUYẾN NGHỊ HÀNH ĐỘNG ---
+  1. [GOLD] action=gold_abandon target_id=c80191e3-3a8e-5761-af2d-53cb7182da34 confirm_writer_stopped=True — Run gold c80191e3-3a8e-5761-af2d-53cb7182da34 lỗi trước publish (phase=WRITE, status=FAILED). Dùng gold_abandon để đánh DEAD quarantine và mở chặn (lượt sau chạy tích lũy không cần Full).
+2026-12-10 04:10:49.996 INFO    Recovery branch selected: gold_abandon (target_id=c80191e3-3a8e-5761-af2d-53cb7182da34)
+2026-12-10 04:10:49.997 INFO    Done. Returned value was: gold_abandon
+2026-12-10 04:10:49.997 INFO    Branch into gold_abandon
+2026-12-10 04:10:49.997 INFO    Following branch {'gold_abandon'}
+2026-12-10 04:10:49.997 INFO    Skipping tasks [('bronze_abandon_batch', -1), ('bronze_retry_batch', -1), ('silver_abandon', -1), ('quarantine_reject', -1), ('diagnose_only', -1), ('gold_resume_publish', -1), ('silver_resume_publish', -1), ('recover_state', -1), ('bronze_recover_writer', -1)]
+2026-12-10 04:10:50.043 INFO    ::group::Post Execute
+2026-12-10 04:10:50.044 INFO    Skipping downstream tasks.
+2026-12-10 04:10:50.231 INFO    ::endgroup::

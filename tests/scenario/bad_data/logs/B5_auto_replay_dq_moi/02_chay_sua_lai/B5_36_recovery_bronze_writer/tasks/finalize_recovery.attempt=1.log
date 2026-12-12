@@ -1,0 +1,11 @@
+2026-12-11 01:05:41.946 INFO    ::group::Pre Execute
+2026-12-11 01:05:42.148 INFO    DAG bundles loaded: dags-folder
+2026-12-11 01:05:42.156 INFO    Filling up the DagBag from /opt/airflow/dags/4_recovery/olist_recovery.py
+2026-12-11 01:05:42.250 INFO    Worker startup parse complete
+2026-12-11 01:05:42.317 INFO    ::endgroup::
+2026-12-11 01:05:51.849 INFO    Run failure log: ghi RESOLVED (bronze/BRONZE_WRITER_RECOVERED, run_id=2fab24ae-b581-4cbf-aa1c-e929d677f2cf)
+2026-12-11 01:06:07.244 INFO    Recovery finalized: action=bronze_recover_writer target_id=2fab24ae-b581-4cbf-aa1c-e929d677f2cf
+2026-12-11 01:06:07.244 INFO    Done. Returned value was: {'action': 'bronze_recover_writer', 'target_id': '2fab24ae-b581-4cbf-aa1c-e929d677f2cf', 'recorded': True}
+2026-12-11 01:06:07.245 INFO    ::group::Post Execute
+2026-12-11 01:06:07.245 INFO    Pushing xcom
+2026-12-11 01:06:07.419 INFO    ::endgroup::

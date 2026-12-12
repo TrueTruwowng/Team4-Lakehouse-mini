@@ -1,0 +1,7 @@
+19:46:59 bronze.ingest_incremental_bronze=running 
+19:51:51 bronze.ingest_incremental_bronze=success bronze.reconcile_bronze_vs_source=running 
+19:52:36 bronze.ingest_incremental_bronze=success bronze.reconcile_bronze_vs_source=success silver.check_pending=success silver.run_incremental=running 
+19:55:13 bronze.ingest_incremental_bronze=success bronze.reconcile_bronze_vs_source=success silver.check_pending=success silver.run_incremental=up_for_retry 
+19:59:12 bronze.ingest_incremental_bronze=success bronze.reconcile_bronze_vs_source=success silver.check_pending=success silver.run_incremental=running 
+19:59:52 bronze.ingest_incremental_bronze=success bronze.reconcile_bronze_vs_source=success gold.build_gold=upstream_failed gold.check_pending=upstream_failed gold.mark_run_failed=skipped gold.rollback_if_failed=skipped gold.verify_published=upstream_failed silver.check_pending=success silver.mark_run_failed=failed silver.rollback_if_failed=success silver.run_incremental=failed silver.verify_published=upstream_failed 
+FINAL failed 2026-12-09 19:59:59 SEAST

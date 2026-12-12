@@ -1,0 +1,365 @@
+version: 2
+models:
+- name: fct_order_items
+  description: 'Bảng sự kiện chi tiết dòng sản phẩm (Grain: 1 dòng / `(order_id, order_item_id)`),
+    cơ sở tính giá trị hàng hóa thuần (`M02`), sản phẩm/danh mục (`Q04–Q05`) và người
+    bán (`Q06`).'
+  columns:
+  - name: order_item_key
+    description: Khóa duy nhất ghép từ `order_id` và `order_item_id`.
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+  - name: order_id
+    description: Khóa ngoại tới `fct_orders.order_id`.
+    data_type: string
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('fct_orders')
+          field: order_id
+  - name: order_item_id
+    description: Số thứ tự dòng sản phẩm trong đơn.
+    data_type: int
+    data_tests:
+    - not_null
+  - name: product_id
+    description: Khóa ngoại tới `dim_product.product_id`.
+    data_type: string
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_product')
+          field: product_id
+  - name: seller_id
+    description: Khóa ngoại tới `dim_seller.seller_id`.
+    data_type: string
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_seller')
+          field: seller_id
+  - name: order_purchase_date_key
+    description: Khóa ngày đặt hàng tới `dim_date.date_key`.
+    data_type: int
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: item_value
+    description: Giá trị hàng hóa thuần của dòng item (BRL, `DECIMAL(18,2)`).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: freight_value
+    description: Phí vận chuyển của dòng item (BRL, `DECIMAL(18,2)`).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+- name: fct_order_payments
+  description: 'Bảng sự kiện lượt thanh toán (Grain: 1 dòng / `(order_id, payment_sequential)`),
+    cơ sở tính cơ cấu phương thức thanh toán và trả góp (`M40`).'
+  columns:
+  - name: payment_key
+    description: Khóa duy nhất ghép từ `order_id` và `payment_sequential`.
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+  - name: order_id
+    description: Khóa ngoại tới `fct_orders.order_id`.
+    data_type: string
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('fct_orders')
+          field: order_id
+  - name: payment_sequential
+    description: Thứ tự lượt thanh toán trong đơn.
+    data_type: int
+    data_tests:
+    - not_null
+  - name: payment_type_key
+    description: Khóa ngoại tới `dim_payment_type.payment_type_key`.
+    data_type: string
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_payment_type')
+          field: payment_type_key
+  - name: payment_installments
+    description: Số kỳ trả góp.
+    data_type: int
+    data_tests:
+    - not_null
+  - name: payment_value
+    description: Giá trị lượt thanh toán (BRL, `DECIMAL(18,2)`).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+- name: fct_order_reviews
+  description: 'Bảng sự kiện đánh giá đơn hàng (Grain: 1 dòng / `(review_id, order_id)`),
+    cơ sở tính điểm hài lòng và tỷ lệ 1–2 sao theo độ trễ giao hàng (`Q10`, `M32–M35`).'
+  columns:
+  - name: review_key
+    description: Khóa duy nhất ghép từ `review_id` và `order_id`.
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+  - name: review_id
+    description: Mã đánh giá gốc.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: order_id
+    description: Khóa ngoại tới `fct_orders.order_id`.
+    data_type: string
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('fct_orders')
+          field: order_id
+  - name: review_score
+    description: Điểm đánh giá (1–5 sao).
+    data_type: int
+    data_tests:
+    - not_null
+  - name: review_creation_date_key
+    description: Khóa ngày tạo đánh giá tới `dim_date.date_key`.
+    data_type: int
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: review_answer_date_key
+    description: Khóa ngày phản hồi đánh giá tới `dim_date.date_key` (`0` nếu chưa
+      phản hồi).
+    data_type: int
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: has_comment
+    description: Cờ cho biết đánh giá có kèm tiêu đề hoặc nội dung bình luận.
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: answer_days
+    description: Chỉ số bổ trợ về số ngày phản hồi đánh giá (NULL nếu thiếu mốc hoặc
+      âm); không thuộc M35.
+    data_type: int
+- name: fct_orders
+  description: 'Bảng sự kiện trung tâm cấp đơn hàng (Grain: 1 dòng / `order_id`).
+    Tổng hợp trước (pre-aggregate) 3 bảng con items/payments/reviews trước khi join
+    để chống nhân bản tiền (`fan-out`), đồng thời chuẩn hóa toàn bộ cờ và thời lượng
+    giao vận cho `Q01–Q03`, `Q07–Q10` (`M25–M31`, `M39`).'
+  columns:
+  - name: order_id
+    description: Khóa chính đơn hàng (`order_id`).
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+  - name: customer_id
+    description: Khóa ngoại tới `dim_customer.customer_id`.
+    data_type: string
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_customer')
+          field: customer_id
+  - name: customer_unique_id
+    description: Định danh khách hàng thực tế (phục vụ `Q07`).
+    data_type: string
+    data_tests:
+    - not_null
+  - name: customer_state
+    description: Mã bang khách hàng (phục vụ `Q02`, `Q08`).
+    data_type: string
+    data_tests:
+    - not_null
+  - name: status_key
+    description: Khóa ngoại tới `dim_order_status.status_key`.
+    data_type: string
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_order_status')
+          field: status_key
+  - name: order_status
+    description: Trạng thái hiện tại của đơn hàng.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: order_purchase_date_key
+    description: Khóa ngày đặt hàng tới `dim_date.date_key`.
+    data_type: int
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: estimated_delivery_date_key
+    description: Khóa ngày giao dự kiến tới `dim_date.date_key`.
+    data_type: int
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: order_purchase_month
+    description: Tháng đặt hàng (ngày đầu tháng `YYYY-MM-01`).
+    data_type: date
+    data_tests:
+    - not_null
+  - name: order_purchase_quarter
+    description: Quý đặt hàng (ngày đầu quý).
+    data_type: date
+    data_tests:
+    - not_null
+  - name: order_item_count
+    description: Tổng số dòng sản phẩm trong đơn.
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: item_value
+    description: Tổng giá trị hàng hóa thuần của đơn (BRL, không gồm phí vận chuyển).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: freight_value
+    description: Tổng phí vận chuyển của đơn (BRL).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: order_value
+    description: Tổng giá trị đơn hàng = `item_value + freight_value` (BRL).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: payment_count
+    description: Số lượt thanh toán của đơn.
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: payment_value
+    description: Tổng giá trị thanh toán ghi nhận (BRL).
+    data_type: decimal(18,2)
+    data_tests:
+    - not_null
+  - name: review_count
+    description: Số bản ghi đánh giá của đơn.
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: average_review_score
+    description: Điểm đánh giá trung bình cấp đơn (NULL nếu chưa có review).
+    data_type: decimal(4,2)
+  - name: is_delivered
+    description: Cờ đơn có `order_status = 'delivered'`.
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: is_cancelled
+    description: Cờ đơn bị hủy (`canceled`).
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: is_unavailable
+    description: Cờ đơn không khả dụng (`unavailable`).
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: has_delivery_dates
+    description: Cờ đơn `delivered` đủ cả ngày giao thực tế & ngày dự kiến (điều kiện
+      mẫu số `M25`).
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: is_delivered_on_time
+    description: Cờ đơn giao đúng/sớm hạn (`delivery_delay_days = 0`, cơ sở `M26`).
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: delivery_delay_days
+    description: Số ngày giao trễ >= 0 (NULL nếu không thuộc tập `M25`).
+    data_type: int
+  - name: delivery_delay_bucket
+    description: Nhóm độ trễ chuẩn 5 mức (`M28`) + nhãn `not_delivered_or_unknown`.
+    data_type: string
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - on_time
+          - late_1_3d
+          - late_4_7d
+          - late_8_14d
+          - late_over_14d
+          - not_delivered_or_unknown
+  - name: purchase_to_approved_hours
+    description: Thời gian chặng 1 — đặt hàng → duyệt đơn (giờ, cơ sở `M29`; NULL
+      nếu mốc đảo ngược).
+    data_type: decimal(12,2)
+  - name: approved_to_carrier_hours
+    description: Thời gian chặng 2 — duyệt đơn → bàn giao vận chuyển (giờ, cơ sở `M30`;
+      NULL nếu mốc đảo ngược).
+    data_type: decimal(12,2)
+  - name: carrier_to_customer_exact_days
+    description: Thời gian chặng 3 — vận chuyển → khách nhận (ngày thập phân, cơ sở
+      `M31`; NULL nếu mốc đảo ngược).
+    data_type: decimal(12,2)
+  - name: purchase_to_customer_exact_days
+    description: Tổng thời gian giao hàng từ lúc đặt → khách nhận (ngày thập phân,
+      cơ sở `M39`).
+    data_type: decimal(12,2)
+  - name: purchase_to_carrier_days
+    description: Số ngày nguyên từ đặt hàng tới bàn giao vận chuyển.
+    data_type: int
+  - name: purchase_to_customer_days
+    description: Số ngày nguyên từ đặt hàng tới khách nhận.
+    data_type: int
+  - name: carrier_to_customer_days
+    description: Số ngày nguyên từ bàn giao vận chuyển tới khách nhận.
+    data_type: int
+  - name: estimated_delivery_days
+    description: Số ngày giao dự kiến từ lúc đặt hàng.
+    data_type: int
+  - name: order_purchase_timestamp
+    data_type: timestamp_ntz
+    description: Thời điểm nghiệp vụ theo Silver; không đổi múi giờ nguồn.
+    data_tests:
+    - not_null
+  - name: order_approved_at
+    data_type: timestamp_ntz
+    description: Thời điểm nghiệp vụ theo Silver; không đổi múi giờ nguồn.
+  - name: order_delivered_carrier_date
+    data_type: timestamp_ntz
+    description: Thời điểm nghiệp vụ theo Silver; không đổi múi giờ nguồn.
+  - name: order_delivered_customer_date
+    data_type: timestamp_ntz
+    description: Thời điểm nghiệp vụ theo Silver; không đổi múi giờ nguồn.
+  - name: order_estimated_delivery_date
+    data_type: timestamp_ntz
+    description: Thời điểm nghiệp vụ theo Silver; không đổi múi giờ nguồn.
+    data_tests:
+    - not_null

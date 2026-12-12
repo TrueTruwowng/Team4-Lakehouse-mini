@@ -1,0 +1,26 @@
+2026-12-10 04:38:32.933 INFO    ::group::Pre Execute
+2026-12-10 04:38:33.107 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:38:33.111 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:38:33.157 INFO    Worker startup parse complete
+2026-12-10 04:38:33.201 INFO    ::endgroup::
+2026-12-10 04:38:33.225 INFO    run_dbt.py silver audit --run-id fc4bae3b-f06f-5430-aebf-45b2dbd4095f --table sellers
+2026-12-10 04:38:44.544 INFO    Completed successfully
+2026-12-10 04:38:44.544 INFO    Done. PASS=8 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=8
+2026-12-10 04:38:57.585 INFO    Completed successfully
+2026-12-10 04:38:57.585 INFO    Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+2026-12-10 04:38:59.827 INFO    Audit silver sellers [OK]: đầu vào=50, chấp nhận=50, cách ly=0 (mới=0), ngưỡng dừng=1000, số dòng ứng viên=3151
+2026-12-10 04:38:59.827 INFO    Test đạt [silver sellers] (10):
+  PASS assert_silver_full_contract — ứng viên khớp đúng tập kỳ vọng (payload_or_lineage), không trùng khóa chính (duplicate_pk), không lỗi cấu trúc (structural_invalid), không còn dòng mang mã lỗi trên Silver (row_quality_leak)
+  PASS assert_silver_quarantine_contract — quarantine khớp đúng tập dòng lỗi kỳ vọng (quarantine_payload_or_lineage), không trùng đầu vào, bảo toàn số dòng đầu vào = chấp nhận + cách ly, chưa vượt ngưỡng dừng (conservation_or_threshold)
+  PASS not_null_sellers__batch_id
+  PASS not_null_sellers__ingested_at
+  PASS not_null_sellers__source_scn
+  PASS not_null_sellers_seller_city
+  PASS not_null_sellers_seller_id
+  PASS not_null_sellers_seller_state
+  PASS not_null_sellers_seller_zip_code_prefix
+  PASS unique_sellers_seller_id
+2026-12-10 04:38:59.830 INFO    Done. Returned value was: {'run_id': 'fc4bae3b-f06f-5430-aebf-45b2dbd4095f', 'layer': 'silver', 'step': 'audit', 'table': 'sellers', 'status': 'OK', 'error': None, 'candidate_snapshot': '5286023073614120515', 'checks': {'row_count': 3151, 'input_count': 50, 'accepted_count': 50, 'rejected_count': 0, 'new_rejected_count': 0, 'previously_accepted_dead_count': 0, 'threshold_rows': 1000, 'tier': 'dim', 'rejected_by_reason': {}, 'warnings': {}, 'dbt_invocations': ['2e2c95d4-9fad-4c02-943a-9375c046a28c', 'd25e1486-dba0-4886-9c1e-b8a3d4755e57'], 'tests_total': 10, 'tests_passed': 10}, 'tests_passed': ['test.lakehouse.assert_silver_full_contract', 'test.lakehouse.assert_silver_quarantine_contract', 'test.lakehouse.not_null_sellers__batch_id.813f03021f', 'test.lakehouse.not_null_sellers__ingested_at.d71d6ac213', 'test.lakehouse.not_null_sellers__source_scn.9b636a254b', 'test.lakehouse.not_null_sellers_seller_city.19a3e468cc', 'test.lakehouse.not_null_sellers_seller_id.21d5de92ce', 'test.lakehouse.not_null_sellers_seller_state.caf78dc59b', 'test.lakehouse.not_null_sellers_seller_zip_code_prefix.85f529a68a', 'test.lakehouse.unique_sellers_seller_id.be5e67f3c7']}
+2026-12-10 04:38:59.830 INFO    ::group::Post Execute
+2026-12-10 04:38:59.831 INFO    Pushing xcom
+2026-12-10 04:38:59.884 INFO    ::endgroup::

@@ -1,0 +1,12 @@
+2026-12-09 08:55:51.489 INFO    ::group::Pre Execute
+2026-12-09 08:55:51.890 INFO    DAG bundles loaded: dags-folder
+2026-12-09 08:55:51.898 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 08:55:52.001 INFO    Worker startup parse complete
+2026-12-09 08:55:52.097 INFO    ::endgroup::
+2026-12-09 08:55:52.100 INFO    Launcher: run_silver.py status
+2026-12-09 08:55:53.122 INFO    Launcher: run_silver.py next
+2026-12-09 08:55:53.933 INFO    Silver plan: {'action': 'incremental', 'run_id': None, 'next_status': 'READY', 'bronze_batch_id': 'a1ab7fc8-7bba-4fa6-8248-04b480022e8b'}
+2026-12-09 08:55:53.933 INFO    Done. Returned value was: {'action': 'incremental', 'run_id': None, 'next_status': 'READY', 'bronze_batch_id': 'a1ab7fc8-7bba-4fa6-8248-04b480022e8b'}
+2026-12-09 08:55:53.934 INFO    ::group::Post Execute
+2026-12-09 08:55:53.934 INFO    Pushing xcom
+2026-12-09 08:55:53.992 INFO    ::endgroup::

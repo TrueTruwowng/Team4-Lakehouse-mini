@@ -1,0 +1,11 @@
+2026-12-09 13:43:58.189 INFO    ::group::Pre Execute
+2026-12-09 13:43:59.345 INFO    DAG bundles loaded: dags-folder
+2026-12-09 13:43:59.360 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 13:43:59.593 INFO    Worker startup parse complete
+2026-12-09 13:43:59.721 INFO    ::endgroup::
+2026-12-09 13:43:59.727 INFO    Launcher: run_silver.py status
+2026-12-09 13:44:01.549 INFO    Silver plan: {'action': 'retry', 'run_id': '49df7a1d-e046-4b9c-bd80-16f50ac09965'}
+2026-12-09 13:44:01.550 INFO    Done. Returned value was: {'action': 'retry', 'run_id': '49df7a1d-e046-4b9c-bd80-16f50ac09965'}
+2026-12-09 13:44:01.550 INFO    ::group::Post Execute
+2026-12-09 13:44:01.551 INFO    Pushing xcom
+2026-12-09 13:44:01.605 INFO    ::endgroup::

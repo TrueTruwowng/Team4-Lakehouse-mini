@@ -1,0 +1,6 @@
+-[ RECORD 1 ]-------------------------------------------------------------------------------------------------------------------------------------
+event_time | 2026-12-09 12:58:52.000000 UTC
+event      | FAILED
+task_id    | silver.run_incremental
+error_code | SILVER_NEEDS_OPERATOR
+message    | Kết quả writer cũ chưa rõ. Xác minh worker/Spark SQL đã dừng rồi retry với --confirm-writer-stopped; không chỉ dựa vào mất container.

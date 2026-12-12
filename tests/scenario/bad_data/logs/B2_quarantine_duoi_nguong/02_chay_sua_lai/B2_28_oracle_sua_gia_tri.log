@@ -1,0 +1,25 @@
+# ora tests/scenario/bad_data/sql/21_silver_fix_values.sql — bắt đầu 2026-12-10 14:35:17
+
+Session altered.
+
+
+1 row updated.
+
+
+1 row updated.
+
+
+1 row updated.
+
+
+Commit complete.
+
+
+INFO
+---------------------------------------------
+B2-fix1: sửa city K2, payment O4, status O2
+
+1 row selected.
+
+
+# kết thúc 2026-12-10 14:35:19

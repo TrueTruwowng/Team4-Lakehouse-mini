@@ -1,0 +1,10 @@
+2026-12-10 06:20:40.804 INFO    ::group::Pre Execute
+2026-12-10 06:20:41.329 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:20:41.331 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:20:41.526 INFO    Worker startup parse complete
+2026-12-10 06:20:41.710 INFO    ::endgroup::
+2026-12-10 06:20:41.747 INFO    Silver write orders: silver_begin trả NO_CHANGES (không có dòng Bronze mới) -> bỏ qua, không gọi runner.
+2026-12-10 06:20:41.747 INFO    Done. Returned value was: {'status': 'NO_CHANGES', 'layer': 'silver', 'step': 'write', 'skipped_runner': True, 'run_id': 'd9904c0b-2982-59ce-b6e9-320884e3c36d', 'table': 'orders'}
+2026-12-10 06:20:41.747 INFO    ::group::Post Execute
+2026-12-10 06:20:41.748 INFO    Pushing xcom
+2026-12-10 06:20:41.933 INFO    ::endgroup::

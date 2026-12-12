@@ -1,0 +1,37 @@
+2026-12-10 06:50:16.748 INFO    ::group::Pre Execute
+2026-12-10 06:50:17.003 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:50:17.006 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:50:17.076 INFO    Worker startup parse complete
+2026-12-10 06:50:17.147 INFO    ::endgroup::
+2026-12-10 06:50:17.149 INFO    run_dbt.py gold commit --run-id fbb421e7-c424-5829-acde-5b680ff1f8ce
+2026-12-10 06:50:18.400 INFO    Gold commit [OK] run_id=fbb421e7-c424-5829-acde-5b680ff1f8ce
+Bảng                             Trước        Sau  Chênh lệch
+---------------------------  ---------  ---------  ----------
+dim_category                        74         74           0
+dim_customer                   308.277    308.278          +1
+dim_date                         3.772      3.772           0
+dim_order_status                     9          9           0
+dim_payment_type                     6          6           0
+dim_product                     33.259     33.259           0
+dim_seller                       3.151      3.151           0
+fct_order_items                406.537    406.537           0
+fct_order_payments             329.361    329.361           0
+fct_order_reviews              213.452    213.452           0
+fct_orders                     308.277    308.278          +1
+mart_category_share_monthly      1.424      1.424           0
+mart_customer_value            195.280    195.280           0
+mart_delivery_performance          613        613           0
+mart_delivery_review                 5          5           0
+mart_delivery_stages                 2          2           0
+mart_order_status                  109        109           0
+mart_orders_by_state               613        613           0
+mart_orders_monthly                 26         26           0
+mart_payment_summary                98         98           0
+mart_product_sales                  74         74           0
+mart_seller_sales                3.151      3.151           0
+TỔNG                         1.807.570  1.807.572          +2
+2026-12-10 06:50:18.505 INFO    Freshness gold: dữ liệu phản ánh Oracle tới 2026-12-10 13:31:59 (Asia/Ho_Chi_Minh) (SCN 23442037), trễ 18 phút so với hiện tại.
+2026-12-10 06:50:47.307 INFO    Done. Returned value was: {'run_id': 'fbb421e7-c424-5829-acde-5b680ff1f8ce', 'layer': 'gold', 'step': 'commit', 'table': None, 'status': 'OK', 'error': None, 'silver_run_id': 'fbb421e7-c424-5829-acde-5b680ff1f8ce', 'source_scn': '23442037', 'snapshots': {'dim_category': '8235688692838690176', 'dim_customer': '2449974372063987294', 'dim_date': '5378128134531490042', 'dim_order_status': '9085169158816699775', 'dim_payment_type': '4335916463818100016', 'dim_product': '6323341782931762439', 'dim_seller': '4148167355687259901', 'fct_order_items': '4435167065105757039', 'fct_order_payments': '6670080320308782417', 'fct_order_reviews': '8625428030145617970', 'fct_orders': '4451374812175619256', 'mart_category_share_monthly': '5693242051445322282', 'mart_customer_value': '7521308649440051338', 'mart_delivery_performance': '8105266377472688911', 'mart_delivery_review': '8761029845331615546', 'mart_delivery_stages': '1526759564301450751', 'mart_order_status': '2830767615966225286', 'mart_orders_by_state': '5239535947166233981', 'mart_orders_monthly': '5877607901770766114', 'mart_payment_summary': '4419274898419166170', 'mart_product_sales': '5389726211257971231', 'mart_seller_sales': '6034544081416658200'}, 'checks': {'input_checks_passed': True, 'output_checks_passed': True, 'snapshots_unchanged': True, 'row_counts': {'dim_category': 74, 'dim_customer': 308278, 'dim_date': 3772, 'dim_order_status': 9, 'dim_payment_type': 6, 'dim_product': 33259, 'dim_seller': 3151, 'fct_order_items': 406537, 'fct_order_payments': 329361, 'fct_order_reviews': 213452, 'fct_orders': 308278, 'mart_category_share_monthly': 1424, 'mart_customer_value': 195280, 'mart_delivery_performance': 613, 'mart_delivery_review': 5, 'mart_delivery_stages': 2, 'mart_order_status': 109, 'mart_orders_by_state': 613, 'mart_orders_monthly': 26, 'mart_payment_summary': 98, 'mart_product_sales': 74, 'mart_seller_sales': 3151}, 'warnings': {}, 'dbt_invocations': ['51ebc9fd-8b71-4fdf-bf68-cbdd5ddca805', '9361a867-f3e1-444d-ade0-0865c4154965', '968f9ed9-5ecf-4b8c-9fb4-e49afd092abe', 'da692901-4624-4c7d-b41a-d0fa0cf16d99', 'cdfa230d-5c88-4483-b134-5731c1605984'], 'tests_total': 204, 'tests_passed': 204}, 'changes': [{'table': 'dim_category', 'before': 74, 'after': 74, 'net': 0}, {'table': 'dim_customer', 'before': 308277, 'after': 308278, 'net': 1}, {'table': 'dim_date', 'before': 3772, 'after': 3772, 'net': 0}, {'table': 'dim_order_status', 'before': 9, 'after': 9, 'net': 0}, {'table': 'dim_payment_type', 'before': 6, 'after': 6, 'net': 0}, {'table': 'dim_product', 'before': 33259, 'after': 33259, 'net': 0}, {'table': 'dim_seller', 'before': 3151, 'after': 3151, 'net': 0}, {'table': 'fct_order_items', 'before': 406537, 'after': 406537, 'net': 0}, {'table': 'fct_order_payments', 'before': 329361, 'after': 329361, 'net': 0}, {'table': 'fct_order_reviews', 'before': 213452, 'after': 213452, 'net': 0}, {'table': 'fct_orders', 'before': 308277, 'after': 308278, 'net': 1}, {'table': 'mart_category_share_monthly', 'before': 1424, 'after': 1424, 'net': 0}, {'table': 'mart_customer_value', 'before': 195280, 'after': 195280, 'net': 0}, {'table': 'mart_delivery_performance', 'before': 613, 'after': 613, 'net': 0}, {'table': 'mart_delivery_review', 'before': 5, 'after': 5, 'net': 0}, {'table': 'mart_delivery_stages', 'before': 2, 'after': 2, 'net': 0}, {'table': 'mart_order_status', 'before': 109, 'after': 109, 'net': 0}, {'table': 'mart_orders_by_state', 'before': 613, 'after': 613, 'net': 0}, {'table': 'mart_orders_monthly', 'before': 26, 'after': 26, 'net': 0}, {'table': 'mart_payment_summary', 'before': 98, 'after': 98, 'net': 0}, {'table': 'mart_product_sales', 'before': 74, 'after': 74, 'net': 0}, {'table': 'mart_seller_sales', 'before': 3151, 'after': 3151, 'net': 0}]}
+2026-12-10 06:50:47.307 INFO    ::group::Post Execute
+2026-12-10 06:50:47.307 INFO    Pushing xcom
+2026-12-10 06:50:47.377 INFO    ::endgroup::

@@ -1,0 +1,26 @@
+# 2026-12-09 20:55:02 SEAST init-full --batch-id ba88c484 --replace-checkpoint
+{"at": "2026-12-09T13:55:05.548442+00:00", "event": "FULL_VERIFICATION_STARTED", "run_id": "e7855cdb-4c29-4b74-9e2a-97e0cf7627b5", "batch_id": "ba88c484-d79b-4f05-9e1a-e5cd218875db", "bronze_mode": "INCREMENTAL", "rule_version": "olist-silver-v2"}
+Silver input: product_category_name_translation, stored=71, live=71, deleted=0
+Silver Full input: product_category_name_translation, rows=71, missing_translations=0
+Silver input: customers, stored=308280, live=308277, deleted=3
+Silver Full input: customers, rows=308277, missing_translations=0
+Silver input: sellers, stored=3151, live=3151, deleted=0
+Silver Full input: sellers, rows=3151, missing_translations=0
+Silver input: products, stored=33259, live=33259, deleted=0
+Silver Full input: products, rows=33259, missing_translations=13
+Silver Full products: category_null=610, zero_measurement_rows=3
+Silver Full warning: products giữ nguyên các dòng thiếu bản dịch hoặc số đo bằng 0.
+Silver input: orders, stored=308279, live=308277, deleted=2
+Silver Full input: orders, rows=308277, missing_translations=0
+Silver Full quality: orders, {"approved_null":9555,"carrier_null":49329,"delivered_null":69194,"time_order_warnings":166}
+Silver input: order_items, stored=406537, live=406537, deleted=0
+Silver Full input: order_items, rows=406537, missing_translations=0
+Silver Full quality: order_items, {"zero_price":0,"zero_freight":393}
+Silver input: order_payments, stored=329361, live=329361, deleted=0
+Silver Full input: order_payments, rows=329361, missing_translations=0
+Silver Full quality: order_payments, {"not_defined_warning":3,"zero_installments":2,"zero_payment_value":9}
+Silver input: order_reviews, stored=213452, live=213452, deleted=0
+Silver Full input: order_reviews, rows=213452, missing_translations=0
+Silver Full quality: order_reviews, {"title_null":190327,"message_null":159721,"answer_null":11119,"answer_before_creation_warning":0,"repeated_review_id_rows":814}
+{"at": "2026-12-09T13:57:47.448184+00:00", "event": "ERROR", "message": "Payload/metadata base không khớp snapshot Bronze: orders"}
+# xong 20:57:47 exit=2

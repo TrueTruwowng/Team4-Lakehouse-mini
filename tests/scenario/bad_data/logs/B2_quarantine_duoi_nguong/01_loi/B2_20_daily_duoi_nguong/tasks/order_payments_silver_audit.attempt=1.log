@@ -1,0 +1,27 @@
+2026-12-10 07:19:12.287 INFO    ::group::Pre Execute
+2026-12-10 07:19:12.502 INFO    DAG bundles loaded: dags-folder
+2026-12-10 07:19:12.506 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 07:19:12.567 INFO    Worker startup parse complete
+2026-12-10 07:19:12.636 INFO    ::endgroup::
+2026-12-10 07:19:12.671 INFO    run_dbt.py silver audit --run-id c429f25b-122a-5fdd-9481-06cee4871427 --table order_payments
+2026-12-10 07:19:25.624 INFO    Completed successfully
+2026-12-10 07:19:25.624 INFO    Done. PASS=8 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=8
+2026-12-10 07:19:57.439 INFO    Completed successfully
+2026-12-10 07:19:57.439 INFO    Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+2026-12-10 07:20:00.453 INFO    Audit silver order_payments [OK]: đầu vào=2, chấp nhận=0, cách ly=2 (mới=2), ngưỡng dừng=1000, số dòng ứng viên=329361
+2026-12-10 07:20:00.454 INFO    Cách ly theo mã lỗi [order_payments]: INVALID_PAYMENT_TYPE=1, ORPHAN_FK=1
+2026-12-10 07:20:00.455 INFO    Test đạt [silver order_payments] (10):
+  PASS assert_silver_full_contract — ứng viên khớp đúng tập kỳ vọng (payload_or_lineage), không trùng khóa chính (duplicate_pk), không lỗi cấu trúc (structural_invalid), không còn dòng mang mã lỗi trên Silver (row_quality_leak)
+  PASS assert_silver_quarantine_contract — quarantine khớp đúng tập dòng lỗi kỳ vọng (quarantine_payload_or_lineage), không trùng đầu vào, bảo toàn số dòng đầu vào = chấp nhận + cách ly, chưa vượt ngưỡng dừng (conservation_or_threshold)
+  PASS not_null_order_payments__batch_id
+  PASS not_null_order_payments__ingested_at
+  PASS not_null_order_payments__source_scn
+  PASS not_null_order_payments_order_id
+  PASS not_null_order_payments_payment_installments
+  PASS not_null_order_payments_payment_sequential
+  PASS not_null_order_payments_payment_type
+  PASS not_null_order_payments_payment_value
+2026-12-10 07:20:00.485 INFO    Done. Returned value was: {'run_id': 'c429f25b-122a-5fdd-9481-06cee4871427', 'layer': 'silver', 'step': 'audit', 'table': 'order_payments', 'status': 'OK', 'error': None, 'candidate_snapshot': '6410291754980487682', 'checks': {'row_count': 329361, 'input_count': 2, 'accepted_count': 0, 'rejected_count': 2, 'new_rejected_count': 2, 'previously_accepted_dead_count': 0, 'threshold_rows': 1000, 'tier': 'fact', 'rejected_by_reason': {'INVALID_PAYMENT_TYPE': 1, 'ORPHAN_FK': 1}, 'warnings': {}, 'dbt_invocations': ['f5586273-5b02-4f4c-8905-2d0c8344592a', '5c50dd71-f3b7-47ae-aab0-48c0aa2192b9'], 'tests_total': 10, 'tests_passed': 10}, 'tests_passed': ['test.lakehouse.assert_silver_full_contract', 'test.lakehouse.assert_silver_quarantine_contract', 'test.lakehouse.not_null_order_payments__batch_id.7e9d391ba3', 'test.lakehouse.not_null_order_payments__ingested_at.a83e03eea8', 'test.lakehouse.not_null_order_payments__source_scn.69b1cb9a3d', 'test.lakehouse.not_null_order_payments_order_id.1d758e70c8', 'test.lakehouse.not_null_order_payments_payment_installments.967685a94c', 'test.lakehouse.not_null_order_payments_payment_sequential.e83b7d4c09', 'test.lakehouse.not_null_order_payments_payment_type.155e1990cd', 'test.lakehouse.not_null_order_payments_payment_value.a3c10cbac6']}
+2026-12-10 07:20:00.487 INFO    ::group::Post Execute
+2026-12-10 07:20:00.492 INFO    Pushing xcom
+2026-12-10 07:20:00.768 INFO    ::endgroup::

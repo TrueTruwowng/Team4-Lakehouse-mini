@@ -1,0 +1,128 @@
+2026-12-10 05:15:16.816 INFO    ::group::Pre Execute
+2026-12-10 05:15:17.009 INFO    DAG bundles loaded: dags-folder
+2026-12-10 05:15:17.011 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 05:15:17.067 INFO    Worker startup parse complete
+2026-12-10 05:15:17.117 INFO    ::endgroup::
+2026-12-10 05:15:17.143 INFO    run_dbt.py gold audit --run-id 6cbbab21-363a-54b2-87b0-4d4be361bd01 --tier marts
+2026-12-10 05:15:41.656 INFO    Completed successfully
+2026-12-10 05:15:41.657 INFO    Done. PASS=111 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=111
+2026-12-10 05:16:22.647 INFO    Completed successfully
+2026-12-10 05:16:22.648 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 05:16:27.162 INFO    Audit gold marts [OK]: số dòng ứng viên {'mart_orders_monthly': 26, 'mart_orders_by_state': 613, 'mart_order_status': 109, 'mart_product_sales': 74, 'mart_category_share_monthly': 1424, 'mart_seller_sales': 3151, 'mart_customer_value': 195280, 'mart_delivery_performance': 613, 'mart_delivery_stages': 2, 'mart_delivery_review': 5, 'mart_payment_summary': 98}
+2026-12-10 05:16:27.163 INFO    Test đạt [gold marts] (112):
+  PASS accepted_values_mart_customer_value_customer_segment__one_time__repeat
+  PASS accepted_values_mart_delivery_review_delivery_delay_bucket__on_time__late_1_3d__late_4_7d__late_8_14d__late_over_14d
+  PASS accepted_values_mart_delivery_stages_delivery_timeliness__on_time__late
+  PASS assert_gold_marts_contract — fact/mart không trùng khóa, công thức giá trị đơn và các chỉ số M01–M40 khớp dữ liệu nguồn
+  PASS not_null_mart_category_share_monthly_category_item_share
+  PASS not_null_mart_category_share_monthly_category_key
+  PASS not_null_mart_category_share_monthly_delivered_item_count
+  PASS not_null_mart_category_share_monthly_delivered_item_value
+  PASS not_null_mart_category_share_monthly_delivered_order_count
+  PASS not_null_mart_category_share_monthly_order_purchase_month
+  PASS not_null_mart_category_share_monthly_order_purchase_quarter
+  PASS not_null_mart_category_share_monthly_product_category_name_english
+  PASS not_null_mart_customer_value_average_order_item_value
+  PASS not_null_mart_customer_value_customer_segment
+  PASS not_null_mart_customer_value_customer_state
+  PASS not_null_mart_customer_value_customer_unique_id
+  PASS not_null_mart_customer_value_delivered_freight_value
+  PASS not_null_mart_customer_value_delivered_item_value
+  PASS not_null_mart_customer_value_delivered_order_count
+  PASS not_null_mart_customer_value_first_order_timestamp
+  PASS not_null_mart_customer_value_is_repeat_customer
+  PASS not_null_mart_customer_value_last_order_timestamp
+  PASS not_null_mart_customer_value_repeat_customer_rate
+  PASS not_null_mart_customer_value_segment_avg_customer_value
+  PASS not_null_mart_customer_value_segment_avg_orders_per_customer
+  PASS not_null_mart_customer_value_segment_customer_count
+  PASS not_null_mart_delivery_performance_customer_state
+  PASS not_null_mart_delivery_performance_delivered_order_count
+  PASS not_null_mart_delivery_performance_evaluable_order_count
+  PASS not_null_mart_delivery_performance_late_order_count
+  PASS not_null_mart_delivery_performance_on_time_order_count
+  PASS not_null_mart_delivery_performance_order_purchase_month
+  PASS not_null_mart_delivery_performance_order_purchase_quarter
+  PASS not_null_mart_delivery_review_average_review_score
+  PASS not_null_mart_delivery_review_bucket_sort_order
+  PASS not_null_mart_delivery_review_delivery_delay_bucket
+  PASS not_null_mart_delivery_review_low_score_review_count
+  PASS not_null_mart_delivery_review_low_score_review_rate
+  PASS not_null_mart_delivery_review_reviewed_order_count
+  PASS not_null_mart_delivery_review_valid_review_count
+  PASS not_null_mart_delivery_stages_approved_stage_valid_count
+  PASS not_null_mart_delivery_stages_carrier_stage_valid_count
+  PASS not_null_mart_delivery_stages_delivery_stage_valid_count
+  PASS not_null_mart_delivery_stages_delivery_timeliness
+  PASS not_null_mart_delivery_stages_evaluable_order_count
+  PASS not_null_mart_delivery_stages_total_delivery_valid_count
+  PASS not_null_mart_order_status_month_total_orders
+  PASS not_null_mart_order_status_order_purchase_month
+  PASS not_null_mart_order_status_order_purchase_quarter
+  PASS not_null_mart_order_status_order_status
+  PASS not_null_mart_order_status_status_item_value
+  PASS not_null_mart_order_status_status_order_count
+  PASS not_null_mart_order_status_status_order_share
+  PASS not_null_mart_order_status_status_order_value
+  PASS not_null_mart_orders_by_state_average_order_item_value
+  PASS not_null_mart_orders_by_state_customer_state
+  PASS not_null_mart_orders_by_state_delivered_freight_value
+  PASS not_null_mart_orders_by_state_delivered_item_count
+  PASS not_null_mart_orders_by_state_delivered_item_value
+  PASS not_null_mart_orders_by_state_delivered_order_count
+  PASS not_null_mart_orders_by_state_delivered_order_value
+  PASS not_null_mart_orders_by_state_order_purchase_month
+  PASS not_null_mart_orders_by_state_order_purchase_quarter
+  PASS not_null_mart_orders_by_state_state_order_share
+  PASS not_null_mart_orders_monthly_average_order_item_value
+  PASS not_null_mart_orders_monthly_delivered_freight_value
+  PASS not_null_mart_orders_monthly_delivered_item_count
+  PASS not_null_mart_orders_monthly_delivered_item_value
+  PASS not_null_mart_orders_monthly_delivered_order_count
+  PASS not_null_mart_orders_monthly_delivered_order_value
+  PASS not_null_mart_orders_monthly_is_complete_month
+  PASS not_null_mart_orders_monthly_order_purchase_month
+  PASS not_null_mart_orders_monthly_order_purchase_quarter
+  PASS not_null_mart_payment_summary_delivered_payment_value
+  PASS not_null_mart_payment_summary_installment_payment_count
+  PASS not_null_mart_payment_summary_installment_payment_rate
+  PASS not_null_mart_payment_summary_order_count
+  PASS not_null_mart_payment_summary_order_purchase_month
+  PASS not_null_mart_payment_summary_order_purchase_quarter
+  PASS not_null_mart_payment_summary_payment_count
+  PASS not_null_mart_payment_summary_payment_type
+  PASS not_null_mart_payment_summary_payment_type_key
+  PASS not_null_mart_payment_summary_payment_value
+  PASS not_null_mart_product_sales_category_key
+  PASS not_null_mart_product_sales_delivered_freight_value
+  PASS not_null_mart_product_sales_delivered_item_count
+  PASS not_null_mart_product_sales_delivered_item_value
+  PASS not_null_mart_product_sales_delivered_order_count
+  PASS not_null_mart_product_sales_distinct_product_count
+  PASS not_null_mart_product_sales_product_category_name_english
+  PASS not_null_mart_product_sales_rank_by_item_value
+  PASS not_null_mart_product_sales_rank_by_items
+  PASS not_null_mart_product_sales_rank_by_orders
+  PASS not_null_mart_seller_sales_active_seller_count
+  PASS not_null_mart_seller_sales_delivered_freight_value
+  PASS not_null_mart_seller_sales_delivered_item_count
+  PASS not_null_mart_seller_sales_delivered_item_value
+  PASS not_null_mart_seller_sales_delivered_order_count
+  PASS not_null_mart_seller_sales_delivered_unique_customer_count
+  PASS not_null_mart_seller_sales_is_top_10pct_seller
+  PASS not_null_mart_seller_sales_seller_city
+  PASS not_null_mart_seller_sales_seller_id
+  PASS not_null_mart_seller_sales_seller_state
+  PASS not_null_mart_seller_sales_seller_value_rank
+  PASS unique_mart_customer_value_customer_unique_id
+  PASS unique_mart_delivery_review_bucket_sort_order
+  PASS unique_mart_delivery_review_delivery_delay_bucket
+  PASS unique_mart_delivery_stages_delivery_timeliness
+  PASS unique_mart_orders_monthly_order_purchase_month
+  PASS unique_mart_product_sales_category_key
+  PASS unique_mart_seller_sales_seller_id
+  PASS unique_mart_seller_sales_seller_value_rank
+2026-12-10 05:16:27.163 INFO    Done. Returned value was: {'run_id': '6cbbab21-363a-54b2-87b0-4d4be361bd01', 'layer': 'gold', 'step': 'audit', 'table': 'marts', 'status': 'OK', 'error': None, 'checks': {'row_counts': {'mart_orders_monthly': 26, 'mart_orders_by_state': 613, 'mart_order_status': 109, 'mart_product_sales': 74, 'mart_category_share_monthly': 1424, 'mart_seller_sales': 3151, 'mart_customer_value': 195280, 'mart_delivery_performance': 613, 'mart_delivery_stages': 2, 'mart_delivery_review': 5, 'mart_payment_summary': 98}, 'dbt_invocations': ['2e9dbd15-aa1b-4750-baf5-f422d60be75e', 'f8c68960-a601-4ca3-b7ac-1b03476c5a53'], 'tests_total': 112, 'tests_passed': 112}, 'tests_passed': ['test.lakehouse.accepted_values_mart_customer_value_customer_segment__one_time__repeat.15a37bb490', 'test.lakehouse.accepted_values_mart_delivery_review_delivery_delay_bucket__on_time__late_1_3d__late_4_7d__late_8_14d__late_over_14d.4222792e5b', 'test.lakehouse.accepted_values_mart_delivery_stages_delivery_timeliness__on_time__late.ade8c9e779', 'test.lakehouse.assert_gold_marts_contract', 'test.lakehouse.not_null_mart_category_share_monthly_category_item_share.df34575d38', 'test.lakehouse.not_null_mart_category_share_monthly_category_key.895031e6ea', 'test.lakehouse.not_null_mart_category_share_monthly_delivered_item_count.4db77ce87d', 'test.lakehouse.not_null_mart_category_share_monthly_delivered_item_value.e481950e50', 'test.lakehouse.not_null_mart_category_share_monthly_delivered_order_count.56d10b8a1d', 'test.lakehouse.not_null_mart_category_share_monthly_order_purchase_month.93a57fb95b', 'test.lakehouse.not_null_mart_category_share_monthly_order_purchase_quarter.325cddec5e', 'test.lakehouse.not_null_mart_category_share_monthly_product_category_name_english.e0e7ee246a', 'test.lakehouse.not_null_mart_customer_value_average_order_item_value.b7a87818ef', 'test.lakehouse.not_null_mart_customer_value_customer_segment.93e4667d1e', 'test.lakehouse.not_null_mart_customer_value_customer_state.16670e4cb2', 'test.lakehouse.not_null_mart_customer_value_customer_unique_id.8d07d564fa', 'test.lakehouse.not_null_mart_customer_value_delivered_freight_value.26b91e345a', 'test.lakehouse.not_null_mart_customer_value_delivered_item_value.7bc27db9fd', 'test.lakehouse.not_null_mart_customer_value_delivered_order_count.487c3e8d0c', 'test.lakehouse.not_null_mart_customer_value_first_order_timestamp.ac24a40cd7', 'test.lakehouse.not_null_mart_customer_value_is_repeat_customer.a2fa9c6c9a', 'test.lakehouse.not_null_mart_customer_value_last_order_timestamp.71736e0aba', 'test.lakehouse.not_null_mart_customer_value_repeat_customer_rate.e341b0a0e1', 'test.lakehouse.not_null_mart_customer_value_segment_avg_customer_value.055708a783', 'test.lakehouse.not_null_mart_customer_value_segment_avg_orders_per_customer.210160c7a8', 'test.lakehouse.not_null_mart_customer_value_segment_customer_count.cd0140b1ae', 'test.lakehouse.not_null_mart_delivery_performance_customer_state.13d3d6e7cd', 'test.lakehouse.not_null_mart_delivery_performance_delivered_order_count.3e56d2dcc1', 'test.lakehouse.not_null_mart_delivery_performance_evaluable_order_count.75590024cc', 'test.lakehouse.not_null_mart_delivery_performance_late_order_count.5d1e79ffd2', 'test.lakehouse.not_null_mart_delivery_performance_on_time_order_count.04b86c5850', 'test.lakehouse.not_null_mart_delivery_performance_order_purchase_month.6869b0c73c', 'test.lakehouse.not_null_mart_delivery_performance_order_purchase_quarter.96cd1d6ac6', 'test.lakehouse.not_null_mart_delivery_review_average_review_score.a76353fb2a', 'test.lakehouse.not_null_mart_delivery_review_bucket_sort_order.3c3097ebd3', 'test.lakehouse.not_null_mart_delivery_review_delivery_delay_bucket.348d083df1', 'test.lakehouse.not_null_mart_delivery_review_low_score_review_count.f9ccc4a771', 'test.lakehouse.not_null_mart_delivery_review_low_score_review_rate.2638608a1f', 'test.lakehouse.not_null_mart_delivery_review_reviewed_order_count.480572f214', 'test.lakehouse.not_null_mart_delivery_review_valid_review_count.8a1b5941a7', 'test.lakehouse.not_null_mart_delivery_stages_approved_stage_valid_count.df7b75b792', 'test.lakehouse.not_null_mart_delivery_stages_carrier_stage_valid_count.50bd23bb8f', 'test.lakehouse.not_null_mart_delivery_stages_delivery_stage_valid_count.15e2087dda', 'test.lakehouse.not_null_mart_delivery_stages_delivery_timeliness.22393dc724', 'test.lakehouse.not_null_mart_delivery_stages_evaluable_order_count.f6db230d96', 'test.lakehouse.not_null_mart_delivery_stages_total_delivery_valid_count.153fb8eb55', 'test.lakehouse.not_null_mart_order_status_month_total_orders.d7a2eaebfe', 'test.lakehouse.not_null_mart_order_status_order_purchase_month.ed6a9851fd', 'test.lakehouse.not_null_mart_order_status_order_purchase_quarter.3424ec5cbd', 'test.lakehouse.not_null_mart_order_status_order_status.826cea5bed', 'test.lakehouse.not_null_mart_order_status_status_item_value.82160442d3', 'test.lakehouse.not_null_mart_order_status_status_order_count.5286b18e50', 'test.lakehouse.not_null_mart_order_status_status_order_share.f36e8eea42', 'test.lakehouse.not_null_mart_order_status_status_order_value.1ac3aea2d1', 'test.lakehouse.not_null_mart_orders_by_state_average_order_item_value.176d32b63e', 'test.lakehouse.not_null_mart_orders_by_state_customer_state.1a13c68c27', 'test.lakehouse.not_null_mart_orders_by_state_delivered_freight_value.38bbb24578', 'test.lakehouse.not_null_mart_orders_by_state_delivered_item_count.60a09bfc65', 'test.lakehouse.not_null_mart_orders_by_state_delivered_item_value.5db283d237', 'test.lakehouse.not_null_mart_orders_by_state_delivered_order_count.655a770c14', 'test.lakehouse.not_null_mart_orders_by_state_delivered_order_value.3eedbeee67', 'test.lakehouse.not_null_mart_orders_by_state_order_purchase_month.2e0e7f1749', 'test.lakehouse.not_null_mart_orders_by_state_order_purchase_quarter.c027211543', 'test.lakehouse.not_null_mart_orders_by_state_state_order_share.4a6ae259e3', 'test.lakehouse.not_null_mart_orders_monthly_average_order_item_value.ebc3879e9d', 'test.lakehouse.not_null_mart_orders_monthly_delivered_freight_value.b19f3da8b6', 'test.lakehouse.not_null_mart_orders_monthly_delivered_item_count.44f537fa2e', 'test.lakehouse.not_null_mart_orders_monthly_delivered_item_value.8ec61fa809', 'test.lakehouse.not_null_mart_orders_monthly_delivered_order_count.db3d2c82be', 'test.lakehouse.not_null_mart_orders_monthly_delivered_order_value.7e9c856d40', 'test.lakehouse.not_null_mart_orders_monthly_is_complete_month.6484ed450b', 'test.lakehouse.not_null_mart_orders_monthly_order_purchase_month.503bf67509', 'test.lakehouse.not_null_mart_orders_monthly_order_purchase_quarter.749b9d93f6', 'test.lakehouse.not_null_mart_payment_summary_delivered_payment_value.b2efa46f47', 'test.lakehouse.not_null_mart_payment_summary_installment_payment_count.1af8ecc2ed', 'test.lakehouse.not_null_mart_payment_summary_installment_payment_rate.e6a78c5691', 'test.lakehouse.not_null_mart_payment_summary_order_count.eab551053d', 'test.lakehouse.not_null_mart_payment_summary_order_purchase_month.81e7d9dcea', 'test.lakehouse.not_null_mart_payment_summary_order_purchase_quarter.8a243b299b', 'test.lakehouse.not_null_mart_payment_summary_payment_count.948a3077aa', 'test.lakehouse.not_null_mart_payment_summary_payment_type.6be9902c4c', 'test.lakehouse.not_null_mart_payment_summary_payment_type_key.6058c90a68', 'test.lakehouse.not_null_mart_payment_summary_payment_value.9b38b6a478', 'test.lakehouse.not_null_mart_product_sales_category_key.81b143a931', 'test.lakehouse.not_null_mart_product_sales_delivered_freight_value.f372e93773', 'test.lakehouse.not_null_mart_product_sales_delivered_item_count.2422aa7a0b', 'test.lakehouse.not_null_mart_product_sales_delivered_item_value.648abf71a2', 'test.lakehouse.not_null_mart_product_sales_delivered_order_count.56e4e64441', 'test.lakehouse.not_null_mart_product_sales_distinct_product_count.68f7dc6e98', 'test.lakehouse.not_null_mart_product_sales_product_category_name_english.c33b0ebbfd', 'test.lakehouse.not_null_mart_product_sales_rank_by_item_value.2a52ff09df', 'test.lakehouse.not_null_mart_product_sales_rank_by_items.02e34ea21a', 'test.lakehouse.not_null_mart_product_sales_rank_by_orders.15da95be77', 'test.lakehouse.not_null_mart_seller_sales_active_seller_count.289175b3b1', 'test.lakehouse.not_null_mart_seller_sales_delivered_freight_value.0c8fae216c', 'test.lakehouse.not_null_mart_seller_sales_delivered_item_count.0d8791d31e', 'test.lakehouse.not_null_mart_seller_sales_delivered_item_value.20c59b1ac3', 'test.lakehouse.not_null_mart_seller_sales_delivered_order_count.b7a9d4f1da', 'test.lakehouse.not_null_mart_seller_sales_delivered_unique_customer_count.4fee007373', 'test.lakehouse.not_null_mart_seller_sales_is_top_10pct_seller.612420b354', 'test.lakehouse.not_null_mart_seller_sales_seller_city.dd557774f1', 'test.lakehouse.not_null_mart_seller_sales_seller_id.bd0afe5633', 'test.lakehouse.not_null_mart_seller_sales_seller_state.51c5f2a3e5', 'test.lakehouse.not_null_mart_seller_sales_seller_value_rank.72b2c1e569', 'test.lakehouse.unique_mart_customer_value_customer_unique_id.77de9e63df', 'test.lakehouse.unique_mart_delivery_review_bucket_sort_order.a30f38d045', 'test.lakehouse.unique_mart_delivery_review_delivery_delay_bucket.8e65856991', 'test.lakehouse.unique_mart_delivery_stages_delivery_timeliness.63a0919198', 'test.lakehouse.unique_mart_orders_monthly_order_purchase_month.baece9bf24', 'test.lakehouse.unique_mart_product_sales_category_key.17d7ef1631', 'test.lakehouse.unique_mart_seller_sales_seller_id.f55c99b851', 'test.lakehouse.unique_mart_seller_sales_seller_value_rank.75a6a10820']}
+2026-12-10 05:16:27.164 INFO    ::group::Post Execute
+2026-12-10 05:16:27.164 INFO    Pushing xcom
+2026-12-10 05:16:27.283 INFO    ::endgroup::

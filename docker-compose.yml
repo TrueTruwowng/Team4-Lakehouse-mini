@@ -1,0 +1,1211 @@
+# Lakehouse mini — Nhóm 4. Toàn bộ stack trong một file, chia theo công cụ.
+#
+#   cp .env.example .env                                  # copy mẫu, rồi đổi mật khẩu
+#   docker compose up -d --wait                           # chạy stack nền
+#   docker compose --profile airflow up -d --build --wait # thêm Airflow/Celery
+#   docker compose --profile oracle up -d --wait          # thêm Oracle
+#   docker compose --profile resources up -d --wait       # thêm cAdvisor
+#   docker compose run --rm dbt build --select tag:silver # chạy dbt rồi xóa container
+#
+# Airflow profile là tùy chọn để tránh khởi động thêm các service tiêu tốn RAM khi không chạy pipeline.
+# Spark Standalone có một master, hai workers và một Thrift Server chạy mặc định.
+# Cấu hình/code của từng công cụ nằm ở tools/<tool>/; log ghi ra file của công cụ nằm ở tools/<tool>/logs/,
+# riêng Spark và Airflow (log nhiều/lớn) giữ trong named volume `spark_events`, `spark_logs`, `airflow_logs`
+# (công cụ chỉ log ra stdout: xem bằng `docker compose logs <service>`).
+name: lakehouse
+
+x-service-common: &service-common
+  volumes:
+    - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+
+# Tài khoản pipeline chỉ có quyền đọc/ghi trong bucket lakehouse.
+x-aws-env: &aws-env
+  AWS_ACCESS_KEY_ID: ${MINIO_READWRITE_ACCESS_KEY:?Set MINIO_READWRITE_ACCESS_KEY in .env}
+  AWS_SECRET_ACCESS_KEY: ${MINIO_READWRITE_SECRET_KEY:?Set MINIO_READWRITE_SECRET_KEY in .env}
+  AWS_REGION: ${AWS_REGION:-us-east-1}
+
+x-oracle-env: &oracle-env
+  ORACLE_JDBC_URL: jdbc:oracle:thin:@//oracle:1521/FREEPDB1
+  ORACLE_APP_USER: ${ORACLE_APP_USER:-olist}
+  ORACLE_APP_PASSWORD: ${ORACLE_APP_PASSWORD:-}
+
+# Airflow 3 with FAB RBAC, CeleryExecutor, PostgreSQL metadata DB, and Redis broker.
+x-airflow-common: &airflow-common
+  <<: *service-common
+  image: lakehouse-airflow:3.4.0-spark3.5.5
+  build:
+    context: ./tools/airflow
+  profiles: [airflow]
+  environment: &airflow-common-env
+    AIRFLOW_UID: ${AIRFLOW_UID:-50000}
+    AIRFLOW__CORE__EXECUTOR: CeleryExecutor
+    AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:-}
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    # Lịch DAG và giờ hiển thị trên Airflow UI theo múi giờ vận hành (.env LAKEHOUSE_TIMEZONE). TZ của container giữ UTC.
+    AIRFLOW__CORE__DEFAULT_TIMEZONE: ${LAKEHOUSE_TIMEZONE:-Asia/Ho_Chi_Minh}
+    LAKEHOUSE_TIMEZONE: ${LAKEHOUSE_TIMEZONE:-Asia/Ho_Chi_Minh}
+    AIRFLOW__CORE__DEFAULT_TASK_RETRIES: ${AIRFLOW_DEFAULT_TASK_RETRIES:-2}
+    AIRFLOW__CORE__DEFAULT_TASK_RETRY_DELAY: ${AIRFLOW_DEFAULT_TASK_RETRY_DELAY:-300}
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-apiserver:8080/execution/
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://${AIRFLOW_DB_USER:-airflow_svc}:${AIRFLOW_DB_PASSWORD:-}@postgres:5432/airflow?sslmode=verify-full&sslrootcert=/etc/airflow/certs/ca.crt
+    AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://${AIRFLOW_DB_USER:-airflow_svc}:${AIRFLOW_DB_PASSWORD:-}@postgres:5432/airflow?sslmode=verify-full&sslrootcert=/etc/airflow/certs/ca.crt
+    AIRFLOW__CELERY__BROKER_URL: rediss://:${AIRFLOW_REDIS_PASSWORD:-}@redis:6379/0
+    # Redeliver long-running tasks only after 3600 seconds instead of the 24-hour default.
+    AIRFLOW__CELERY__BROKER_TRANSPORT_OPTIONS: '{"visibility_timeout":3600}'
+    AIRFLOW__SCHEDULER__TASK_INSTANCE_HEARTBEAT_TIMEOUT: ${AIRFLOW_TASK_HEARTBEAT_TIMEOUT:-300}
+    AIRFLOW__CELERY__WORKER_CONCURRENCY: "1"
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_API_JWT_SECRET:-}
+    # Khóa ký token xem log: apiserver ký, log server của worker kiểm. Để trống thì mỗi tiến trình tự sinh khóa ngẫu nhiên
+    # nên worker báo "signature of the request was wrong" và UI không đọc được log task đang chạy. Dùng chung một khóa.
+    AIRFLOW__API__SECRET_KEY: ${AIRFLOW_API_SECRET_KEY:-${AIRFLOW_API_JWT_SECRET:-}}
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    # Parse lại file DAG/plugin sau ~10 giây khi sửa code (lab).
+    AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: "10"
+    AIRFLOW__DAG_PROCESSOR__MIN_FILE_PROCESS_INTERVAL: "10"
+    TZ: UTC
+  volumes:
+    - ./tools/airflow/dags:/opt/airflow/dags:ro
+    - ./tools/airflow/plugins:/opt/airflow/plugins:ro
+    - postgres_tls_data:/etc/airflow/certs:ro
+    - airflow_logs:/opt/airflow/logs
+    - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+  user: "${AIRFLOW_UID:-50000}:0"
+
+# Cụm MinIO 4 node trên cùng một máy chỉ mô phỏng erasure coding, không phải HA thật.
+# Dùng pgsty/minio vì image minio/minio không còn trên Docker Hub.
+x-minio-node: &minio-node
+  <<: *service-common
+  image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+  depends_on:
+    postgres-tls-init:
+      condition: service_completed_successfully
+    trino-auth-init:
+      condition: service_completed_successfully
+  # Kết nối bốn node và mở Console ở cổng 9001 trong container.
+  entrypoint: ["/bin/sh", "-c"]
+  command:
+    - mkdir -p /root/.minio/certs/CAs && cp /root/.minio/certs/ca.crt /root/.minio/certs/CAs/ca.crt && exec minio server --certs-dir /root/.minio/certs --console-address ":9001" https://minio{1...4}/data
+  environment:
+    MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Chưa đặt MINIO_ROOT_USER trong .env}
+    MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Chưa đặt MINIO_ROOT_PASSWORD trong .env}
+    # Prometheus scrapes MinIO metrics without separate credentials.
+    MINIO_PROMETHEUS_AUTH_TYPE: public
+  healthcheck:
+    test: ["CMD-SHELL", "curl --insecure --fail --silent --output /dev/null https://127.0.0.1:9000/minio/health/live"]
+    interval: 10s
+    timeout: 5s
+    retries: 12
+    start_period: 20s
+  cpus: "0.5"
+  mem_limit: 384m
+
+services:
+  # ======================= Vault (local bootstrap mode) =======================
+  vault:
+    image: hashicorp/vault:1.18.5
+    profiles: [vault]
+    cap_add:
+      - IPC_LOCK
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: ${VAULT_DEV_ROOT_TOKEN_ID:-lakehouse-dev-root-token}
+      VAULT_DEV_LISTEN_ADDRESS: "0.0.0.0:8200"
+    command: ["server", "-dev"]
+    volumes:
+      - vault_audit:/vault/audit
+      - postgres_tls_data:/vault/tls:ro
+      - ./.runtime/vault:/runtime-vault:ro
+    healthcheck:
+      test: ["CMD-SHELL", "VAULT_ADDR=http://127.0.0.1:8200 vault status >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    cpus: "0.5"
+    mem_limit: 512m
+    restart: unless-stopped
+
+  vault-init:
+    <<: *service-common
+    image: hashicorp/vault:1.18.5
+    profiles: [vault]
+    depends_on:
+      vault:
+        condition: service_healthy
+      vault-tls-proxy:
+        condition: service_started
+    environment:
+      VAULT_ADDR: https://vault-tls-proxy:8443
+      VAULT_CACERT: /vault/tls/ca.crt
+      VAULT_TOKEN: ${VAULT_DEV_ROOT_TOKEN_ID:-lakehouse-dev-root-token}
+    entrypoint: ["/bin/sh", "/scripts/init-vault.sh"]
+    volumes:
+      - ./.runtime/secrets:/runtime-secrets
+      - ./.runtime/vault:/runtime-vault
+      - ./tools/vault/init-vault.sh:/scripts/init-vault.sh:ro
+      - postgres_tls_data:/vault/tls:ro
+    mem_limit: 128m
+
+  vault-tls-proxy:
+    <<: *service-common
+    image: nginx:1.27.5-alpine
+    profiles: [vault]
+    depends_on:
+      vault:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat >/tmp/nginx.conf <<'NGINX'
+        events {}
+        http {
+          server {
+            listen 8443 ssl;
+            ssl_certificate /tls/vault.crt;
+            ssl_certificate_key /tls/vault.key;
+            ssl_protocols TLSv1.2 TLSv1.3;
+            location / {
+              proxy_set_header Host $$host;
+              proxy_set_header X-Forwarded-For $$proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto https;
+              proxy_pass http://vault:8200;
+            }
+          }
+        }
+        NGINX
+        nginx -c /tmp/nginx.conf -g 'daemon off;'
+    ports:
+      - "127.0.0.1:${VAULT_PORT:-8200}:8443"
+    volumes:
+      - postgres_tls_data:/tls:ro
+    cpus: "0.25"
+    mem_limit: 128m
+    restart: "no"
+
+  # ======================= MinIO =======================
+  # Mỗi node dùng volume riêng; cấu hình chung kế thừa từ x-minio-node.
+  minio1:
+    <<: *minio-node
+    hostname: minio1
+    volumes:
+      - minio1_data:/data
+      - postgres_tls_data:/root/.minio/certs
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+    restart: unless-stopped
+  minio2:
+    <<: *minio-node
+    hostname: minio2
+    volumes:
+      - minio2_data:/data
+      - postgres_tls_data:/root/.minio/certs
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+    restart: unless-stopped
+  minio3:
+    <<: *minio-node
+    hostname: minio3
+    volumes:
+      - minio3_data:/data
+      - postgres_tls_data:/root/.minio/certs
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+    restart: unless-stopped
+  minio4:
+    <<: *minio-node
+    hostname: minio4
+    volumes:
+      - minio4_data:/data
+      - postgres_tls_data:/root/.minio/certs
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+    restart: unless-stopped
+
+  # Cổng vào chung: mọi thành phần gọi minio:9000 (API) và minio:9001 (Console).
+  minio:
+    <<: *service-common
+    image: nginx:1.27.5-alpine
+    depends_on:
+      postgres-tls-init:
+        condition: service_completed_successfully
+      minio1:
+        condition: service_started
+      minio2:
+        condition: service_started
+      minio3:
+        condition: service_started
+      minio4:
+        condition: service_started
+    volumes:
+      - ./tools/minio/conf/nginx.conf:/etc/nginx/nginx.conf:ro
+      - postgres_tls_data:/etc/nginx/tls:ro
+      - ./tools/minio/logs:/var/log/nginx
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+    ports:
+      - "127.0.0.1:${MINIO_API_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh nginx"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+    cpus: "0.25"
+    mem_limit: 128m
+
+  # Tạo bucket `lakehouse` (yêu cầu của đề) rồi thoát.
+  minio-init:
+    <<: *service-common
+    image: pgsty/mc:RELEASE.2026-11-12T00-00-00Z
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Chưa đặt MINIO_ROOT_USER trong .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Chưa đặt MINIO_ROOT_PASSWORD trong .env}
+      MINIO_READONLY_ACCESS_KEY: ${MINIO_READONLY_ACCESS_KEY:?Set MINIO_READONLY_ACCESS_KEY in .env}
+      MINIO_READONLY_SECRET_KEY: ${MINIO_READONLY_SECRET_KEY:?Set MINIO_READONLY_SECRET_KEY in .env}
+      MINIO_READWRITE_ACCESS_KEY: ${MINIO_READWRITE_ACCESS_KEY:?Set MINIO_READWRITE_ACCESS_KEY in .env}
+      MINIO_READWRITE_SECRET_KEY: ${MINIO_READWRITE_SECRET_KEY:?Set MINIO_READWRITE_SECRET_KEY in .env}
+    entrypoint: ["/bin/sh", "/scripts/init.sh"]
+    volumes:
+      - ./tools/minio/policies:/policies:ro
+      - ./tools/minio/init.sh:/scripts/init.sh:ro
+    secrets:
+      - minio_root_password
+      - minio_readonly_secret_key
+      - minio_readwrite_secret_key
+    mem_limit: 128m
+    # Tác vụ một lần; Spark và Trino chỉ chạy nếu bucket đã sẵn sàng.
+    restart: "no"
+
+  # ======================= Iceberg JDBC catalog database =======================
+  # PostgreSQL lưu đăng ký bảng/địa chỉ metadata; file metadata Iceberg và dữ liệu nằm trên MinIO.
+  postgres-tls-init:
+    <<: *service-common
+    image: eclipse-temurin:17-jdk-jammy
+    entrypoint: ["/bin/bash", "/scripts/init-tls.sh"]
+    volumes:
+      - postgres_tls_data:/certs
+      - ./tools/postgres/init-tls.sh:/scripts/init-tls.sh:ro
+    mem_limit: 128m
+    restart: "no"
+
+  postgres:
+    image: postgres:16-alpine
+    depends_on:
+      postgres-tls-init:
+        condition: service_completed_successfully
+    # Khởi động PostgreSQL với múi giờ UTC và yêu cầu chứng chỉ TLS cho kết nối server.
+    command:
+      - postgres
+      - -c
+      - timezone=UTC
+      - -c
+      - ssl=on
+      - -c
+      - ssl_cert_file=/var/lib/postgresql/certs/server.crt
+      - -c
+      - ssl_key_file=/var/lib/postgresql/certs/server.key
+      - -c
+      - ssl_ca_file=/var/lib/postgresql/certs/ca.crt
+    environment:
+      POSTGRES_DB: iceberg
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER:?Set POSTGRES_ADMIN_USER in .env}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin_password
+      ICEBERG_CATALOG_USER: ${ICEBERG_CATALOG_USER:?Set ICEBERG_CATALOG_USER in .env}
+      TZ: UTC
+    secrets:
+      - postgres_admin_password
+      - iceberg_catalog_password
+    volumes:
+      - postgres_catalog_data:/var/lib/postgresql/data
+      - postgres_tls_data:/var/lib/postgresql/certs:ro
+      - ./tools/postgres/init:/docker-entrypoint-initdb.d:ro
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    cpus: "1.0"
+    mem_limit: 384m
+    restart: unless-stopped
+
+  # ======================= Spark Thrift Server và History Server =======================
+  # Mỗi replica tạo config riêng có credentials và khai báo driver address riêng.
+  spark-thrift-1:
+    <<: *service-common
+    image: lakehouse-spark:3.5.5-python
+    build:
+      context: ./tools/spark
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      spark-master-1:
+        condition: service_started
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - >-
+        mkdir -p /opt/spark-events /opt/ivy /tmp/spark-conf &&
+        cp /opt/spark/conf/spark-defaults.conf /tmp/spark-conf/spark-defaults.conf &&
+        catalog_user=$$(printf '%s' "$$ICEBERG_CATALOG_USER" | sed 's/\\/\\\\/g') &&
+        catalog_password=$$(printf '%s' "$$ICEBERG_CATALOG_PASSWORD" | sed 's/\\/\\\\/g') &&
+        printf '\nspark.sql.catalog.iceberg.jdbc.user %s\nspark.sql.catalog.iceberg.jdbc.password %s\n' "$$catalog_user" "$$catalog_password" >> /tmp/spark-conf/spark-defaults.conf &&
+        /opt/spark/sbin/start-thriftserver.sh --driver-memory 512m
+        --conf spark.driver.host=spark-thrift-1
+        --conf spark.driver.bindAddress=0.0.0.0
+        --conf spark.ui.port=4040
+        --conf spark.sql.hive.thriftServer.singleSession=false
+        --driver-java-options "-Dderby.stream.error.file=/tmp/derby.log" &&
+        exec tail -f /dev/null
+    environment:
+      <<: *aws-env
+      TZ: UTC
+      SPARK_CONF_DIR: /tmp/spark-conf
+      ICEBERG_CATALOG_USER: ${ICEBERG_CATALOG_USER:?Set ICEBERG_CATALOG_USER in .env}
+      ICEBERG_CATALOG_PASSWORD: ${ICEBERG_CATALOG_PASSWORD:?Set ICEBERG_CATALOG_PASSWORD in .env}
+      JAVA_TOOL_OPTIONS: "-Djavax.net.ssl.trustStore=/etc/spark/certs/truststore.jks -Djavax.net.ssl.trustStorePassword=lakehouse_tls"
+      ORACLE_JDBC_URL: jdbc:oracle:thin:@//oracle:1521/FREEPDB1
+      ORACLE_APP_USER: ${ORACLE_APP_USER:-olist}
+      ORACLE_APP_PASSWORD: ${ORACLE_APP_PASSWORD:-}
+      # Sổ điều phối ingest dùng chung service PostgreSQL với JDBC Catalog.
+      INGEST_CONTROL_JDBC_URL: jdbc:postgresql://postgres:5432/lakehouse_control
+      INGEST_CONTROL_USER: ${INGEST_CONTROL_USER:-olist_ingest}
+      INGEST_CONTROL_PASSWORD: ${INGEST_CONTROL_PASSWORD:-}
+    volumes:
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+      - ./tools/spark/jobs:/opt/lakehouse/jobs:ro
+      - postgres_tls_data:/etc/spark/certs:ro
+      - ./data:/opt/lakehouse/data:ro
+      - ./tests/fixtures:/opt/lakehouse/tests/fixtures:ro
+      - ./tools/spark/conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - spark_events:/opt/spark-events
+      - spark_logs:/opt/spark/logs
+      - spark_ivy_1:/opt/ivy
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh thrift"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+    cpus: "1.5"
+    mem_limit: 2g
+    restart: unless-stopped
+
+  spark-thrift-tls-proxy:
+    <<: *service-common
+    image: nginx:1.27.5-alpine
+    depends_on:
+      spark-thrift-1:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat >/tmp/nginx.conf <<'NGINX'
+        events {}
+        http {
+          server {
+            listen 8443 ssl;
+            ssl_certificate /tls/spark.crt;
+            ssl_certificate_key /tls/spark.key;
+            ssl_protocols TLSv1.2 TLSv1.3;
+            location / {
+              proxy_set_header Host $$host;
+              proxy_set_header X-Forwarded-For $$proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto https;
+              proxy_pass http://spark-thrift-1:4040;
+            }
+          }
+        }
+        NGINX
+        nginx -c /tmp/nginx.conf -g 'daemon off;'
+    ports:
+      - "127.0.0.1:${SPARK_UI_PORT:-4040}:8443"
+    volumes:
+      - postgres_tls_data:/tls:ro
+    cpus: "0.25"
+    mem_limit: 128m
+
+  spark-history:
+    <<: *service-common
+    image: lakehouse-spark:3.5.5-python
+    build:
+      context: ./tools/spark
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - mkdir -p /opt/spark-events /tmp/spark-conf && cp /opt/spark/conf/spark-defaults.conf /tmp/spark-conf/spark-defaults.conf && /opt/spark/sbin/start-history-server.sh && exec tail -f /dev/null
+    environment:
+      TZ: UTC
+      SPARK_CONF_DIR: /tmp/spark-conf
+      SPARK_DAEMON_MEMORY: 384m
+    volumes:
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+      - ./tools/spark/conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - spark_events:/opt/spark-events
+      - spark_history_logs:/opt/spark/logs
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh history"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    cpus: "0.5"
+    mem_limit: 512m
+    restart: unless-stopped
+
+  spark-history-tls-proxy:
+    <<: *service-common
+    image: nginx:1.27.5-alpine
+    depends_on:
+      spark-history:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat >/tmp/nginx.conf <<'NGINX'
+        events {}
+        http {
+          server {
+            listen 9443 ssl;
+            ssl_certificate /tls/spark.crt;
+            ssl_certificate_key /tls/spark.key;
+            ssl_protocols TLSv1.2 TLSv1.3;
+            location / {
+              proxy_set_header Host $$host;
+              proxy_set_header X-Forwarded-For $$proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto https;
+              proxy_pass http://spark-history:18080;
+            }
+          }
+        }
+        NGINX
+        nginx -c /tmp/nginx.conf -g 'daemon off;'
+    ports:
+      - "127.0.0.1:${SPARK_HISTORY_PORT:-18080}:9443"
+    volumes:
+      - postgres_tls_data:/tls:ro
+    cpus: "0.25"
+    mem_limit: 128m
+
+  # ======================= Trino =======================
+  trino-auth-init:
+    <<: *service-common
+    image: httpd:2.4-alpine
+    entrypoint: ["/bin/sh", "/scripts/init-auth.sh"]
+    volumes:
+      - trino_auth_data:/auth
+      - trino_prometheus_auth_data:/prometheus-auth
+      - ./tools/trino/init-auth.sh:/scripts/init-auth.sh:ro
+    secrets:
+      - trino_admin_password
+      - trino_analyst_password
+      - trino_pipeline_password
+      - trino_prometheus_password
+    mem_limit: 128m
+    restart: "no"
+
+  trino-tls-init:
+    <<: *service-common
+    image: trinodb/trino:484
+    environment:
+      TRINO_TLS_KEYSTORE_PASSWORD: ${TRINO_TLS_KEYSTORE_PASSWORD:?Set TRINO_TLS_KEYSTORE_PASSWORD in .env}
+    entrypoint: ["/bin/bash", "/scripts/init-tls.sh"]
+    user: "0:0"
+    volumes:
+      - trino_tls_data:/tls
+      - ./tools/trino/init-tls.sh:/scripts/init-tls.sh:ro
+    mem_limit: 128m
+    restart: "no"
+
+  trino:
+    <<: *service-common
+    image: trinodb/trino:484
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      trino-auth-init:
+        condition: service_completed_successfully
+      trino-tls-init:
+        condition: service_completed_successfully
+    environment:
+      TZ: UTC
+      MINIO_READWRITE_ACCESS_KEY: ${MINIO_READWRITE_ACCESS_KEY:?Set MINIO_READWRITE_ACCESS_KEY in .env}
+      MINIO_READWRITE_SECRET_KEY: ${MINIO_READWRITE_SECRET_KEY:?Set MINIO_READWRITE_SECRET_KEY in .env}
+      ICEBERG_CATALOG_USER: ${ICEBERG_CATALOG_USER:?Set ICEBERG_CATALOG_USER in .env}
+      ICEBERG_CATALOG_PASSWORD: ${ICEBERG_CATALOG_PASSWORD:?Set ICEBERG_CATALOG_PASSWORD in .env}
+      TRINO_TLS_KEYSTORE_PASSWORD: ${TRINO_TLS_KEYSTORE_PASSWORD:?Set TRINO_TLS_KEYSTORE_PASSWORD in .env}
+      TRINO_INTERNAL_SHARED_SECRET: ${TRINO_INTERNAL_SHARED_SECRET:?Set TRINO_INTERNAL_SHARED_SECRET in .env}
+      JAVA_TOOL_OPTIONS: "-Djavax.net.ssl.trustStore=/etc/trino/tls-postgres/truststore.jks -Djavax.net.ssl.trustStorePassword=lakehouse_tls"
+    ports:
+      - "127.0.0.1:${TRINO_PORT:-8080}:8443"
+    volumes:
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+      - ./tools/trino/etc/config.properties:/etc/trino/config.properties:ro
+      - ./tools/trino/etc/jvm.config:/etc/trino/jvm.config:ro
+      - ./tools/trino/etc/catalog:/etc/trino/catalog:ro
+      - postgres_tls_data:/etc/trino/tls-postgres:ro
+      - ./tools/trino/etc/password-authenticator.properties:/etc/trino/password-authenticator.properties:ro
+      - ./tools/trino/etc/access-control.properties:/etc/trino/access-control.properties:ro
+      - ./tools/trino/etc/access-control:/etc/trino/access-control:ro
+      - trino_auth_data:/etc/trino/auth:ro
+      - trino_tls_data:/etc/trino/tls:ro
+      - ./tools/trino/queries:/opt/queries:ro
+      # Mount cả var/ (log/http-request.log + run/launcher.pid); server log vẫn ra stdout.
+      # Không mount riêng var/log: Docker sẽ tạo var/ thuộc root và Trino không ghi được pid.
+      - ./tools/trino/logs:/data/trino/var
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh trino"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+    # Heap = 50% bộ nhớ container theo tools/trino/etc/jvm.config (mặc định của image là 80% làm Trino bị OOM-kill
+    # khi Grafana chạy nhiều truy vấn Gold, xem docs/incident-log.md 2026-12-01); giới hạn để không chiếm hết RAM máy.
+    cpus: "2.0"
+    mem_limit: 2g
+    restart: unless-stopped
+
+  # ======================= Spark Standalone 1 master / 2 workers =======================
+  # Một master điều phối hai worker; đây không phải master HA.
+  spark-master-1:
+    <<: *service-common
+    image: lakehouse-spark:3.5.5-python
+    build:
+      context: ./tools/spark
+    environment:
+      SPARK_DAEMON_MEMORY: 384m
+      TZ: UTC
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - /opt/spark/sbin/start-master.sh --host spark-master-1 --port 7077 --webui-port 8080 && exec tail -f /dev/null
+    volumes:
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+      - spark_master_1_logs:/opt/spark/logs
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh spark-master"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    cpus: "0.5"
+    mem_limit: 512m
+    restart: unless-stopped
+
+  # Worker đăng ký với master Standalone duy nhất.
+  spark-worker-1:
+    <<: *service-common
+    image: lakehouse-spark:3.5.5-python
+    build:
+      context: ./tools/spark
+    depends_on: [spark-master-1]
+    environment:
+      <<: [*aws-env, *oracle-env]
+      SPARK_DAEMON_MEMORY: 256m
+      TZ: UTC
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - /opt/spark/sbin/start-worker.sh spark://spark-master-1:7077 --cores 2 --memory 1g && exec tail -f /dev/null
+    volumes:
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+      - spark_worker_1_logs:/opt/spark/logs
+      # Truststore của lab: executor đọc MinIO qua HTTPS phải tin chứng chỉ tự ký (client Airflow trỏ tới đường dẫn này).
+      - postgres_tls_data:/etc/spark/certs:ro
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh spark-worker"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    cpus: "1.0"
+    mem_limit: 1g
+    restart: unless-stopped
+
+  spark-worker-2:
+    <<: *service-common
+    image: lakehouse-spark:3.5.5-python
+    build:
+      context: ./tools/spark
+    depends_on: [spark-master-1]
+    environment:
+      <<: [*aws-env, *oracle-env]
+      SPARK_DAEMON_MEMORY: 256m
+      TZ: UTC
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - /opt/spark/sbin/start-worker.sh spark://spark-master-1:7077 --cores 2 --memory 1g && exec tail -f /dev/null
+    volumes:
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+      - spark_worker_2_logs:/opt/spark/logs
+      # Truststore của lab: executor đọc MinIO qua HTTPS phải tin chứng chỉ tự ký (client Airflow trỏ tới đường dẫn này).
+      - postgres_tls_data:/etc/spark/certs:ro
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh spark-worker"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    cpus: "1.0"
+    mem_limit: 1g
+    restart: unless-stopped
+
+  # Tạo DB/user metadata Airflow riêng trên PostgreSQL hiện có.
+  # Script an toàn khi chạy lại và không thay đổi database iceberg.
+  airflow-db-init:
+    <<: *service-common
+    profiles: [airflow]
+    image: postgres:16-alpine
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: iceberg
+      PGUSER: ${POSTGRES_ADMIN_USER:?Set POSTGRES_ADMIN_USER in .env}
+      PGPASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD in .env}
+      AIRFLOW_DB_USER: ${AIRFLOW_DB_USER:-airflow_svc}
+      AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD:-}
+      ICEBERG_CATALOG_USER: ${ICEBERG_CATALOG_USER:?Set ICEBERG_CATALOG_USER in .env}
+    entrypoint: ["/bin/sh", "/scripts/init-airflow-db.sh"]
+    volumes:
+      - ./tools/airflow/init/airflow-db.sql:/scripts/airflow-db.sql:ro
+      - ./tools/airflow/init/init-airflow-db.sh:/scripts/init-airflow-db.sh:ro
+    mem_limit: 128m
+    restart: "no"
+
+  # Redis chỉ là Celery broker nội bộ; không publish port ra host.
+  redis:
+    <<: *service-common
+    profiles: [airflow]
+    image: redis:7.2-bookworm
+    depends_on:
+      postgres-tls-init:
+        condition: service_completed_successfully
+    environment:
+      AIRFLOW_REDIS_PASSWORD: ${AIRFLOW_REDIS_PASSWORD:-}
+    # Bắt buộc có mật khẩu rồi khởi động Redis với xác thực.
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        test -n "$$AIRFLOW_REDIS_PASSWORD" || { echo "Set AIRFLOW_REDIS_PASSWORD in .env" >&2; exit 1; }
+        exec redis-server --port 0 --tls-port 6379 --requirepass "$$AIRFLOW_REDIS_PASSWORD" --tls-cert-file /tls/redis.crt --tls-key-file /tls/redis.key --tls-ca-cert-file /tls/ca.crt --tls-auth-clients no
+    volumes:
+      - postgres_tls_data:/tls:ro
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --tls --insecure -a \"$AIRFLOW_REDIS_PASSWORD\" -h 127.0.0.1 -p 6379 ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    cpus: "0.25"
+    mem_limit: 128m
+    restart: unless-stopped
+
+  airflow-init:
+    <<: *airflow-common
+    depends_on:
+      airflow-db-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *airflow-common-env
+      _AIRFLOW_DB_MIGRATE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+      _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_ADMIN_USERNAME:-}
+    user: "0:0"
+    entrypoint: ["/bin/bash", "/scripts/init-airflow.sh"]
+    volumes:
+      - ./tools/airflow/dags:/opt/airflow/dags:ro
+      - ./tools/airflow/plugins:/opt/airflow/plugins:ro
+      - airflow_logs:/opt/airflow/logs
+      - postgres_tls_data:/etc/airflow/certs:ro
+      - ./tools/airflow/init/init-airflow.sh:/scripts/init-airflow.sh:ro
+    secrets:
+      - airflow_admin_password
+      - airflow_fernet_key
+      - airflow_api_jwt_secret
+    mem_limit: 256m
+    restart: "no"
+
+  airflow-apiserver:
+    <<: *airflow-common
+    # Chạy API server của Airflow để phục vụ giao diện và API.
+    command: api-server
+    depends_on:
+      redis:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh airflow-api"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    cpus: "0.5"
+    mem_limit: 512m
+    restart: unless-stopped
+
+  airflow-tls-proxy:
+    <<: *service-common
+    image: nginx:1.27.5-alpine
+    profiles: [airflow]
+    depends_on:
+      airflow-apiserver:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat >/tmp/nginx.conf <<'NGINX'
+        events {}
+        http {
+          server {
+            listen 8443 ssl;
+            ssl_certificate /tls/airflow.crt;
+            ssl_certificate_key /tls/airflow.key;
+            ssl_protocols TLSv1.2 TLSv1.3;
+            location / {
+              proxy_set_header Host $$host;
+              proxy_set_header X-Forwarded-For $$proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto https;
+              proxy_pass http://airflow-apiserver:8080;
+            }
+          }
+        }
+        NGINX
+        nginx -c /tmp/nginx.conf -g 'daemon off;'
+    ports:
+      - "127.0.0.1:${AIRFLOW_PORT:-8081}:8443"
+    volumes:
+      - postgres_tls_data:/tls:ro
+    cpus: "0.25"
+    mem_limit: 128m
+    restart: unless-stopped
+
+  airflow-scheduler:
+    <<: *airflow-common
+    # Chạy scheduler để lập lịch và điều phối các DAG.
+    command: scheduler
+    depends_on:
+      redis:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh airflow-scheduler"]
+      interval: 30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+    cpus: "1.0"
+    mem_limit: 512m
+    restart: unless-stopped
+
+  airflow-dag-processor:
+    <<: *airflow-common
+    # Phân tích DAG và cập nhật metadata cho scheduler.
+    command: dag-processor
+    depends_on:
+      redis:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh airflow-dag-processor"]
+      interval: 30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+    cpus: "1.0"
+    mem_limit: 512m
+    restart: unless-stopped
+
+  airflow-worker:
+    <<: *airflow-common
+    # Khởi chạy Celery worker thông qua entrypoint tùy chỉnh của dự án.
+    command: ["bash", "-c", "exec /opt/airflow/worker-entrypoint.sh"]
+    depends_on:
+      redis:
+        condition: service_healthy
+      airflow-apiserver:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+      spark-thrift-1:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      dbt-source:
+        condition: service_started
+    environment:
+      <<: [*airflow-common-env, *aws-env, *oracle-env]
+      AIRFLOW_CONN_SPARK_DEFAULT: spark://spark-master-1:7077?deploy-mode=client
+      DUMB_INIT_SETSID: "0"
+      SPARK_CONF_DIR: /tmp/airflow-spark-conf
+      ICEBERG_CATALOG_USER: ${ICEBERG_CATALOG_USER:?Set ICEBERG_CATALOG_USER in .env}
+      ICEBERG_CATALOG_PASSWORD: ${ICEBERG_CATALOG_PASSWORD:?Set ICEBERG_CATALOG_PASSWORD in .env}
+      # Sổ điều phối ingest (lakehouse_control): DAG đọc batch/watermark/accepted outputs qua plugin bronze_ingest_tasks.
+      INGEST_CONTROL_JDBC_URL: jdbc:postgresql://postgres:5432/lakehouse_control
+      INGEST_CONTROL_USER: ${INGEST_CONTROL_USER:-olist_ingest}
+      INGEST_CONTROL_PASSWORD: ${INGEST_CONTROL_PASSWORD:-}
+      # Repo mount cố định ở /opt/lakehouse-repo (DAG tìm tools/dbt/run_dbt.py ở đó). Client dbt do runner tạo lấy
+      # tools/dbt từ container dbt-source bằng --volumes-from, nên không cần biết đường dẫn repo theo máy.
+      LAKEHOUSE_REPO_MOUNT_PATH: /opt/lakehouse-repo
+      LAKEHOUSE_DBT_SOURCE_CONTAINER: lakehouse-dbt-source
+      JAVA_TOOL_OPTIONS: "-Djavax.net.ssl.trustStore=/etc/airflow/certs/truststore.jks -Djavax.net.ssl.trustStorePassword=lakehouse_tls"
+      TZ: UTC
+    volumes:
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+      - ./tools/airflow/dags:/opt/airflow/dags:ro
+      - ./tools/airflow/plugins:/opt/airflow/plugins:ro
+      - airflow_logs:/opt/airflow/logs
+      - ./tools/spark/jobs:/opt/airflow/spark-jobs:ro
+      - ./tools/airflow/config/spark-defaults.conf:/opt/airflow/spark-defaults.conf:ro
+      - postgres_tls_data:/etc/airflow/certs:ro
+      - airflow_ivy:/opt/airflow/ivy
+      # Launcher Silver/Gold gọi `docker run` / `docker compose`: cần socket Docker (lab một máy; quyền tương đương
+      # root trên host) và repo (chỉ đọc) ở đường dẫn cố định trong container.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/opt/lakehouse-repo:ro
+      # run_dbt.py ghi state JSON (tools/dbt/logs/runs/) và log mỗi run (tools/dbt/logs/<layer>/), đều gitignore;
+      # chỉ mở quyền ghi đúng chỗ này.
+      - ./tools/dbt/logs:/opt/lakehouse-repo/tools/dbt/logs
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh airflow-worker"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    cpus: "1.0"
+    mem_limit: 1g
+    restart: unless-stopped
+
+  # Container chỉ giữ mount tools/dbt (chỉ đọc). Launcher Silver/Gold trong worker tạo client dbt bằng
+  # `docker run --volumes-from lakehouse-dbt-source`: compose tự phân giải ./tools/dbt theo máy (Windows/Linux),
+  # container dbt không nhận docker.sock hay mount nào khác của worker. Không chạy gì, chỉ giữ volume.
+  dbt-source:
+    profiles: [airflow]
+    image: nginx:1.27.5-alpine
+    container_name: lakehouse-dbt-source
+    entrypoint: ["tail", "-f", "/dev/null"]
+    volumes:
+      - ./tools/dbt:/usr/app:ro
+    restart: unless-stopped
+    mem_limit: 16m
+
+  airflow-triggerer:
+    <<: *airflow-common
+    # Chạy triggerer để xử lý các tác vụ Airflow bất đồng bộ.
+    command: triggerer
+    depends_on:
+      redis:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh airflow-triggerer"]
+      interval: 30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+    cpus: "1.0"
+    mem_limit: 512m
+    restart: unless-stopped
+
+  # ======================= Oracle (tùy chọn) =======================
+  oracle:
+    <<: *service-common
+    profiles: [oracle]
+    image: gvenzl/oracle-free:23.26.3-slim-faststart
+    environment:
+      # Đặt hai mật khẩu trong .env khi bật profile này.
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-}
+      APP_USER: ${ORACLE_APP_USER:-olist}
+      APP_USER_PASSWORD: ${ORACLE_APP_PASSWORD:-}
+    ports:
+      - "127.0.0.1:${ORACLE_PORT:-1521}:1521"
+    volumes:
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+      - oracle_data:/opt/oracle/oradata
+      - ./backups/oracle:/opt/oracle/backup
+      - ./tools/oracle/init:/container-entrypoint-initdb.d:ro
+      # Chạy mỗi lần khởi động: UNDO_RETENTION = 7 ngày (604800 s) ở root và FREEPDB1 + undo AUTOEXTEND
+      # (NOGUARANTEE) để incremental đọc được lịch sử Flashback.
+      - ./tools/oracle/startup:/container-entrypoint-startdb.d:ro
+      # DDL 8 bảng Olist, được init/01_create_olist_schema.sh áp khi khởi tạo volume lần đầu.
+      - ./tools/oracle/olist_source.sql:/opt/lakehouse/olist_source.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh oracle"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    cpus: "2.0"
+    mem_limit: 2g
+    restart: unless-stopped
+
+  # ======================= dbt (biến đổi + kiểm thử, engine Spark) =======================
+  # Chỉ chạy khi gọi: docker compose run --rm dbt <lệnh>. Kết nối Spark Thrift Server;
+  # kết quả ghi vào tools/dbt/target/, log vào tools/dbt/logs/.
+  dbt:
+    <<: *service-common
+    profiles: [tools]
+    build: ./tools/dbt
+    image: lakehouse-dbt:local
+    volumes:
+      - ./tools/dbt:/usr/app
+    environment:
+      SPARK_THRIFT_HOST: spark-thrift-1
+      SPARK_THRIFT_PORT: "10000"
+    cpus: "1.0"
+    mem_limit: 512m
+
+  # ======================= Giám sát =======================
+  prometheus:
+    <<: *service-common
+    image: prom/prometheus:v2.53.0
+    depends_on:
+      postgres-tls-init:
+        condition: service_completed_successfully
+    # Nạp cấu hình, lưu dữ liệu theo retention đã đặt và bật endpoint reload cấu hình.
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --web.config.file=/etc/prometheus/web.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-7d}
+      - --web.enable-lifecycle
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+      - ./tools/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./tools/prometheus/web.yml:/etc/prometheus/web.yml:ro
+      - postgres_tls_data:/etc/prometheus/tls:ro
+      - trino_prometheus_auth_data:/etc/prometheus/secrets:ro
+      - prometheus_data:/prometheus
+    healthcheck:
+      test: ["CMD-SHELL", "exit 0"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    cpus: "0.5"
+    mem_limit: 512m
+
+  # Nơi Airflow tasks và bộ DQ đẩy số liệu của job batch; Prometheus scrape lại.
+  pushgateway:
+    <<: *service-common
+    image: prom/pushgateway:v1.11.5
+    # Lưu số liệu job batch ra file trong volume: tạo lại container, restart hay reset lakehouse không làm mất lần chạy
+    # gần nhất của từng DAG (mặc định Pushgateway chỉ giữ trong RAM). Ghi mỗi 1 phút và khi tắt êm (SIGTERM).
+    # Thư mục /pushgateway do image tạo sẵn cho user nobody nên volume mới ghi được ngay.
+    command:
+      - --persistence.file=/pushgateway/metrics.db
+      - --persistence.interval=1m
+    volumes:
+      # Khai báo lại mount healthcheck: `volumes` ở đây thay hẳn khóa cùng tên của x-service-common (merge nông).
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+      - pushgateway_data:/pushgateway
+    expose:
+      - "9091"
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh pushgateway"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    cpus: "0.25"
+    mem_limit: 128m
+
+  pushgateway-tls-proxy:
+    <<: *service-common
+    image: nginx:1.27.5-alpine
+    depends_on:
+      pushgateway:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat >/tmp/nginx.conf <<'NGINX'
+        events {}
+        http {
+          server {
+            listen 9443 ssl;
+            ssl_certificate /tls/pushgateway.crt;
+            ssl_certificate_key /tls/pushgateway.key;
+            ssl_protocols TLSv1.2 TLSv1.3;
+            location / {
+              proxy_pass http://pushgateway:9091;
+            }
+          }
+        }
+        NGINX
+        nginx -c /tmp/nginx.conf -g 'daemon off;'
+    ports:
+      - "127.0.0.1:${PUSHGATEWAY_PORT:-9091}:9443"
+    volumes:
+      - postgres_tls_data:/tls:ro
+    cpus: "0.25"
+    mem_limit: 128m
+
+  grafana:
+    <<: *service-common
+    image: grafana/grafana:11.1.0
+    depends_on:
+      postgres-tls-init:
+        condition: service_completed_successfully
+      prometheus:
+        condition: service_started
+      pushgateway:
+        condition: service_healthy
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:?Chưa đặt GRAFANA_ADMIN_USER trong .env}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Chưa đặt GRAFANA_ADMIN_PASSWORD trong .env}
+      GF_SERVER_PROTOCOL: https
+      GF_SERVER_CERT_FILE: /var/lib/grafana/certs/grafana.crt
+      GF_SERVER_CERT_KEY: /var/lib/grafana/certs/grafana.key
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      # Múi giờ vận hành (.env LAKEHOUSE_TIMEZONE): TZ cho giờ trong container/log, GF_DATE_FORMATS_DEFAULT_TIMEZONE cho dashboard
+      # chưa đặt timezone. Cảnh báo SLA lấy độ lệch múi giờ từ metric lakehouse_timezone_offset_seconds do Airflow đẩy.
+      TZ: ${LAKEHOUSE_TIMEZONE:-Asia/Ho_Chi_Minh}
+      GF_DATE_FORMATS_DEFAULT_TIMEZONE: ${LAKEHOUSE_TIMEZONE:-Asia/Ho_Chi_Minh}
+      # Plugin Trino: datasource đọc trực tiếp Gold cho dashboard Business Questions. Ghim bản; cài lúc khởi động vào
+      # volume grafana_data (cần mạng lần đầu). Thành phần phụ do nhóm trưởng chốt 01/12/2026, cần mentor xác nhận.
+      GF_INSTALL_PLUGINS: trino-datasource 1.4.1
+      # tools/grafana/provisioning/datasources/trino.yml đọc biến này; user trino_analyst chỉ có quyền SELECT.
+      TRINO_ANALYST_PASSWORD: ${TRINO_ANALYST_PASSWORD:?Chưa đặt TRINO_ANALYST_PASSWORD trong .env}
+      SPARK_HISTORY_URL: https://127.0.0.1:${SPARK_HISTORY_PORT:-18080}
+      # tools/grafana/provisioning/alerting/contact-points.yml đọc biến này (webhook Discord nhận cảnh báo). Là bí mật: đặt trong .env.
+      # Để trống thì dùng URL giả để Grafana vẫn khởi động được; gửi cảnh báo sẽ lỗi cho tới khi đặt URL thật.
+      DISCORD_WEBHOOK_URL: ${DISCORD_WEBHOOK_URL:-https://discord.com/api/webhooks/0/placeholder}
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+      - postgres_tls_data:/var/lib/grafana/certs:ro
+      - grafana_data:/var/lib/grafana
+      - ./tools/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./tools/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ./tools/grafana/logs:/var/log/grafana
+    healthcheck:
+      test: ["CMD-SHELL", "sh /healthcheck.sh grafana"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    cpus: "0.5"
+    mem_limit: 256m
+
+  # CPU/RAM/đĩa từng container (tùy chọn, thành phần phụ chờ mentor xác nhận).
+  cadvisor:
+    <<: *service-common
+    profiles: [resources]
+    image: ghcr.io/google/cadvisor:v0.60.6
+    # Cần quyền cao và mount host; chỉ bật trên máy tin cậy.
+    privileged: true
+    # Chỉ theo dõi Docker containers, lấy mẫu mỗi 15 giây.
+    # Tắt thu thập labels để hạn chế dữ liệu nhãn không cần thiết.
+    command: ["--docker_only=true", "--housekeeping_interval=15s", "--store_container_labels=false"]
+    volumes:
+      - ./tools/platform/healthcheck.sh:/healthcheck.sh:ro
+      # Đọc thông tin host/container; các mount chỉ đọc.
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    cpus: "0.5"
+    mem_limit: 256m
+
+  cadvisor-tls-proxy:
+    <<: *service-common
+    image: nginx:1.27.5-alpine
+    profiles: [resources]
+    depends_on:
+      postgres-tls-init:
+        condition: service_completed_successfully
+      cadvisor:
+        condition: service_started
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat >/tmp/nginx.conf <<'NGINX'
+        events {}
+        http {
+          server {
+            listen 10443 ssl;
+            ssl_certificate /tls/cadvisor.crt;
+            ssl_certificate_key /tls/cadvisor.key;
+            ssl_protocols TLSv1.2 TLSv1.3;
+            location / {
+              proxy_set_header Host $$host;
+              proxy_set_header X-Forwarded-For $$proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto https;
+              proxy_pass http://cadvisor:8080;
+            }
+          }
+        }
+        NGINX
+        nginx -c /tmp/nginx.conf -g 'daemon off;'
+    ports:
+      - "127.0.0.1:${CADVISOR_PORT:-8088}:10443"
+    volumes:
+      - postgres_tls_data:/tls:ro
+    cpus: "0.25"
+    mem_limit: 128m
+
+# Mạng nội bộ để các service phân giải nhau bằng tên service.
+secrets:
+  postgres_admin_password:
+    file: ./.runtime/secrets/POSTGRES_ADMIN_PASSWORD
+  iceberg_catalog_password:
+    file: ./.runtime/secrets/ICEBERG_CATALOG_PASSWORD
+  minio_root_password:
+    file: ./.runtime/secrets/MINIO_ROOT_PASSWORD
+  minio_readonly_secret_key:
+    file: ./.runtime/secrets/MINIO_READONLY_SECRET_KEY
+  minio_readwrite_secret_key:
+    file: ./.runtime/secrets/MINIO_READWRITE_SECRET_KEY
+  trino_admin_password:
+    file: ./.runtime/secrets/TRINO_ADMIN_PASSWORD
+  trino_analyst_password:
+    file: ./.runtime/secrets/TRINO_ANALYST_PASSWORD
+  trino_pipeline_password:
+    file: ./.runtime/secrets/TRINO_PIPELINE_PASSWORD
+  trino_prometheus_password:
+    file: ./.runtime/secrets/TRINO_PROMETHEUS_PASSWORD
+  airflow_admin_password:
+    file: ./.runtime/secrets/AIRFLOW_ADMIN_PASSWORD
+  airflow_fernet_key:
+    file: ./.runtime/secrets/AIRFLOW_FERNET_KEY
+  airflow_api_jwt_secret:
+    file: ./.runtime/secrets/AIRFLOW_API_JWT_SECRET
+
+networks:
+  lakehouse-net:
+    name: lakehouse-net
+
+# Named volumes giữ dữ liệu sau khi container được tạo lại.
+volumes:
+  minio1_data:
+  minio2_data:
+  minio3_data:
+  minio4_data:
+  postgres_catalog_data:
+  postgres_tls_data:
+  spark_events:
+  spark_logs:
+  spark_ivy_1:
+  spark_history_logs:
+  spark_master_1_logs:
+  spark_worker_1_logs:
+  spark_worker_2_logs:
+  oracle_data:
+  prometheus_data:
+  pushgateway_data:
+  trino_prometheus_auth_data:
+  grafana_data:
+  airflow_logs:
+  airflow_ivy:
+  trino_auth_data:
+  trino_tls_data:
+  vault_audit:

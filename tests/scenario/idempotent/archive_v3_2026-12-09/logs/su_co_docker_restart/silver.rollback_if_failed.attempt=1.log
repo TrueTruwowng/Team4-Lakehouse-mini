@@ -1,0 +1,12 @@
+2026-12-09 10:57:03.534 INFO    ::group::Pre Execute
+2026-12-09 10:57:03.850 INFO    DAG bundles loaded: dags-folder
+2026-12-09 10:57:03.853 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 10:57:03.889 INFO    Worker startup parse complete
+2026-12-09 10:57:07.933 WARNING Pushgateway push failed: <urlopen error [Errno -5] No address associated with hostname>
+2026-12-09 10:57:07.934 INFO    ::endgroup::
+2026-12-09 10:57:07.972 ERROR   Task failed with exception
+                               -> RuntimeError: Còn run silver đang RUNNING (['129c3ed7-a9b4-4447-8976-67a824a2d074']): xác minh writer đã dừng rồi hãy rollback.
+2026-12-09 10:57:07.986 INFO    ::group::Post Execute
+2026-12-09 10:57:11.928 WARNING Pushgateway push failed: <urlopen error [Errno -2] Name or service not known>
+2026-12-09 10:57:32.029 INFO    Run failure log: ghi silver/RuntimeError vào iceberg.ops.run_failures
+2026-12-09 10:57:32.029 INFO    ::endgroup::

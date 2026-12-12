@@ -1,0 +1,17 @@
+
+Session altered.
+
+
+TBL					   N
+--------------------------------- ----------
+customers			      108277
+order_items			      126391
+order_payments			      113346
+order_reviews			      103273
+orders				      108277
+product_category_name_translation	  71
+products			       32959
+sellers 				3101
+
+8 rows selected.
+

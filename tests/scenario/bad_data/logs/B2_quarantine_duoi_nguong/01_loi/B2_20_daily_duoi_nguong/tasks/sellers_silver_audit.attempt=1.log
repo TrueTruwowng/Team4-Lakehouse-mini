@@ -1,0 +1,51 @@
+2026-12-10 07:22:44.939 INFO    ::group::Pre Execute
+2026-12-10 07:22:45.145 INFO    DAG bundles loaded: dags-folder
+2026-12-10 07:22:45.147 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 07:22:45.199 INFO    Worker startup parse complete
+2026-12-10 07:22:45.250 INFO    ::endgroup::
+2026-12-10 07:22:45.285 INFO    run_dbt.py silver audit --run-id c429f25b-122a-5fdd-9481-06cee4871427 --table sellers
+2026-12-10 07:22:49.695 INFO    Running with dbt=1.12.7
+2026-12-10 07:22:55.436 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 07:22:56.726 INFO    1 of 8 START test not_null_sellers__batch_id ................................... [RUN]
+2026-12-10 07:22:56.903 INFO    1 of 8 PASS not_null_sellers__batch_id ......................................... [PASS in 0.18s]
+2026-12-10 07:22:56.906 INFO    2 of 8 START test not_null_sellers__ingested_at ................................ [RUN]
+2026-12-10 07:22:57.009 INFO    2 of 8 PASS not_null_sellers__ingested_at ...................................... [PASS in 0.10s]
+2026-12-10 07:22:57.012 INFO    3 of 8 START test not_null_sellers__source_scn ................................. [RUN]
+2026-12-10 07:22:57.128 INFO    3 of 8 PASS not_null_sellers__source_scn ....................................... [PASS in 0.11s]
+2026-12-10 07:22:57.131 INFO    4 of 8 START test not_null_sellers_seller_city ................................. [RUN]
+2026-12-10 07:22:57.243 INFO    4 of 8 PASS not_null_sellers_seller_city ....................................... [PASS in 0.11s]
+2026-12-10 07:22:57.247 INFO    5 of 8 START test not_null_sellers_seller_id ................................... [RUN]
+2026-12-10 07:22:57.611 INFO    5 of 8 PASS not_null_sellers_seller_id ......................................... [PASS in 0.36s]
+2026-12-10 07:22:57.615 INFO    6 of 8 START test not_null_sellers_seller_state ................................ [RUN]
+2026-12-10 07:22:57.942 INFO    6 of 8 PASS not_null_sellers_seller_state ...................................... [PASS in 0.33s]
+2026-12-10 07:22:57.945 INFO    7 of 8 START test not_null_sellers_seller_zip_code_prefix ...................... [RUN]
+2026-12-10 07:22:58.059 INFO    7 of 8 PASS not_null_sellers_seller_zip_code_prefix ............................ [PASS in 0.11s]
+2026-12-10 07:22:58.062 INFO    8 of 8 START test unique_sellers_seller_id ..................................... [RUN]
+2026-12-10 07:22:58.312 INFO    8 of 8 PASS unique_sellers_seller_id ........................................... [PASS in 0.25s]
+2026-12-10 07:22:58.542 INFO    Completed successfully
+2026-12-10 07:22:58.543 INFO    Done. PASS=8 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=8
+2026-12-10 07:23:01.167 INFO    Running with dbt=1.12.7
+2026-12-10 07:23:06.872 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 07:23:07.952 INFO    1 of 2 START test assert_silver_full_contract .................................. [RUN]
+2026-12-10 07:23:09.859 INFO    1 of 2 PASS assert_silver_full_contract ........................................ [PASS in 1.91s]
+2026-12-10 07:23:09.861 INFO    2 of 2 START test assert_silver_quarantine_contract ............................ [RUN]
+2026-12-10 07:23:11.859 INFO    2 of 2 PASS assert_silver_quarantine_contract .................................. [PASS in 2.00s]
+2026-12-10 07:23:12.166 INFO    Completed successfully
+2026-12-10 07:23:12.167 INFO    Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+2026-12-10 07:23:14.970 INFO    Audit silver sellers [OK]: đầu vào=1, chấp nhận=0, cách ly=1 (mới=1), ngưỡng dừng=1000, số dòng ứng viên=3151
+2026-12-10 07:23:14.970 INFO    Cách ly theo mã lỗi [sellers]: INVALID_FORMAT=1
+2026-12-10 07:23:14.970 INFO    Test đạt [silver sellers] (10):
+  PASS assert_silver_full_contract — ứng viên khớp đúng tập kỳ vọng (payload_or_lineage), không trùng khóa chính (duplicate_pk), không lỗi cấu trúc (structural_invalid), không còn dòng mang mã lỗi trên Silver (row_quality_leak)
+  PASS assert_silver_quarantine_contract — quarantine khớp đúng tập dòng lỗi kỳ vọng (quarantine_payload_or_lineage), không trùng đầu vào, bảo toàn số dòng đầu vào = chấp nhận + cách ly, chưa vượt ngưỡng dừng (conservation_or_threshold)
+  PASS not_null_sellers__batch_id
+  PASS not_null_sellers__ingested_at
+  PASS not_null_sellers__source_scn
+  PASS not_null_sellers_seller_city
+  PASS not_null_sellers_seller_id
+  PASS not_null_sellers_seller_state
+  PASS not_null_sellers_seller_zip_code_prefix
+  PASS unique_sellers_seller_id
+2026-12-10 07:23:14.977 INFO    Done. Returned value was: {'run_id': 'c429f25b-122a-5fdd-9481-06cee4871427', 'layer': 'silver', 'step': 'audit', 'table': 'sellers', 'status': 'OK', 'error': None, 'candidate_snapshot': '831404646689092918', 'checks': {'row_count': 3151, 'input_count': 1, 'accepted_count': 0, 'rejected_count': 1, 'new_rejected_count': 1, 'previously_accepted_dead_count': 0, 'threshold_rows': 1000, 'tier': 'dim', 'rejected_by_reason': {'INVALID_FORMAT': 1}, 'warnings': {}, 'dbt_invocations': ['2ecbfff4-1a6c-4225-bbd9-2f0b6b305d3b', '717b8c7c-59f6-41f0-ab24-be4c13aee0cc'], 'tests_total': 10, 'tests_passed': 10}, 'tests_passed': ['test.lakehouse.assert_silver_full_contract', 'test.lakehouse.assert_silver_quarantine_contract', 'test.lakehouse.not_null_sellers__batch_id.813f03021f', 'test.lakehouse.not_null_sellers__ingested_at.d71d6ac213', 'test.lakehouse.not_null_sellers__source_scn.9b636a254b', 'test.lakehouse.not_null_sellers_seller_city.19a3e468cc', 'test.lakehouse.not_null_sellers_seller_id.21d5de92ce', 'test.lakehouse.not_null_sellers_seller_state.caf78dc59b', 'test.lakehouse.not_null_sellers_seller_zip_code_prefix.85f529a68a', 'test.lakehouse.unique_sellers_seller_id.be5e67f3c7']}
+2026-12-10 07:23:14.978 INFO    ::group::Post Execute
+2026-12-10 07:23:14.978 INFO    Pushing xcom
+2026-12-10 07:23:15.050 INFO    ::endgroup::

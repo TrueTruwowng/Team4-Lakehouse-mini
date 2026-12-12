@@ -1,0 +1,9 @@
+2026-12-09 13:08:10.327 INFO    ::group::Pre Execute
+2026-12-09 13:08:10.621 INFO    DAG bundles loaded: dags-folder
+2026-12-09 13:08:10.625 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 13:08:10.661 INFO    Worker startup parse complete
+2026-12-09 13:08:10.710 INFO    ::endgroup::
+2026-12-09 13:08:10.727 INFO    Task ghi ['gold.build_gold'] chưa lỗi hẳn ({'gold.build_gold': 'upstream_failed'}): không rollback tầng gold.
+2026-12-09 13:08:10.727 INFO    ::group::Post Execute
+2026-12-09 13:08:10.728 INFO    Skipping task.
+2026-12-09 13:08:10.729 INFO    ::endgroup::

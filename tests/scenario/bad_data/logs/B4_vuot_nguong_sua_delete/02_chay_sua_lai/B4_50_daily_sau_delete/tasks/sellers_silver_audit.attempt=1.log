@@ -1,0 +1,12 @@
+2026-12-10 15:16:30.731 INFO    ::group::Pre Execute
+2026-12-10 15:16:30.953 INFO    DAG bundles loaded: dags-folder
+2026-12-10 15:16:30.956 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 15:16:31.008 INFO    Worker startup parse complete
+2026-12-10 15:16:31.053 INFO    ::endgroup::
+2026-12-10 15:16:31.082 INFO    run_dbt.py silver audit --run-id 6efca59e-8d16-5927-a070-02f295ce7811 --table sellers
+2026-12-10 15:16:32.567 INFO    Audit silver sellers [NO_CHANGES]: đầu vào=0, chấp nhận=None, cách ly=0 (mới=None), ngưỡng dừng=0, số dòng ứng viên=None
+2026-12-10 15:16:32.567 INFO    Audit silver sellers: không có dòng thay đổi nên không chạy test.
+2026-12-10 15:16:32.570 INFO    Done. Returned value was: {'run_id': '6efca59e-8d16-5927-a070-02f295ce7811', 'layer': 'silver', 'step': 'audit', 'table': 'sellers', 'status': 'NO_CHANGES', 'error': None, 'candidate_snapshot': '831404646689092918', 'checks': {'input_count': 0, 'rejected_count': 0, 'threshold_rows': 0, 'rejected_by_reason': {}}}
+2026-12-10 15:16:32.571 INFO    ::group::Post Execute
+2026-12-10 15:16:32.571 INFO    Pushing xcom
+2026-12-10 15:16:32.613 INFO    ::endgroup::

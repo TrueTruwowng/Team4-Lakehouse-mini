@@ -1,0 +1,23 @@
+2026-12-10 04:17:37.347 INFO    ::group::Pre Execute
+2026-12-10 04:17:37.703 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:17:37.724 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:17:37.959 INFO    Worker startup parse complete
+2026-12-10 04:17:38.134 INFO    ::endgroup::
+2026-12-10 04:17:47.160 INFO    Bronze delta audit OK: batch=2634d9f1-eb15-5940-90b3-456ecedd1a16 mode=INCREMENTAL delta_rows=0
+2026-12-10 04:17:47.188 INFO    Freshness bronze: dữ liệu phản ánh Oracle tới 2026-12-10T04:13:18+00:00 (SCN 22326914), trễ 4 phút so với hiện tại.
+2026-12-10 04:17:47.190 INFO    Bronze batch 2634d9f1-eb15-5940-90b3-456ecedd1a16 [INCREMENTAL] — số dòng theo bảng
+Bảng                                 Trước      Sau  Chênh lệch  Thêm mới  Cập nhật  Đầu vào
+---------------------------------  -------  -------  ----------  --------  --------  -------
+product_category_name_translation       71       71           0         0         0        0
+customers                          108.277  108.277           0         0         0        0
+sellers                              3.101    3.101           0         0         0        0
+products                            32.959   32.959           0         0         0        0
+orders                             108.277  108.277           0         0         0        0
+order_items                        126.391  126.391           0         0         0        0
+order_payments                     113.346  113.346           0         0         0        0
+order_reviews                      103.273  103.273           0         0         0        0
+TỔNG                               595.695  595.695           0         0         0        0
+2026-12-10 04:17:47.190 INFO    Done. Returned value was: {'status': 'OK', 'batch_id': '2634d9f1-eb15-5940-90b3-456ecedd1a16', 'mode': 'INCREMENTAL', 'source_scn': 22326914, 'delta_rows': 0, 'state_rows': 595695}
+2026-12-10 04:17:47.190 INFO    ::group::Post Execute
+2026-12-10 04:17:47.190 INFO    Pushing xcom
+2026-12-10 04:17:47.250 INFO    ::endgroup::

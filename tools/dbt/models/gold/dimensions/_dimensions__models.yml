@@ -1,0 +1,219 @@
+version: 2
+models:
+- name: dim_date
+  description: Bảng chiều lịch (Calendar Dimension) phục vụ các khóa ngày đặt hàng,
+    giao hàng dự kiến và đánh giá (gồm cả mốc đặc biệt `0` cho ngày không xác định).
+  columns:
+  - name: date_key
+    description: Khóa ngày dạng `YYYYMMDD` (hoặc `0` cho ngày khuyết).
+    data_type: int
+    data_tests:
+    - not_null
+    - unique
+  - name: calendar_date
+    description: Ngày dương lịch chuẩn `DATE` (NULL với `date_key = 0`).
+    data_type: date
+  - name: calendar_year
+    description: Năm dương lịch.
+    data_type: int
+    data_tests:
+    - not_null
+  - name: calendar_quarter
+    description: Quý trong năm (1–4, hoặc 0 với mốc khuyết).
+    data_type: int
+    data_tests:
+    - not_null
+  - name: calendar_month
+    description: Tháng trong năm (1–12, hoặc 0 với mốc khuyết).
+    data_type: int
+    data_tests:
+    - not_null
+  - name: month_name
+    description: Tên tháng (hoặc `Unknown`).
+    data_type: string
+    data_tests:
+    - not_null
+  - name: week_of_year
+    description: Tuần trong năm theo lịch chuẩn.
+    data_type: int
+    data_tests:
+    - not_null
+  - name: day_of_month
+    description: Ngày trong tháng.
+    data_type: int
+    data_tests:
+    - not_null
+  - name: day_of_week
+    description: Thứ trong tuần.
+    data_type: int
+    data_tests:
+    - not_null
+- name: dim_customer
+  description: Bảng chiều khách hàng hiện tại dựng từ `silver.customers` (phục vụ
+    phân tích bang `Q02`, khách lặp `Q07`).
+  columns:
+  - name: customer_id
+    description: Khóa chính theo đơn hàng (`customer_id`).
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+  - name: customer_unique_id
+    description: Định danh khách hàng thực tế (dùng cho `M18–M24` ở `Q07`).
+    data_type: string
+    data_tests:
+    - not_null
+  - name: customer_zip_code_prefix
+    description: Tiền tố mã bưu chính 5 chữ số.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: customer_city
+    description: Thành phố của khách hàng.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: customer_state
+    description: Mã bang Brazil 2 ký tự của khách hàng.
+    data_type: string
+    data_tests:
+    - not_null
+- name: dim_seller
+  description: Bảng chiều người bán hiện tại dựng từ `silver.sellers` (phục vụ `Q06`).
+  columns:
+  - name: seller_id
+    description: Khóa chính người bán (`seller_id`).
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+  - name: seller_zip_code_prefix
+    description: Tiền tố mã bưu chính 5 chữ số của người bán.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: seller_city
+    description: Thành phố của người bán.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: seller_state
+    description: Mã bang Brazil 2 ký tự của người bán.
+    data_type: string
+    data_tests:
+    - not_null
+- name: dim_category
+  description: Bảng chiều danh mục sản phẩm hợp nhất bảng dịch danh mục từ Oracle
+    với các danh mục chưa có bản dịch và nhãn `__UNKNOWN__` cho 610 sản phẩm khuyết
+    danh mục (phục vụ `Q04`, `Q05`).
+  columns:
+  - name: category_key
+    description: Khóa chính danh mục (`product_category_name` hoặc `__UNKNOWN__`).
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+  - name: product_category_name
+    description: Tên danh mục gốc tiếng Bồ Đào Nha (NULL nếu chưa phân loại).
+    data_type: string
+  - name: product_category_name_english
+    description: Tên danh mục tiếng Anh hiển thị trên báo cáo (fallback giữ tên gốc
+      hoặc `Unknown`).
+    data_type: string
+    data_tests:
+    - not_null
+- name: dim_product
+  description: Bảng chiều sản phẩm hiện tại gắn sẵn `category_key` và tên danh mục
+    tiếng Anh (phục vụ `Q04`, `Q05`).
+  columns:
+  - name: product_id
+    description: Khóa chính sản phẩm (`product_id`).
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+  - name: category_key
+    description: Khóa ngoại tới `dim_category.category_key`.
+    data_type: string
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_category')
+          field: category_key
+  - name: product_category_name_english
+    description: Tên danh mục tiếng Anh chuẩn hóa.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: product_category_name
+    description: Tên danh mục gốc tiếng Bồ Đào Nha.
+    data_type: string
+  - name: product_name_lenght
+    description: Độ dài tên sản phẩm (ký tự).
+    data_type: int
+  - name: product_description_lenght
+    description: Độ dài mô tả sản phẩm (ký tự).
+    data_type: int
+  - name: product_photos_qty
+    description: Số ảnh minh họa sản phẩm.
+    data_type: int
+  - name: product_weight_g
+    description: Trọng lượng sản phẩm (gram).
+    data_type: int
+  - name: product_length_cm
+    description: Chiều dài gói hàng (cm).
+    data_type: int
+  - name: product_height_cm
+    description: Chiều cao gói hàng (cm).
+    data_type: int
+  - name: product_width_cm
+    description: Chiều rộng gói hàng (cm).
+    data_type: int
+- name: dim_order_status
+  description: Bảng chiều trạng thái đơn hàng kèm cờ báo cáo (`is_delivered`, `is_cancelled`,
+    `is_unavailable`) cho `Q03`.
+  columns:
+  - name: status_key
+    description: Khóa chính trạng thái đơn hàng.
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+  - name: order_status
+    description: Nhãn trạng thái đơn hàng.
+    data_type: string
+    data_tests:
+    - not_null
+  - name: is_delivered
+    description: Cờ xác định đơn đã giao thành công (tập hợp lệ cốt lõi cho `M01–M06`,
+      `M10–M31`).
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: is_cancelled
+    description: Cờ xác định đơn bị hủy (`canceled`).
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: is_unavailable
+    description: Cờ xác định đơn không khả dụng (`unavailable`).
+    data_type: boolean
+    data_tests:
+    - not_null
+- name: dim_payment_type
+  description: Bảng chiều phương thức thanh toán phục vụ chỉ số thanh toán bổ trợ
+    `M40`.
+  columns:
+  - name: payment_type_key
+    description: Khóa chính phương thức thanh toán.
+    data_type: string
+    data_tests:
+    - not_null
+    - unique
+  - name: payment_type
+    description: Tên phương thức thanh toán (`credit_card`, `boleto`, `voucher`, `debit_card`,
+      ...).
+    data_type: string
+    data_tests:
+    - not_null

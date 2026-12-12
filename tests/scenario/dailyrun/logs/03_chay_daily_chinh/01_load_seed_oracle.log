@@ -1,0 +1,50 @@
+# ora tests/scenario/dailyrun/sql/40_load_seed.sql — bắt đầu 2026-12-10 11:27:40 (giờ VN)
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+
+
+
+1 row selected.
+
+
+50 rows created.
+
+
+300 rows created.
+
+
+10000 rows created.
+
+
+10000 rows created.
+
+
+13960 rows created.
+
+
+10819 rows created.
+
+
+Commit complete.
+
+
+
+
+
+1 row selected.
+
+
+INFO
+-------------------------------------------------------
+Giai doan 0 da nap. SCN truoc=	22329693 sau=  22330283
+
+1 row selected.
+
+SP2-0310: unable to open file "00_row_counts_oracle.sql"
+Help: https://docs.oracle.com/error-help/db/sp2-0310/
+# kết thúc 2026-12-10 11:28:04 (giờ VN)

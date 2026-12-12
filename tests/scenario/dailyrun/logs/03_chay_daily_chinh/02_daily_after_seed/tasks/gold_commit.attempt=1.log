@@ -1,0 +1,37 @@
+2026-12-10 04:47:20.373 INFO    ::group::Pre Execute
+2026-12-10 04:47:20.658 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:47:20.665 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:47:20.756 INFO    Worker startup parse complete
+2026-12-10 04:47:20.814 INFO    ::endgroup::
+2026-12-10 04:47:20.856 INFO    run_dbt.py gold commit --run-id fc4bae3b-f06f-5430-aebf-45b2dbd4095f
+2026-12-10 04:47:24.487 INFO    Gold commit [OK] run_id=fc4bae3b-f06f-5430-aebf-45b2dbd4095f
+Bảng                           Trước      Sau  Chênh lệch
+---------------------------  -------  -------  ----------
+dim_category                      74       74           0
+dim_customer                 108.277  118.277     +10.000
+dim_date                       3.772    3.772           0
+dim_order_status                   9        9           0
+dim_payment_type                   6        6           0
+dim_product                   32.959   33.259        +300
+dim_seller                     3.101    3.151         +50
+fct_order_items              126.391  140.351     +13.960
+fct_order_payments           113.346  124.165     +10.819
+fct_order_reviews            103.273  103.273           0
+fct_orders                   108.277  118.277     +10.000
+mart_category_share_monthly    1.399    1.399           0
+mart_customer_value           94.475   94.475           0
+mart_delivery_performance        610      610           0
+mart_delivery_review               5        5           0
+mart_delivery_stages               2        2           0
+mart_order_status                109      109           0
+mart_orders_by_state             610      610           0
+mart_orders_monthly               26       26           0
+mart_payment_summary              98       98           0
+mart_product_sales                74       74           0
+mart_seller_sales              3.000    3.000           0
+TỔNG                         699.893  745.022     +45.129
+2026-12-10 04:47:24.730 INFO    Freshness gold: dữ liệu phản ánh Oracle tới 2026-12-10T04:29:13+00:00 (SCN 22330396), trễ 18 phút so với hiện tại.
+2026-12-10 04:47:41.413 INFO    Done. Returned value was: {'run_id': 'fc4bae3b-f06f-5430-aebf-45b2dbd4095f', 'layer': 'gold', 'step': 'commit', 'table': None, 'status': 'OK', 'error': None, 'silver_run_id': 'fc4bae3b-f06f-5430-aebf-45b2dbd4095f', 'source_scn': '22330396', 'snapshots': {'dim_category': '2629925683202135362', 'dim_customer': '8732268351410072920', 'dim_date': '447588035428312760', 'dim_order_status': '7873619020259817116', 'dim_payment_type': '2215298786968597142', 'dim_product': '6595535376410076197', 'dim_seller': '7199417967712291366', 'fct_order_items': '388373150919288483', 'fct_order_payments': '7072985493611688136', 'fct_order_reviews': '1012866806532516320', 'fct_orders': '5693710753987422352', 'mart_category_share_monthly': '1561705817586963532', 'mart_customer_value': '2329416764466956844', 'mart_delivery_performance': '5766222229112192439', 'mart_delivery_review': '3999505766035915352', 'mart_delivery_stages': '7235045368309278175', 'mart_order_status': '8441572023091832853', 'mart_orders_by_state': '3472046391531866129', 'mart_orders_monthly': '3012971804974868524', 'mart_payment_summary': '4968720538715248495', 'mart_product_sales': '4074182081290978225', 'mart_seller_sales': '7022024540199149775'}, 'checks': {'input_checks_passed': True, 'output_checks_passed': True, 'snapshots_unchanged': True, 'row_counts': {'dim_category': 74, 'dim_customer': 118277, 'dim_date': 3772, 'dim_order_status': 9, 'dim_payment_type': 6, 'dim_product': 33259, 'dim_seller': 3151, 'fct_order_items': 140351, 'fct_order_payments': 124165, 'fct_order_reviews': 103273, 'fct_orders': 118277, 'mart_category_share_monthly': 1399, 'mart_customer_value': 94475, 'mart_delivery_performance': 610, 'mart_delivery_review': 5, 'mart_delivery_stages': 2, 'mart_order_status': 109, 'mart_orders_by_state': 610, 'mart_orders_monthly': 26, 'mart_payment_summary': 98, 'mart_product_sales': 74, 'mart_seller_sales': 3000}, 'warnings': {}, 'dbt_invocations': ['b8464044-fc97-4c0e-90e7-351af321f73d', '687f95f0-d429-4abe-951a-ff3f0a483d2e', '04fa0024-2dfb-4f32-95a5-233f1fcd55ac', 'fdfa397d-e652-4dde-b662-c0ad9e1c8778', '186e38f9-cf17-4fa5-a1ab-aa7711d3440c'], 'tests_total': 204, 'tests_passed': 204}, 'changes': [{'table': 'dim_category', 'before': 74, 'after': 74, 'net': 0}, {'table': 'dim_customer', 'before': 108277, 'after': 118277, 'net': 10000}, {'table': 'dim_date', 'before': 3772, 'after': 3772, 'net': 0}, {'table': 'dim_order_status', 'before': 9, 'after': 9, 'net': 0}, {'table': 'dim_payment_type', 'before': 6, 'after': 6, 'net': 0}, {'table': 'dim_product', 'before': 32959, 'after': 33259, 'net': 300}, {'table': 'dim_seller', 'before': 3101, 'after': 3151, 'net': 50}, {'table': 'fct_order_items', 'before': 126391, 'after': 140351, 'net': 13960}, {'table': 'fct_order_payments', 'before': 113346, 'after': 124165, 'net': 10819}, {'table': 'fct_order_reviews', 'before': 103273, 'after': 103273, 'net': 0}, {'table': 'fct_orders', 'before': 108277, 'after': 118277, 'net': 10000}, {'table': 'mart_category_share_monthly', 'before': 1399, 'after': 1399, 'net': 0}, {'table': 'mart_customer_value', 'before': 94475, 'after': 94475, 'net': 0}, {'table': 'mart_delivery_performance', 'before': 610, 'after': 610, 'net': 0}, {'table': 'mart_delivery_review', 'before': 5, 'after': 5, 'net': 0}, {'table': 'mart_delivery_stages', 'before': 2, 'after': 2, 'net': 0}, {'table': 'mart_order_status', 'before': 109, 'after': 109, 'net': 0}, {'table': 'mart_orders_by_state', 'before': 610, 'after': 610, 'net': 0}, {'table': 'mart_orders_monthly', 'before': 26, 'after': 26, 'net': 0}, {'table': 'mart_payment_summary', 'before': 98, 'after': 98, 'net': 0}, {'table': 'mart_product_sales', 'before': 74, 'after': 74, 'net': 0}, {'table': 'mart_seller_sales', 'before': 3000, 'after': 3000, 'net': 0}]}
+2026-12-10 04:47:41.413 INFO    ::group::Post Execute
+2026-12-10 04:47:41.413 INFO    Pushing xcom
+2026-12-10 04:47:41.462 INFO    ::endgroup::

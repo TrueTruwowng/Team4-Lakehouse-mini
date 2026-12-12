@@ -1,0 +1,24 @@
+2026-12-10 08:06:43.296 INFO    ::group::Pre Execute
+2026-12-10 08:06:43.643 INFO    DAG bundles loaded: dags-folder
+2026-12-10 08:06:43.646 INFO    Filling up the DagBag from /opt/airflow/dags/4_recovery/olist_recovery.py
+2026-12-10 08:06:43.741 INFO    Worker startup parse complete
+2026-12-10 08:06:43.815 INFO    ::endgroup::
+2026-12-10 08:06:43.973 INFO    run_dbt.py silver status
+2026-12-10 08:06:44.157 INFO    run_dbt.py gold status
+2026-12-10 08:06:44.557 INFO    
+=== BÁO CÁO CHẨN ĐOÁN LAKEHOUSE (Bronze / Silver / Gold) ===
+Trạng thái tổng thể: SẠCH (không bị chặn)
+Container writer (lakehouse-silver/gold-*): không có container đang chạy.
+Bronze watermark: current_scn=23448577 | last_batch=ae9c7715-d935-53e4-b392-14c5fac96ca4 | baseline=c80191e3-3a8e-5761-af2d-53cb7182da34
+Bronze unresolved runs: 0 | failed/pending/invalid batches: 0
+Silver: active_run=(không có) | checkpoint=(run=ae9c7715-d935-53e4-b392-14c5fac96ca4 scn=None)
+Gold: active_run=(không có) | checkpoint=(run=ae9c7715-d935-53e4-b392-14c5fac96ca4 scn=None) | stale=False
+Không có run/batch nào đang chặn pipeline.
+2026-12-10 08:06:44.724 INFO    Recovery branch selected: quarantine_reject (target_id=c429f25b-122a-5fdd-9481-06cee4871427)
+2026-12-10 08:06:44.724 INFO    Done. Returned value was: quarantine_reject
+2026-12-10 08:06:44.726 INFO    Branch into quarantine_reject
+2026-12-10 08:06:44.729 INFO    Following branch {'quarantine_reject'}
+2026-12-10 08:06:44.733 INFO    Skipping tasks [('gold_resume_publish', -1), ('silver_abandon', -1), ('bronze_abandon_batch', -1), ('gold_abandon', -1), ('diagnose_only', -1), ('bronze_recover_writer', -1), ('recover_state', -1), ('silver_resume_publish', -1), ('bronze_retry_batch', -1)]
+2026-12-10 08:06:44.810 INFO    ::group::Post Execute
+2026-12-10 08:06:44.810 INFO    Skipping downstream tasks.
+2026-12-10 08:06:44.966 INFO    ::endgroup::

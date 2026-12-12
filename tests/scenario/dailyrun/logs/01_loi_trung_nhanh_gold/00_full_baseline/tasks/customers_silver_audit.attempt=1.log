@@ -1,0 +1,15 @@
+2026-12-10 03:52:59.845 INFO    ::group::Pre Execute
+2026-12-10 03:53:00.030 INFO    DAG bundles loaded: dags-folder
+2026-12-10 03:53:00.033 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 03:53:00.085 INFO    Worker startup parse complete
+2026-12-10 03:53:00.130 INFO    ::endgroup::
+2026-12-10 03:53:00.156 INFO    run_dbt.py silver audit --run-id c80191e3-3a8e-5761-af2d-53cb7182da34 --table customers
+2026-12-10 03:53:12.516 INFO    Completed successfully
+2026-12-10 03:53:12.516 INFO    Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9
+2026-12-10 03:53:35.423 INFO    Completed successfully
+2026-12-10 03:53:35.424 INFO    Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+2026-12-10 03:53:37.679 INFO    Audit silver customers [OK]: đầu vào=108277, chấp nhận=108277, cách ly=0 (mới=0), ngưỡng dừng=1000, số dòng ứng viên=108277
+2026-12-10 03:53:37.684 INFO    Done. Returned value was: {'run_id': 'c80191e3-3a8e-5761-af2d-53cb7182da34', 'layer': 'silver', 'step': 'audit', 'table': 'customers', 'status': 'OK', 'error': None, 'candidate_snapshot': '4107447452658333849', 'checks': {'row_count': 108277, 'input_count': 108277, 'accepted_count': 108277, 'rejected_count': 0, 'new_rejected_count': 0, 'previously_accepted_dead_count': 0, 'threshold_rows': 1000, 'tier': 'dim', 'rejected_by_reason': {}, 'warnings': {}, 'dbt_invocations': ['538fa32a-3920-4350-bc92-5465fad49272', '713ae022-d00e-4d85-b4cc-1239f115558f'], 'tests_total': 11, 'tests_passed': 11}}
+2026-12-10 03:53:37.684 INFO    ::group::Post Execute
+2026-12-10 03:53:37.685 INFO    Pushing xcom
+2026-12-10 03:53:37.783 INFO    ::endgroup::

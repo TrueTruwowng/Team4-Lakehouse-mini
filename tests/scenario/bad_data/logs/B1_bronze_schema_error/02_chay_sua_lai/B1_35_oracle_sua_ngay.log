@@ -1,0 +1,28 @@
+# ora tests/scenario/bad_data/sql/11_bronze_fix_timestamp.sql — bắt đầu 2026-12-10 13:29:36 (Asia/Ho_Chi_Minh)
+
+Session altered.
+
+
+1 row updated.
+
+
+Commit complete.
+
+
+ORDER_ID
+--------------------------------------------------------------------------------
+ORDER_STATUS
+--------------------------------------------------------------------------------
+ORDER_PURCHASE_TIMESTAMP
+---------------------------------------------------------------------------
+ORDER_ESTIMATED_DELIVERY_DATE
+---------------------------------------------------------------------------
+S3B-O1-ts1500
+created
+09-DEC-26 12.00.00.000000 AM
+20-DEC-26 12.00.00.000000 AM
+
+
+1 row selected.
+
+# kết thúc 2026-12-10 13:29:39 (Asia/Ho_Chi_Minh)

@@ -1,0 +1,10 @@
+Session altered.
+NHOM		  TONG DELIVERED_THIEU_NGAY_GIAO SAI_THU_TU_MOC
+----------- ---------- ------------------------- --------------
+du_lieu_thu	200000			       0	      0
+nguon_goc	108277			       8	   1381
+K		     V
+----------- ----------
+sum_price   56887204.7
+sum_freight 8511186.09
+sum_payment 65495512.2

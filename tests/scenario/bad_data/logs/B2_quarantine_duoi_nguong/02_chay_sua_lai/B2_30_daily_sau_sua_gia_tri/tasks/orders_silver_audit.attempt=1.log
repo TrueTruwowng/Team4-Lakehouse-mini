@@ -1,0 +1,53 @@
+2026-12-10 07:47:51.893 INFO    ::group::Pre Execute
+2026-12-10 07:47:52.230 INFO    DAG bundles loaded: dags-folder
+2026-12-10 07:47:52.234 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 07:47:52.291 INFO    Worker startup parse complete
+2026-12-10 07:47:52.358 INFO    ::endgroup::
+2026-12-10 07:47:52.410 INFO    run_dbt.py silver audit --run-id ae9c7715-d935-53e4-b392-14c5fac96ca4 --table orders
+2026-12-10 07:47:59.227 INFO    Running with dbt=1.12.7
+2026-12-10 07:48:05.403 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 07:48:06.756 INFO    1 of 9 START test not_null_orders__batch_id .................................... [RUN]
+2026-12-10 07:48:06.944 INFO    1 of 9 PASS not_null_orders__batch_id .......................................... [PASS in 0.19s]
+2026-12-10 07:48:06.945 INFO    2 of 9 START test not_null_orders__ingested_at ................................. [RUN]
+2026-12-10 07:48:07.149 INFO    2 of 9 PASS not_null_orders__ingested_at ....................................... [PASS in 0.20s]
+2026-12-10 07:48:07.151 INFO    3 of 9 START test not_null_orders__source_scn .................................. [RUN]
+2026-12-10 07:48:07.305 INFO    3 of 9 PASS not_null_orders__source_scn ........................................ [PASS in 0.15s]
+2026-12-10 07:48:07.307 INFO    4 of 9 START test not_null_orders_customer_id .................................. [RUN]
+2026-12-10 07:48:07.414 INFO    4 of 9 PASS not_null_orders_customer_id ........................................ [PASS in 0.10s]
+2026-12-10 07:48:07.417 INFO    5 of 9 START test not_null_orders_order_estimated_delivery_date ................ [RUN]
+2026-12-10 07:48:07.519 INFO    5 of 9 PASS not_null_orders_order_estimated_delivery_date ...................... [PASS in 0.10s]
+2026-12-10 07:48:07.522 INFO    6 of 9 START test not_null_orders_order_id ..................................... [RUN]
+2026-12-10 07:48:07.627 INFO    6 of 9 PASS not_null_orders_order_id ........................................... [PASS in 0.10s]
+2026-12-10 07:48:07.629 INFO    7 of 9 START test not_null_orders_order_purchase_timestamp ..................... [RUN]
+2026-12-10 07:48:07.731 INFO    7 of 9 PASS not_null_orders_order_purchase_timestamp ........................... [PASS in 0.10s]
+2026-12-10 07:48:07.733 INFO    8 of 9 START test not_null_orders_order_status ................................. [RUN]
+2026-12-10 07:48:07.839 INFO    8 of 9 PASS not_null_orders_order_status ....................................... [PASS in 0.10s]
+2026-12-10 07:48:07.841 INFO    9 of 9 START test unique_orders_order_id ....................................... [RUN]
+2026-12-10 07:48:14.623 INFO    9 of 9 PASS unique_orders_order_id ............................................. [PASS in 6.78s]
+2026-12-10 07:48:15.053 INFO    Completed successfully
+2026-12-10 07:48:15.053 INFO    Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9
+2026-12-10 07:48:18.314 INFO    Running with dbt=1.12.7
+2026-12-10 07:48:24.581 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 07:48:25.801 INFO    1 of 2 START test assert_silver_full_contract .................................. [RUN]
+2026-12-10 07:48:46.900 INFO    1 of 2 PASS assert_silver_full_contract ........................................ [PASS in 21.10s]
+2026-12-10 07:48:46.904 INFO    2 of 2 START test assert_silver_quarantine_contract ............................ [RUN]
+2026-12-10 07:48:51.777 INFO    2 of 2 PASS assert_silver_quarantine_contract .................................. [PASS in 4.87s]
+2026-12-10 07:48:52.185 INFO    Completed successfully
+2026-12-10 07:48:52.186 INFO    Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+2026-12-10 07:48:57.417 INFO    Audit silver orders [OK]: đầu vào=1, chấp nhận=1, cách ly=0 (mới=0), ngưỡng dừng=1000, số dòng ứng viên=308280
+2026-12-10 07:48:57.419 INFO    Test đạt [silver orders] (11):
+  PASS assert_silver_full_contract — ứng viên khớp đúng tập kỳ vọng (payload_or_lineage), không trùng khóa chính (duplicate_pk), không lỗi cấu trúc (structural_invalid), không còn dòng mang mã lỗi trên Silver (row_quality_leak)
+  PASS assert_silver_quarantine_contract — quarantine khớp đúng tập dòng lỗi kỳ vọng (quarantine_payload_or_lineage), không trùng đầu vào, bảo toàn số dòng đầu vào = chấp nhận + cách ly, chưa vượt ngưỡng dừng (conservation_or_threshold)
+  PASS not_null_orders__batch_id
+  PASS not_null_orders__ingested_at
+  PASS not_null_orders__source_scn
+  PASS not_null_orders_customer_id
+  PASS not_null_orders_order_estimated_delivery_date
+  PASS not_null_orders_order_id
+  PASS not_null_orders_order_purchase_timestamp
+  PASS not_null_orders_order_status
+  PASS unique_orders_order_id
+2026-12-10 07:48:57.609 INFO    Done. Returned value was: {'run_id': 'ae9c7715-d935-53e4-b392-14c5fac96ca4', 'layer': 'silver', 'step': 'audit', 'table': 'orders', 'status': 'OK', 'error': None, 'candidate_snapshot': '4247657639090238541', 'checks': {'row_count': 308280, 'input_count': 1, 'accepted_count': 1, 'rejected_count': 0, 'new_rejected_count': 0, 'previously_accepted_dead_count': 0, 'threshold_rows': 1000, 'tier': 'fact', 'rejected_by_reason': {}, 'warnings': {'time_order_anomalies': 1381}, 'dbt_invocations': ['9fa70712-be2e-46d1-9e45-96727f640d0e', '884b2d7e-363a-4a18-9768-76c0fcbe8621'], 'tests_total': 11, 'tests_passed': 11}, 'tests_passed': ['test.lakehouse.assert_silver_full_contract', 'test.lakehouse.assert_silver_quarantine_contract', 'test.lakehouse.not_null_orders__batch_id.2fd24a6402', 'test.lakehouse.not_null_orders__ingested_at.f02cdbba76', 'test.lakehouse.not_null_orders__source_scn.3e299a7db6', 'test.lakehouse.not_null_orders_customer_id.c5f02694af', 'test.lakehouse.not_null_orders_order_estimated_delivery_date.a70f51f455', 'test.lakehouse.not_null_orders_order_id.cf6c17daed', 'test.lakehouse.not_null_orders_order_purchase_timestamp.eabbcbfa54', 'test.lakehouse.not_null_orders_order_status.2de5797508', 'test.lakehouse.unique_orders_order_id.fed79b3a6e']}
+2026-12-10 07:48:57.620 INFO    ::group::Post Execute
+2026-12-10 07:48:57.633 INFO    Pushing xcom
+2026-12-10 07:48:58.003 INFO    ::endgroup::

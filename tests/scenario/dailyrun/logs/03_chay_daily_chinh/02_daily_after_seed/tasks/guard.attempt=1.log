@@ -1,0 +1,12 @@
+2026-12-10 04:28:25.862 INFO    ::group::Pre Execute
+2026-12-10 04:28:27.428 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:28:27.455 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:28:27.576 INFO    Worker startup parse complete
+2026-12-10 04:28:27.884 INFO    ::endgroup::
+2026-12-10 04:28:27.891 INFO    run_dbt.py silver status
+2026-12-10 04:28:28.029 INFO    run_dbt.py gold status
+2026-12-10 04:28:28.182 INFO    Guard OK: run_id=fc4bae3b-f06f-5430-aebf-45b2dbd4095f run_type=manual effective_mode=daily backfill_at_vn=None
+2026-12-10 04:28:28.183 INFO    Done. Returned value was: {'run_id': 'fc4bae3b-f06f-5430-aebf-45b2dbd4095f', 'run_type': 'manual', 'effective_mode': 'daily', 'backfill_at_vn': None}
+2026-12-10 04:28:28.183 INFO    ::group::Post Execute
+2026-12-10 04:28:28.184 INFO    Pushing xcom
+2026-12-10 04:28:28.397 INFO    ::endgroup::

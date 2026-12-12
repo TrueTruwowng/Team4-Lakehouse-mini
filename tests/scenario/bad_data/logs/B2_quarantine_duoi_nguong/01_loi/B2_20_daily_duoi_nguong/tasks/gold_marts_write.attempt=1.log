@@ -1,0 +1,50 @@
+2026-12-10 07:26:38.378 INFO    ::group::Pre Execute
+2026-12-10 07:26:38.630 INFO    DAG bundles loaded: dags-folder
+2026-12-10 07:26:38.634 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 07:26:38.739 INFO    Worker startup parse complete
+2026-12-10 07:26:38.812 INFO    ::endgroup::
+2026-12-10 07:26:38.855 INFO    run_dbt.py gold write --run-id c429f25b-122a-5fdd-9481-06cee4871427 --tier marts
+2026-12-10 07:26:42.009 INFO    [STEP] Gold write (marts): dựng 11 model (mart_orders_monthly, mart_orders_by_state, mart_order_status, mart_product_sales, mart_category_share_monthly, mart_seller_sales, mart_customer_value, mart_delivery_performance, mart_delivery_stages, mart_delivery_review, mart_payment_summary) lên nhánh wap_gold_c429f25b122a5fdd948106cee4871427 (target=wap)
+2026-12-10 07:26:44.693 INFO    Running with dbt=1.12.7
+2026-12-10 07:26:51.621 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 07:26:52.969 INFO    1 of 11 START sql incremental model gold.mart_category_share_monthly ........... [RUN]
+2026-12-10 07:27:02.833 INFO    1 of 11 OK created sql incremental model gold.mart_category_share_monthly ...... [OK in 9.86s]
+2026-12-10 07:27:02.836 INFO    2 of 11 START sql incremental model gold.mart_customer_value ................... [RUN]
+2026-12-10 07:27:23.485 INFO    2 of 11 OK created sql incremental model gold.mart_customer_value .............. [OK in 20.63s]
+2026-12-10 07:27:23.495 INFO    3 of 11 START sql incremental model gold.mart_delivery_performance ............. [RUN]
+2026-12-10 07:27:29.235 INFO    3 of 11 OK created sql incremental model gold.mart_delivery_performance ........ [OK in 5.74s]
+2026-12-10 07:27:29.237 INFO    4 of 11 START sql incremental model gold.mart_delivery_review .................. [RUN]
+2026-12-10 07:27:37.239 INFO    4 of 11 OK created sql incremental model gold.mart_delivery_review ............. [OK in 8.00s]
+2026-12-10 07:27:37.243 INFO    5 of 11 START sql incremental model gold.mart_delivery_stages .................. [RUN]
+2026-12-10 07:27:40.100 INFO    5 of 11 OK created sql incremental model gold.mart_delivery_stages ............. [OK in 2.86s]
+2026-12-10 07:27:40.103 INFO    6 of 11 START sql incremental model gold.mart_order_status ..................... [RUN]
+2026-12-10 07:27:44.459 INFO    6 of 11 OK created sql incremental model gold.mart_order_status ................ [OK in 4.35s]
+2026-12-10 07:27:44.462 INFO    7 of 11 START sql incremental model gold.mart_orders_by_state .................. [RUN]
+2026-12-10 07:27:47.871 INFO    7 of 11 OK created sql incremental model gold.mart_orders_by_state ............. [OK in 3.41s]
+2026-12-10 07:27:47.874 INFO    8 of 11 START sql incremental model gold.mart_orders_monthly ................... [RUN]
+2026-12-10 07:27:52.208 INFO    8 of 11 OK created sql incremental model gold.mart_orders_monthly .............. [OK in 4.33s]
+2026-12-10 07:27:52.212 INFO    9 of 11 START sql incremental model gold.mart_payment_summary .................. [RUN]
+2026-12-10 07:28:03.796 INFO    9 of 11 OK created sql incremental model gold.mart_payment_summary ............. [OK in 11.58s]
+2026-12-10 07:28:03.801 INFO    10 of 11 START sql incremental model gold.mart_product_sales ................... [RUN]
+2026-12-10 07:28:11.514 INFO    10 of 11 OK created sql incremental model gold.mart_product_sales .............. [OK in 7.71s]
+2026-12-10 07:28:11.520 INFO    11 of 11 START sql incremental model gold.mart_seller_sales .................... [RUN]
+2026-12-10 07:28:23.981 INFO    11 of 11 OK created sql incremental model gold.mart_seller_sales ............... [OK in 12.46s]
+2026-12-10 07:28:25.053 INFO    Completed successfully
+2026-12-10 07:28:25.056 INFO    Done. PASS=11 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=11
+2026-12-10 07:28:35.516 INFO    Write gold marts [OK]: dựng 11 model lên nhánh wap_gold_c429f25b122a5fdd948106cee4871427, snapshot ứng viên:
+    iceberg.gold.mart_orders_monthly: snapshot=8725999735767088502 (26 dòng)
+    iceberg.gold.mart_orders_by_state: snapshot=2062973746721901406 (613 dòng)
+    iceberg.gold.mart_order_status: snapshot=6004017781719869621 (109 dòng)
+    iceberg.gold.mart_product_sales: snapshot=704677329876421478 (74 dòng)
+    iceberg.gold.mart_category_share_monthly: snapshot=88169125938297659 (1,424 dòng)
+    iceberg.gold.mart_seller_sales: snapshot=662906742952194437 (3,151 dòng)
+    iceberg.gold.mart_customer_value: snapshot=5131158976451553485 (195,280 dòng)
+    iceberg.gold.mart_delivery_performance: snapshot=1987311357991434046 (613 dòng)
+    iceberg.gold.mart_delivery_stages: snapshot=7532103631819360505 (2 dòng)
+    iceberg.gold.mart_delivery_review: snapshot=5797180444071944462 (5 dòng)
+    iceberg.gold.mart_payment_summary: snapshot=3336915724359727114 (98 dòng)
+  Lưu vết: log=tools/dbt/logs/gold/c429f25b-122a-5fdd-9481-06cee4871427.log | state=tools/dbt/logs/runs/state.json
+2026-12-10 07:28:35.612 INFO    Done. Returned value was: {'run_id': 'c429f25b-122a-5fdd-9481-06cee4871427', 'layer': 'gold', 'step': 'write', 'table': 'marts', 'status': 'OK', 'error': None, 'previous_snapshots': {'mart_orders_monthly': '5877607901770766114', 'mart_orders_by_state': '5239535947166233981', 'mart_order_status': '2830767615966225286', 'mart_product_sales': '5389726211257971231', 'mart_category_share_monthly': '5693242051445322282', 'mart_seller_sales': '6034544081416658200', 'mart_customer_value': '7521308649440051338', 'mart_delivery_performance': '8105266377472688911', 'mart_delivery_stages': '1526759564301450751', 'mart_delivery_review': '8761029845331615546', 'mart_payment_summary': '4419274898419166170'}, 'candidate_snapshots': {'mart_orders_monthly': '8725999735767088502', 'mart_orders_by_state': '2062973746721901406', 'mart_order_status': '6004017781719869621', 'mart_product_sales': '704677329876421478', 'mart_category_share_monthly': '88169125938297659', 'mart_seller_sales': '662906742952194437', 'mart_customer_value': '5131158976451553485', 'mart_delivery_performance': '1987311357991434046', 'mart_delivery_stages': '7532103631819360505', 'mart_delivery_review': '5797180444071944462', 'mart_payment_summary': '3336915724359727114'}, 'row_counts': {'mart_orders_monthly': 26, 'mart_orders_by_state': 613, 'mart_order_status': 109, 'mart_product_sales': 74, 'mart_category_share_monthly': 1424, 'mart_seller_sales': 3151, 'mart_customer_value': 195280, 'mart_delivery_performance': 613, 'mart_delivery_stages': 2, 'mart_delivery_review': 5, 'mart_payment_summary': 98}, 'log_file': 'tools/dbt/logs/gold/c429f25b-122a-5fdd-9481-06cee4871427.log', 'state_file': 'tools/dbt/logs/runs/state.json'}
+2026-12-10 07:28:35.629 INFO    ::group::Post Execute
+2026-12-10 07:28:35.714 INFO    Pushing xcom
+2026-12-10 07:28:37.119 INFO    ::endgroup::

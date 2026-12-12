@@ -1,0 +1,9 @@
+2026-12-09 12:59:42.403 INFO    ::group::Pre Execute
+2026-12-09 12:59:42.624 INFO    DAG bundles loaded: dags-folder
+2026-12-09 12:59:42.627 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 12:59:42.656 INFO    Worker startup parse complete
+2026-12-09 12:59:42.693 INFO    ::endgroup::
+2026-12-09 12:59:42.728 ERROR   Task failed with exception
+                               -> AirflowFailException: [ERROR_CODE=RUN_FAILED_AFTER_ROLLBACK] [CATEGORY=rollback] Tầng silver lỗi; đã rollback main về snapshot đã công bố (bản lỗi giữ bằng tag 7 ngày). Run được đánh dấu FAILED: sửa nguyên nhân rồi chạy lại.
+2026-12-09 12:59:42.734 INFO    ::group::Post Execute
+2026-12-09 12:59:42.736 INFO    ::endgroup::

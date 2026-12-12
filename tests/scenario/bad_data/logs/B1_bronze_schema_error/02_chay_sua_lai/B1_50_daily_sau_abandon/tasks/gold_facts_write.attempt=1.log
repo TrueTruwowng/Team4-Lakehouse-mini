@@ -1,0 +1,17 @@
+2026-12-10 06:43:40.398 INFO    ::group::Pre Execute
+2026-12-10 06:43:40.622 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:43:40.625 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:43:40.679 INFO    Worker startup parse complete
+2026-12-10 06:43:40.725 INFO    ::endgroup::
+2026-12-10 06:43:40.754 INFO    run_dbt.py gold write --run-id fbb421e7-c424-5829-acde-5b680ff1f8ce --tier facts
+2026-12-10 06:44:45.907 INFO    Completed successfully
+2026-12-10 06:44:45.911 INFO    Done. PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=4
+2026-12-10 06:44:49.885 INFO    Write gold facts [OK]: dựng 4 model lên nhánh wap_gold_fbb421e7c4245829acde5b680ff1f8ce, snapshot ứng viên:
+    fct_order_items: 4435167065105757039
+    fct_order_payments: 6670080320308782417
+    fct_order_reviews: 8625428030145617970
+    fct_orders: 4451374812175619256
+2026-12-10 06:44:49.891 INFO    Done. Returned value was: {'run_id': 'fbb421e7-c424-5829-acde-5b680ff1f8ce', 'layer': 'gold', 'step': 'write', 'table': 'facts', 'status': 'OK', 'error': None, 'candidate_snapshots': {'fct_order_items': '4435167065105757039', 'fct_order_payments': '6670080320308782417', 'fct_order_reviews': '8625428030145617970', 'fct_orders': '4451374812175619256'}}
+2026-12-10 06:44:49.895 INFO    ::group::Post Execute
+2026-12-10 06:44:49.898 INFO    Pushing xcom
+2026-12-10 06:44:50.033 INFO    ::endgroup::

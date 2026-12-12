@@ -1,0 +1,15 @@
+2026-12-10 04:22:07.113 INFO    ::group::Pre Execute
+2026-12-10 04:22:07.290 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:22:07.292 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:22:07.344 INFO    Worker startup parse complete
+2026-12-10 04:22:07.385 INFO    ::endgroup::
+2026-12-10 04:22:07.415 INFO    run_dbt.py gold audit --run-id 2634d9f1-eb15-5940-90b3-456ecedd1a16 --tier facts
+2026-12-10 04:22:36.572 INFO    Completed successfully
+2026-12-10 04:22:36.573 INFO    Done. PASS=54 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=54
+2026-12-10 04:22:56.299 INFO    Completed successfully
+2026-12-10 04:22:56.300 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 04:22:59.436 INFO    Audit gold facts [OK]: số dòng ứng viên {'fct_order_items': 126391, 'fct_order_payments': 113346, 'fct_order_reviews': 103273, 'fct_orders': 108277}
+2026-12-10 04:22:59.437 INFO    Done. Returned value was: {'run_id': '2634d9f1-eb15-5940-90b3-456ecedd1a16', 'layer': 'gold', 'step': 'audit', 'table': 'facts', 'status': 'OK', 'error': None, 'checks': {'row_counts': {'fct_order_items': 126391, 'fct_order_payments': 113346, 'fct_order_reviews': 103273, 'fct_orders': 108277}, 'dbt_invocations': ['e9d63b62-9b9e-4da8-8e4e-7cb565d14f3f', '3af10943-0c13-4b02-bfca-d3f1846b0c04'], 'tests_total': 55, 'tests_passed': 55}}
+2026-12-10 04:22:59.437 INFO    ::group::Post Execute
+2026-12-10 04:22:59.437 INFO    Pushing xcom
+2026-12-10 04:22:59.525 INFO    ::endgroup::

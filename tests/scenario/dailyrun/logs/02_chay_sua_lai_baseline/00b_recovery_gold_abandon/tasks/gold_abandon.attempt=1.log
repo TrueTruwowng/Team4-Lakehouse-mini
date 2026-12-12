@@ -1,0 +1,10 @@
+2026-12-10 04:10:50.973 INFO    ::group::Pre Execute
+2026-12-10 04:10:51.171 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:10:51.174 INFO    Filling up the DagBag from /opt/airflow/dags/4_recovery/olist_recovery.py
+2026-12-10 04:10:51.216 INFO    Worker startup parse complete
+2026-12-10 04:10:51.264 INFO    ::endgroup::
+2026-12-10 04:10:51.301 INFO    run_dbt.py gold abandon --run-id c80191e3-3a8e-5761-af2d-53cb7182da34 --confirm-writer-stopped
+2026-12-10 04:10:57.388 INFO    Done. Returned value was: {'action': 'gold_abandon', 'target_id': 'c80191e3-3a8e-5761-af2d-53cb7182da34', 'status': 'OK', 'result': {'run_id': 'c80191e3-3a8e-5761-af2d-53cb7182da34', 'layer': 'gold', 'step': 'abandon', 'table': None, 'status': 'OK', 'error': None, 'run_status': 'ABANDONED', 'next_action': 'Chạy lượt mới (tích lũy theo _source_scn, không cần Full).'}}
+2026-12-10 04:10:57.389 INFO    ::group::Post Execute
+2026-12-10 04:10:57.389 INFO    Pushing xcom
+2026-12-10 04:10:57.521 INFO    ::endgroup::

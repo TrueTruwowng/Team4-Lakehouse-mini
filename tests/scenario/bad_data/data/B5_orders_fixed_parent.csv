@@ -1,0 +1,3 @@
+order_id,customer_id,order_status,order_purchase_timestamp,order_approved_at,order_delivered_carrier_date,order_delivered_customer_date,order_estimated_delivery_date
+S3B-RPL-1,S3B-K1-ok,delivered,2026-12-07 00:00:00.000000,2026-12-07 01:00:00.000000,2026-12-08 00:00:00.000000,2026-12-09 00:00:00.000000,2026-12-17 00:00:00.000000
+S3B-RPL-2,S3B-K1-ok,approved,2026-12-09 00:00:00.000000,2026-12-08 00:00:00.000000,,,2026-12-20 00:00:00.000000

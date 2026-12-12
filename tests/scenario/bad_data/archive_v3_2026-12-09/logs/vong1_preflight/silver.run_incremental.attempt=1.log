@@ -1,0 +1,24 @@
+2026-12-09 12:52:17.386 INFO    ::group::Pre Execute
+2026-12-09 12:52:17.669 INFO    DAG bundles loaded: dags-folder
+2026-12-09 12:52:17.672 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 12:52:17.707 INFO    Worker startup parse complete
+2026-12-09 12:52:17.742 INFO    ::endgroup::
+2026-12-09 12:52:17.744 INFO    Launcher: run_silver.py status
+2026-12-09 12:52:18.578 INFO    Silver action: incremental 
+2026-12-09 12:52:18.579 INFO    Launcher: run_silver.py incremental
+2026-12-09 12:52:19.440 INFO    {"at": "2026-12-09T12:52:19.440108+00:00", "event": "INCREMENTAL_STARTED", "run_id": "35026726-77d0-453e-8552-b766d7f05905", "batch_id": "326338e2-63ea-4c5f-b604-74bbe3b0dd0d", "scn_from": "21235877", "source_scn": "21238123", "retry_of": null}
+2026-12-09 12:54:26.681 INFO    Silver input: product_category_name_translation, stored=71, live=71, deleted=0
+2026-12-09 12:54:30.384 INFO    Silver Full input: product_category_name_translation, rows=71, missing_translations=0
+2026-12-09 12:54:34.221 INFO    Silver input: customers, stored=308279, live=308279, deleted=0
+2026-12-09 12:55:04.914 ERROR   [ERROR]: Encountered an error:
+2026-12-09 12:55:04.914 INFO    Compilation Error in operation lakehouse-on-run-start-0 (./dbt_project.yml)
+2026-12-09 12:55:04.914 INFO      Silver Full: đầu vào vi phạm khóa/quy tắc bắt buộc/quan hệ: customers
+2026-12-09 12:55:04.914 INFO      > in macro validate_silver_full_inputs (macros/read_bronze_batch.sql)
+2026-12-09 12:55:04.914 INFO      > called by macro silver_build_preflight (macros/silver_models.sql)
+2026-12-09 12:55:04.914 INFO      > called by operation lakehouse-on-run-start-0 (./dbt_project.yml)
+2026-12-09 12:55:06.154 ERROR   {"at": "2026-12-09T12:55:06.154297+00:00", "event": "ERROR", "message": "dbt run không đạt."}
+2026-12-09 12:55:06.167 ERROR   Task failed with exception
+                               -> AirflowException: [ERROR_CODE=SILVER_LAUNCHER_FAILED] [CATEGORY=transform] dbt run không đạt.
+2026-12-09 12:55:06.191 INFO    ::group::Post Execute
+2026-12-09 12:55:06.214 WARNING Will retry: SILVER_LAUNCHER_FAILED (attempt 1)
+2026-12-09 12:55:06.214 INFO    ::endgroup::

@@ -1,0 +1,60 @@
+{"at": "2026-12-09T12:02:03.504689+00:00", "event": "INCREMENTAL_STARTED", "run_id": "c6bccb9e-1908-4fe7-9ad8-e071c808b53e", "batch_id": "358879eb-001d-4be9-968e-aeb40eedb9fc", "scn_from": "20215718", "source_scn": "20221949", "retry_of": "129c3ed7-a9b4-4447-8976-67a824a2d074"}
+Silver input: product_category_name_translation, stored=71, live=71, deleted=0
+Silver Full input: product_category_name_translation, rows=71, missing_translations=0
+Silver input: customers, stored=308277, live=308277, deleted=0
+Silver Full input: customers, rows=308277, missing_translations=0
+Silver input: sellers, stored=3151, live=3151, deleted=0
+Silver Full input: sellers, rows=3151, missing_translations=0
+Silver input: products, stored=33259, live=33259, deleted=0
+Silver Full input: products, rows=33259, missing_translations=13
+Silver Full products: category_null=610, zero_measurement_rows=3
+Silver Full warning: products giữ nguyên các dòng thiếu bản dịch hoặc số đo bằng 0.
+Silver input: orders, stored=308277, live=308277, deleted=0
+Silver Full input: orders, rows=308277, missing_translations=0
+Silver Full quality: orders, {"approved_null":9555,"carrier_null":49329,"delivered_null":69194,"time_order_warnings":166}
+Silver input: order_items, stored=406537, live=406537, deleted=0
+Silver Full input: order_items, rows=406537, missing_translations=0
+Silver Full quality: order_items, {"zero_price":0,"zero_freight":393}
+Silver input: order_payments, stored=329361, live=329361, deleted=0
+Silver Full input: order_payments, rows=329361, missing_translations=0
+Silver Full quality: order_payments, {"not_defined_warning":3,"zero_installments":2,"zero_payment_value":9}
+Silver input: order_reviews, stored=213452, live=213452, deleted=0
+Silver Full input: order_reviews, rows=213452, missing_translations=0
+Silver Full quality: order_reviews, {"title_null":190327,"message_null":159721,"answer_null":11119,"answer_before_creation_warning":0,"repeated_review_id_rows":814}
+1 of 1 START hook: lakehouse.on-run-start.0 .................................... [RUN]
+1 of 1 OK hook: lakehouse.on-run-start.0 ....................................... [OK in 92.46s]
+1 of 12 START sql table model silver.customers ................................. [RUN]
+1 of 12 OK created sql table model silver.customers ............................ [OK in 30.95s]
+2 of 12 START sql incremental model silver.order_items_base .................... [RUN]
+2 of 12 OK created sql incremental model silver.order_items_base ............... [OK in 22.80s]
+3 of 12 START sql incremental model silver.order_payments_base ................. [RUN]
+3 of 12 OK created sql incremental model silver.order_payments_base ............ [OK in 21.98s]
+4 of 12 START sql incremental model silver.order_reviews_base .................. [RUN]
+4 of 12 OK created sql incremental model silver.order_reviews_base ............. [OK in 22.22s]
+5 of 12 START sql incremental model silver.orders_base ......................... [RUN]
+5 of 12 OK created sql incremental model silver.orders_base .................... [OK in 22.20s]
+6 of 12 START sql table model silver.product_category_name_translation ......... [RUN]
+6 of 12 OK created sql table model silver.product_category_name_translation .... [OK in 21.48s]
+7 of 12 START sql table model silver.products .................................. [RUN]
+7 of 12 OK created sql table model silver.products ............................. [OK in 22.24s]
+8 of 12 START sql table model silver.sellers ................................... [RUN]
+8 of 12 OK created sql table model silver.sellers .............................. [OK in 21.55s]
+9 of 12 START sql view model silver.order_items ................................ [RUN]
+9 of 12 OK created sql view model silver.order_items ........................... [OK in 21.07s]
+10 of 12 START sql view model silver.order_payments ............................ [RUN]
+10 of 12 OK created sql view model silver.order_payments ....................... [OK in 20.94s]
+11 of 12 START sql view model silver.order_reviews ............................. [RUN]
+11 of 12 OK created sql view model silver.order_reviews ........................ [OK in 20.88s]
+12 of 12 START sql view model silver.orders .................................... [RUN]
+12 of 12 OK created sql view model silver.orders ............................... [OK in 20.93s]
+Completed successfully
+Done. PASS=13 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=13
+1 of 1 START hook: lakehouse.on-run-start.0 .................................... [RUN]
+1 of 1 OK hook: lakehouse.on-run-start.0 ....................................... [OK in 0.14s]
+1 of 2 START test assert_silver_base_contract .................................. [RUN]
+1 of 2 PASS assert_silver_base_contract ........................................ [PASS in 43.52s]
+2 of 2 START test assert_silver_full_contract .................................. [RUN]
+2 of 2 PASS assert_silver_full_contract ........................................ [PASS in 82.33s]
+Completed successfully
+Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=3
+{"at": "2026-12-09T12:15:52.222723+00:00", "event": "INCREMENTAL_SUCCEEDED", "run_id": "c6bccb9e-1908-4fe7-9ad8-e071c808b53e", "batch_id": "358879eb-001d-4be9-968e-aeb40eedb9fc", "source_scn": "20221949"}

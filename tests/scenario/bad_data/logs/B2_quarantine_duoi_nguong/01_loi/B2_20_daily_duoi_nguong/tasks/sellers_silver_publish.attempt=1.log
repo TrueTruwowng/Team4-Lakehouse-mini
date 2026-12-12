@@ -1,0 +1,16 @@
+2026-12-10 07:23:32.391 INFO    ::group::Pre Execute
+2026-12-10 07:23:32.740 INFO    DAG bundles loaded: dags-folder
+2026-12-10 07:23:32.742 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 07:23:32.804 INFO    Worker startup parse complete
+2026-12-10 07:23:32.859 INFO    ::endgroup::
+2026-12-10 07:23:32.899 INFO    run_dbt.py silver publish --run-id c429f25b-122a-5fdd-9481-06cee4871427 --table sellers
+2026-12-10 07:23:37.485 INFO    Publish silver sellers: main 5286023073614120515 -> 831404646689092918 (fast_forward)
+2026-12-10 07:23:37.486 INFO    Silver publish sellers [OK] run_id=c429f25b-122a-5fdd-9481-06cee4871427
+Bảng     Trước    Sau  Chênh lệch  Thêm mới  Cập nhật  Đầu vào  Chấp nhận  Cách ly
+-------  -----  -----  ----------  --------  --------  -------  ---------  -------
+sellers  3.151  3.151           0         0         0        1          0        1
+TỔNG     3.151  3.151           0         0         0        1          0        1
+2026-12-10 07:23:37.486 INFO    Done. Returned value was: {'run_id': 'c429f25b-122a-5fdd-9481-06cee4871427', 'layer': 'silver', 'step': 'publish', 'table': 'sellers', 'status': 'OK', 'error': None, 'snapshot_id': '831404646689092918', 'previous_snapshot': '5286023073614120515', 'resolved_quarantine_rows': 0, 'changes': [{'table': 'sellers', 'before': 3151, 'after': 3151, 'net': 0, 'input': 1, 'accepted': 0, 'rejected': 1, 'threshold_rows': 1000, 'inserted': 0, 'updated': 0}]}
+2026-12-10 07:23:37.486 INFO    ::group::Post Execute
+2026-12-10 07:23:37.487 INFO    Pushing xcom
+2026-12-10 07:23:37.547 INFO    ::endgroup::

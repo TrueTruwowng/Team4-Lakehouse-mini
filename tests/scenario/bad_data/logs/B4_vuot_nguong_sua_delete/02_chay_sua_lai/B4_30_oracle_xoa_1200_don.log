@@ -1,0 +1,31 @@
+# ora tests/scenario/bad_data/sql/36_b4_delete_oracle.sql — bắt đầu 2026-12-10 22:06:15
+
+Session altered.
+
+
+
+
+
+1 row selected.
+
+
+1200 rows deleted.
+
+
+Commit complete.
+
+
+
+
+
+1 row selected.
+
+
+INFO
+--------------------------------------------------------------------------------
+B4-delete: còn lại 1 đơn S3B-D* ở Oracle. SCN trước=  24467813 sau=  24467816
+
+1 row selected.
+
+
+# kết thúc 2026-12-10 22:06:17

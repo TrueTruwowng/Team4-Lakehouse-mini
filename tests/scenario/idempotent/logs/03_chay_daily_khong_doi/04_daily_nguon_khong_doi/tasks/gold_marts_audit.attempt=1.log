@@ -1,0 +1,10 @@
+2026-12-10 06:21:44.727 INFO    ::group::Pre Execute
+2026-12-10 06:21:44.878 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:21:44.880 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:21:44.922 INFO    Worker startup parse complete
+2026-12-10 06:21:44.966 INFO    ::endgroup::
+2026-12-10 06:21:44.989 INFO    Gold audit marts: gold_begin trả NO_CHANGES (snapshot Silver không đổi) -> bỏ qua, không gọi runner.
+2026-12-10 06:21:44.989 INFO    Done. Returned value was: {'status': 'NO_CHANGES', 'layer': 'gold', 'step': 'audit', 'skipped_runner': True, 'run_id': 'd9904c0b-2982-59ce-b6e9-320884e3c36d', 'table': 'marts'}
+2026-12-10 06:21:44.989 INFO    ::group::Post Execute
+2026-12-10 06:21:44.990 INFO    Pushing xcom
+2026-12-10 06:21:45.030 INFO    ::endgroup::

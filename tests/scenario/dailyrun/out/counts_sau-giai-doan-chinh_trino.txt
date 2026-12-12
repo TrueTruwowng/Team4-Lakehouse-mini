@@ -1,0 +1,28 @@
+ layer  |                tbl                |   n    
+--------+-----------------------------------+--------
+ bronze | customers                         | 308277 
+ bronze | order_items                       | 406537 
+ bronze | order_payments                    | 329361 
+ bronze | order_reviews                     | 213452 
+ bronze | orders                            | 308277 
+ bronze | product_category_name_translation |     71 
+ bronze | products                          |  33259 
+ bronze | sellers                           |   3151 
+ gold   | dim_category                      |     74 
+ gold   | dim_customer                      | 308277 
+ gold   | dim_date                          |   3772 
+ gold   | dim_product                       |  33259 
+ gold   | dim_seller                        |   3151 
+ gold   | fct_order_items                   | 406537 
+ gold   | fct_order_payments                | 329361 
+ gold   | fct_order_reviews                 | 213452 
+ gold   | fct_orders                        | 308277 
+ silver | customers                         | 308277 
+ silver | order_items                       | 406537 
+ silver | order_payments                    | 329361 
+ silver | order_reviews                     | 213452 
+ silver | orders                            | 308277 
+ silver | product_category_name_translation |     71 
+ silver | products                          |  33259 
+ silver | sellers                           |   3151 
+(25 rows)

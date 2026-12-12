@@ -1,0 +1,81 @@
+# 2026-12-09 21:19:34 SEAST retry run INCREMENTAL b9be79d8 (batch nhiem 326338e2) voi quarantine v1; SILVER_QUARANTINE_MAX_PERMILLE=10 (chi cho thu nghiem)
+{"at": "2026-12-09T14:19:36.579543+00:00", "event": "INCREMENTAL_STARTED", "run_id": "37ac062b-0a83-4123-abf2-a09bafb4d08b", "batch_id": "326338e2-63ea-4c5f-b604-74bbe3b0dd0d", "scn_from": "21235877", "source_scn": "21238123", "retry_of": "b9be79d8-8ef9-4cf0-a217-31e13940e428"}
+Silver Full quarantine: customers rule=city_blank rows=1 (khóa mẫu: S3-K3-cityblank)
+Silver Full quarantine: customers rule=state_invalid rows=1 (khóa mẫu: S3-K4-stateS1)
+Silver Full quarantine: orders rule=purchase_out_of_range rows=2 (khóa mẫu: S3-O2-old,S3-O1-future)
+Silver Full quarantine: batch 326338e2-63ea-4c5f-b604-74bbe3b0dd0d có 3 nhóm (bảng, quy tắc), tổng 4 lượt khóa bị cách ly.
+Silver input: product_category_name_translation, stored=71, live=71, deleted=0
+Silver Full input: product_category_name_translation, rows=71, missing_translations=0
+Silver input: customers, stored=308279, live=308279, deleted=0
+Silver Full input: customers, rows=308277, missing_translations=0
+Silver input: sellers, stored=3151, live=3151, deleted=0
+Silver Full input: sellers, rows=3151, missing_translations=0
+Silver input: products, stored=33259, live=33259, deleted=0
+Silver Full input: products, rows=33259, missing_translations=13
+Silver Full products: category_null=610, zero_measurement_rows=3
+Silver Full warning: products giữ nguyên các dòng thiếu bản dịch hoặc số đo bằng 0.
+Silver input: orders, stored=308279, live=308279, deleted=0
+Silver Full input: orders, rows=308277, missing_translations=0
+Silver Full quality: orders, {"approved_null":9555,"carrier_null":49329,"delivered_null":69194,"time_order_warnings":166}
+Silver input: order_items, stored=406537, live=406537, deleted=0
+Silver Full input: order_items, rows=406537, missing_translations=0
+Silver Full quality: order_items, {"zero_price":0,"zero_freight":393}
+Silver input: order_payments, stored=329361, live=329361, deleted=0
+Silver Full input: order_payments, rows=329361, missing_translations=0
+Silver Full quality: order_payments, {"not_defined_warning":3,"zero_installments":2,"zero_payment_value":9}
+Silver input: order_reviews, stored=213452, live=213452, deleted=0
+Silver Full input: order_reviews, rows=213452, missing_translations=0
+Silver Full quality: order_reviews, {"title_null":190327,"message_null":159721,"answer_null":11119,"answer_before_creation_warning":0,"repeated_review_id_rows":814}
+1 of 1 START hook: lakehouse.on-run-start.0 .................................... [RUN]
+1 of 1 OK hook: lakehouse.on-run-start.0 ....................................... [OK in 62.91s]
+1 of 12 START sql table model silver.customers ................................. [RUN]
+1 of 12 OK created sql table model silver.customers ............................ [OK in 24.57s]
+2 of 12 START sql incremental model silver.order_items_base .................... [RUN]
+2 of 12 OK created sql incremental model silver.order_items_base ............... [OK in 22.31s]
+3 of 12 START sql incremental model silver.order_payments_base ................. [RUN]
+3 of 12 OK created sql incremental model silver.order_payments_base ............ [OK in 21.96s]
+4 of 12 START sql incremental model silver.order_reviews_base .................. [RUN]
+4 of 12 OK created sql incremental model silver.order_reviews_base ............. [OK in 21.55s]
+5 of 12 START sql incremental model silver.orders_base ......................... [RUN]
+5 of 12 OK created sql incremental model silver.orders_base .................... [OK in 22.12s]
+6 of 12 START sql table model silver.product_category_name_translation ......... [RUN]
+6 of 12 OK created sql table model silver.product_category_name_translation .... [OK in 21.52s]
+7 of 12 START sql table model silver.products .................................. [RUN]
+7 of 12 OK created sql table model silver.products ............................. [OK in 22.63s]
+8 of 12 START sql table model silver.sellers ................................... [RUN]
+8 of 12 OK created sql table model silver.sellers .............................. [OK in 21.32s]
+9 of 12 START sql view model silver.order_items ................................ [RUN]
+9 of 12 OK created sql view model silver.order_items ........................... [OK in 21.37s]
+10 of 12 START sql view model silver.order_payments ............................ [RUN]
+10 of 12 OK created sql view model silver.order_payments ....................... [OK in 20.83s]
+11 of 12 START sql view model silver.order_reviews ............................. [RUN]
+11 of 12 OK created sql view model silver.order_reviews ........................ [OK in 20.87s]
+12 of 12 START sql view model silver.orders .................................... [RUN]
+12 of 12 OK created sql view model silver.orders ............................... [OK in 20.87s]
+Completed successfully
+Done. PASS=13 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=13
+1 of 1 START hook: lakehouse.on-run-start.0 .................................... [RUN]
+1 of 1 OK hook: lakehouse.on-run-start.0 ....................................... [OK in 0.20s]
+1 of 2 START test assert_silver_base_contract .................................. [RUN]
+1 of 2 PASS assert_silver_base_contract ........................................ [PASS in 42.05s]
+2 of 2 START test assert_silver_full_contract .................................. [RUN]
+2 of 2 PASS assert_silver_full_contract ........................................ [PASS in 84.18s]
+Completed successfully
+Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=3
+{"at": "2026-12-09T14:32:42.535392+00:00", "event": "INCREMENTAL_SUCCEEDED", "run_id": "37ac062b-0a83-4123-abf2-a09bafb4d08b", "batch_id": "326338e2-63ea-4c5f-b604-74bbe3b0dd0d", "source_scn": "21238123"}
+{
+  "status": "SUCCEEDED",
+  "run_id": "37ac062b-0a83-4123-abf2-a09bafb4d08b",
+  "bronze_batch_id": "326338e2-63ea-4c5f-b604-74bbe3b0dd0d",
+  "checkpoint": {
+    "source_profile": "olist",
+    "baseline_batch_id": "a827ab61-362d-4ee5-887b-6c2fbd8ff210",
+    "last_batch_id": "326338e2-63ea-4c5f-b604-74bbe3b0dd0d",
+    "current_scn": "21238123",
+    "last_run_id": "37ac062b-0a83-4123-abf2-a09bafb4d08b",
+    "rule_version": "olist-silver-v2",
+    "created_at": "2026-11-30 08:44:59.496883+00",
+    "updated_at": "2026-12-09 14:32:42.516931+00"
+  }
+}
+# xong 2026-12-09 21:32:43 SEAST exit=0

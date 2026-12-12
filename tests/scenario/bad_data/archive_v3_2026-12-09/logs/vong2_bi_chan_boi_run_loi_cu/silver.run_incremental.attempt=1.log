@@ -1,0 +1,14 @@
+2026-12-09 13:07:13.903 INFO    ::group::Pre Execute
+2026-12-09 13:07:14.264 INFO    DAG bundles loaded: dags-folder
+2026-12-09 13:07:14.268 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 13:07:14.361 INFO    Worker startup parse complete
+2026-12-09 13:07:14.409 INFO    ::endgroup::
+2026-12-09 13:07:14.410 INFO    Launcher: run_silver.py status
+2026-12-09 13:07:16.164 INFO    Silver action: retry 35026726-77d0-453e-8552-b766d7f05905
+2026-12-09 13:07:16.165 INFO    Launcher: run_silver.py retry --run-id 35026726-77d0-453e-8552-b766d7f05905
+2026-12-09 13:07:18.001 ERROR   {"at": "2026-12-09T13:07:18.001000+00:00", "event": "ERROR", "message": "Kết quả writer cũ chưa rõ. Xác minh worker/Spark SQL đã dừng rồi retry với --confirm-writer-stopped; không chỉ dựa vào mất container."}
+2026-12-09 13:07:18.053 ERROR   Task failed with exception
+                               -> AirflowFailException: [ERROR_CODE=SILVER_NEEDS_OPERATOR] [CATEGORY=ops] Kết quả writer cũ chưa rõ. Xác minh worker/Spark SQL đã dừng rồi retry với --confirm-writer-stopped; không chỉ dựa vào mất container.
+2026-12-09 13:07:18.069 INFO    ::group::Post Execute
+2026-12-09 13:07:38.163 INFO    Run failure log: ghi silver/SILVER_NEEDS_OPERATOR vào iceberg.ops.run_failures
+2026-12-09 13:07:38.164 INFO    ::endgroup::

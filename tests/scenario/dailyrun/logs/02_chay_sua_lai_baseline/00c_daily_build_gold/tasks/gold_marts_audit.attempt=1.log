@@ -1,0 +1,15 @@
+2026-12-10 04:23:00.395 INFO    ::group::Pre Execute
+2026-12-10 04:23:00.653 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:23:00.656 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:23:00.754 INFO    Worker startup parse complete
+2026-12-10 04:23:00.834 INFO    ::endgroup::
+2026-12-10 04:23:00.859 INFO    run_dbt.py gold audit --run-id 2634d9f1-eb15-5940-90b3-456ecedd1a16 --tier marts
+2026-12-10 04:23:28.573 INFO    Completed successfully
+2026-12-10 04:23:28.574 INFO    Done. PASS=111 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=111
+2026-12-10 04:24:06.311 INFO    Completed successfully
+2026-12-10 04:24:06.311 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 04:24:11.845 INFO    Audit gold marts [OK]: số dòng ứng viên {'mart_orders_monthly': 26, 'mart_orders_by_state': 610, 'mart_order_status': 109, 'mart_product_sales': 74, 'mart_category_share_monthly': 1399, 'mart_seller_sales': 3000, 'mart_customer_value': 94475, 'mart_delivery_performance': 610, 'mart_delivery_stages': 2, 'mart_delivery_review': 5, 'mart_payment_summary': 98}
+2026-12-10 04:24:11.916 INFO    Done. Returned value was: {'run_id': '2634d9f1-eb15-5940-90b3-456ecedd1a16', 'layer': 'gold', 'step': 'audit', 'table': 'marts', 'status': 'OK', 'error': None, 'checks': {'row_counts': {'mart_orders_monthly': 26, 'mart_orders_by_state': 610, 'mart_order_status': 109, 'mart_product_sales': 74, 'mart_category_share_monthly': 1399, 'mart_seller_sales': 3000, 'mart_customer_value': 94475, 'mart_delivery_performance': 610, 'mart_delivery_stages': 2, 'mart_delivery_review': 5, 'mart_payment_summary': 98}, 'dbt_invocations': ['5841bd9e-c97c-4243-a925-de991acd16bd', 'f799d407-8432-4e97-9981-3894fb901dd5'], 'tests_total': 112, 'tests_passed': 112}}
+2026-12-10 04:24:11.916 INFO    ::group::Post Execute
+2026-12-10 04:24:11.916 INFO    Pushing xcom
+2026-12-10 04:24:11.973 INFO    ::endgroup::

@@ -1,0 +1,6 @@
+# bootstrap control bắt đầu 2026-12-10 10:35:05 +0700
+Đã chuẩn bị lakehouse_control, sổ batch/run, watermark, quyền ứng dụng và role đọc.
+{"at": "2026-12-10T03:35:21.182469+00:00", "job": "olist_oracle_bronze", "event": "source_initialized", "source_instance_id": "6129310790850234e063070018ac28a2", "source_pdb": "FREEPDB1", "source_schema": "OLIST"}
+Runtime log (local, không commit): <repo>\tools\spark\logs\ingest\20261210T033507Z_968cdd56.log
+exit=0
+# kết thúc 2026-12-10 10:35:22 +0700

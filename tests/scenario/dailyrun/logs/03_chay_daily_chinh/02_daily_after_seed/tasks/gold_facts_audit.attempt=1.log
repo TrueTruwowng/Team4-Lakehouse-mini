@@ -1,0 +1,71 @@
+2026-12-10 04:44:48.627 INFO    ::group::Pre Execute
+2026-12-10 04:44:48.816 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:44:48.819 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:44:48.878 INFO    Worker startup parse complete
+2026-12-10 04:44:48.976 INFO    ::endgroup::
+2026-12-10 04:44:49.005 INFO    run_dbt.py gold audit --run-id fc4bae3b-f06f-5430-aebf-45b2dbd4095f --tier facts
+2026-12-10 04:45:16.018 INFO    Completed successfully
+2026-12-10 04:45:16.018 INFO    Done. PASS=54 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=54
+2026-12-10 04:45:35.678 INFO    Completed successfully
+2026-12-10 04:45:35.679 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 04:45:38.395 INFO    Audit gold facts [OK]: số dòng ứng viên {'fct_order_items': 140351, 'fct_order_payments': 124165, 'fct_order_reviews': 103273, 'fct_orders': 118277}
+2026-12-10 04:45:38.395 INFO    Test đạt [gold facts] (55):
+  PASS accepted_values_fct_orders_delivery_delay_bucket__on_time__late_1_3d__late_4_7d__late_8_14d__late_over_14d__not_delivered_or_unknown
+  PASS assert_gold_core_contract — tổng hợp theo đơn (số item/payment/review, tổng tiền) khớp Silver (order_aggregate_payload)
+  PASS not_null_fct_order_items_freight_value
+  PASS not_null_fct_order_items_item_value
+  PASS not_null_fct_order_items_order_id
+  PASS not_null_fct_order_items_order_item_id
+  PASS not_null_fct_order_items_order_item_key
+  PASS not_null_fct_order_items_order_purchase_date_key
+  PASS not_null_fct_order_items_product_id
+  PASS not_null_fct_order_items_seller_id
+  PASS not_null_fct_order_payments_order_id
+  PASS not_null_fct_order_payments_payment_installments
+  PASS not_null_fct_order_payments_payment_key
+  PASS not_null_fct_order_payments_payment_sequential
+  PASS not_null_fct_order_payments_payment_type_key
+  PASS not_null_fct_order_payments_payment_value
+  PASS not_null_fct_order_reviews_has_comment
+  PASS not_null_fct_order_reviews_order_id
+  PASS not_null_fct_order_reviews_review_answer_date_key
+  PASS not_null_fct_order_reviews_review_creation_date_key
+  PASS not_null_fct_order_reviews_review_id
+  PASS not_null_fct_order_reviews_review_key
+  PASS not_null_fct_order_reviews_review_score
+  PASS not_null_fct_orders_customer_id
+  PASS not_null_fct_orders_customer_state
+  PASS not_null_fct_orders_customer_unique_id
+  PASS not_null_fct_orders_delivery_delay_bucket
+  PASS not_null_fct_orders_estimated_delivery_date_key
+  PASS not_null_fct_orders_freight_value
+  PASS not_null_fct_orders_has_delivery_dates
+  PASS not_null_fct_orders_is_cancelled
+  PASS not_null_fct_orders_is_delivered
+  PASS not_null_fct_orders_is_delivered_on_time
+  PASS not_null_fct_orders_is_unavailable
+  PASS not_null_fct_orders_item_value
+  PASS not_null_fct_orders_order_estimated_delivery_date
+  PASS not_null_fct_orders_order_id
+  PASS not_null_fct_orders_order_item_count
+  PASS not_null_fct_orders_order_purchase_date_key
+  PASS not_null_fct_orders_order_purchase_month
+  PASS not_null_fct_orders_order_purchase_quarter
+  PASS not_null_fct_orders_order_purchase_timestamp
+  PASS not_null_fct_orders_order_status
+  PASS not_null_fct_orders_order_value
+  PASS not_null_fct_orders_payment_count
+  PASS not_null_fct_orders_payment_value
+  PASS not_null_fct_orders_review_count
+  PASS not_null_fct_orders_status_key
+  PASS relationships_fct_order_items_order_id__order_id__ref_fct_orders_
+  PASS relationships_fct_order_payments_order_id__order_id__ref_fct_orders_
+  PASS relationships_fct_order_reviews_order_id__order_id__ref_fct_orders_
+  PASS unique_fct_order_items_order_item_key
+  PASS unique_fct_order_payments_payment_key
+  PASS unique_fct_order_reviews_review_key
+  PASS unique_fct_orders_order_id
+2026-12-10 04:45:38.395 INFO    Done. Returned value was: {'run_id': 'fc4bae3b-f06f-5430-aebf-45b2dbd4095f', 'layer': 'gold', 'step': 'audit', 'table': 'facts', 'status': 'OK', 'error': None, 'checks': {'row_counts': {'fct_order_items': 140351, 'fct_order_payments': 124165, 'fct_order_reviews': 103273, 'fct_orders': 118277}, 'dbt_invocations': ['687f95f0-d429-4abe-951a-ff3f0a483d2e', '04fa0024-2dfb-4f32-95a5-233f1fcd55ac'], 'tests_total': 55, 'tests_passed': 55}, 'tests_passed': ['test.lakehouse.accepted_values_fct_orders_delivery_delay_bucket__on_time__late_1_3d__late_4_7d__late_8_14d__late_over_14d__not_delivered_or_unknown.39095b6905', 'test.lakehouse.assert_gold_core_contract', 'test.lakehouse.not_null_fct_order_items_freight_value.e7c91a228b', 'test.lakehouse.not_null_fct_order_items_item_value.bb7bc77879', 'test.lakehouse.not_null_fct_order_items_order_id.e887a2de02', 'test.lakehouse.not_null_fct_order_items_order_item_id.dbaab21f55', 'test.lakehouse.not_null_fct_order_items_order_item_key.47516a6371', 'test.lakehouse.not_null_fct_order_items_order_purchase_date_key.1b9ff6f4b4', 'test.lakehouse.not_null_fct_order_items_product_id.6fbedef7dc', 'test.lakehouse.not_null_fct_order_items_seller_id.a52070d28f', 'test.lakehouse.not_null_fct_order_payments_order_id.29d92a8406', 'test.lakehouse.not_null_fct_order_payments_payment_installments.62c43d8c2f', 'test.lakehouse.not_null_fct_order_payments_payment_key.d5e0694443', 'test.lakehouse.not_null_fct_order_payments_payment_sequential.0ba57d56ca', 'test.lakehouse.not_null_fct_order_payments_payment_type_key.be92ea8971', 'test.lakehouse.not_null_fct_order_payments_payment_value.d76781c809', 'test.lakehouse.not_null_fct_order_reviews_has_comment.002f007d56', 'test.lakehouse.not_null_fct_order_reviews_order_id.fbfbc6d1dc', 'test.lakehouse.not_null_fct_order_reviews_review_answer_date_key.2984139d7b', 'test.lakehouse.not_null_fct_order_reviews_review_creation_date_key.b3c40a607a', 'test.lakehouse.not_null_fct_order_reviews_review_id.0acc56d150', 'test.lakehouse.not_null_fct_order_reviews_review_key.6e866e722a', 'test.lakehouse.not_null_fct_order_reviews_review_score.902b8d3bc5', 'test.lakehouse.not_null_fct_orders_customer_id.16fe324f7b', 'test.lakehouse.not_null_fct_orders_customer_state.fb01da5051', 'test.lakehouse.not_null_fct_orders_customer_unique_id.7193037620', 'test.lakehouse.not_null_fct_orders_delivery_delay_bucket.4a45bc6429', 'test.lakehouse.not_null_fct_orders_estimated_delivery_date_key.3c00c68b29', 'test.lakehouse.not_null_fct_orders_freight_value.8065a9c5c1', 'test.lakehouse.not_null_fct_orders_has_delivery_dates.3e7b28e75f', 'test.lakehouse.not_null_fct_orders_is_cancelled.a247e74efa', 'test.lakehouse.not_null_fct_orders_is_delivered.6c24198ecb', 'test.lakehouse.not_null_fct_orders_is_delivered_on_time.88427a7596', 'test.lakehouse.not_null_fct_orders_is_unavailable.b00f6a85e3', 'test.lakehouse.not_null_fct_orders_item_value.014097e110', 'test.lakehouse.not_null_fct_orders_order_estimated_delivery_date.c73191f925', 'test.lakehouse.not_null_fct_orders_order_id.4e687af8d0', 'test.lakehouse.not_null_fct_orders_order_item_count.194633c6ba', 'test.lakehouse.not_null_fct_orders_order_purchase_date_key.9469b533eb', 'test.lakehouse.not_null_fct_orders_order_purchase_month.2051284123', 'test.lakehouse.not_null_fct_orders_order_purchase_quarter.cde9279c72', 'test.lakehouse.not_null_fct_orders_order_purchase_timestamp.32d66bb8ef', 'test.lakehouse.not_null_fct_orders_order_status.b83f07f66b', 'test.lakehouse.not_null_fct_orders_order_value.eebcc52971', 'test.lakehouse.not_null_fct_orders_payment_count.aec66ad68c', 'test.lakehouse.not_null_fct_orders_payment_value.92aeb94b3c', 'test.lakehouse.not_null_fct_orders_review_count.ceb233b2ed', 'test.lakehouse.not_null_fct_orders_status_key.9ba3e0a57b', 'test.lakehouse.relationships_fct_order_items_order_id__order_id__ref_fct_orders_.f1e7dbc0ec', 'test.lakehouse.relationships_fct_order_payments_order_id__order_id__ref_fct_orders_.bfcbb4bad2', 'test.lakehouse.relationships_fct_order_reviews_order_id__order_id__ref_fct_orders_.6cd2c10865', 'test.lakehouse.unique_fct_order_items_order_item_key.4d6426a255', 'test.lakehouse.unique_fct_order_payments_payment_key.794eae7ac6', 'test.lakehouse.unique_fct_order_reviews_review_key.fb2d3b6355', 'test.lakehouse.unique_fct_orders_order_id.523ddb6ce5']}
+2026-12-10 04:45:38.395 INFO    ::group::Post Execute
+2026-12-10 04:45:38.396 INFO    Pushing xcom
+2026-12-10 04:45:38.526 INFO    ::endgroup::

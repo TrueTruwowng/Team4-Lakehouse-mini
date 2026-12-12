@@ -1,0 +1,48 @@
+2026-12-10 08:20:31.058 INFO    ::group::Pre Execute
+2026-12-10 08:20:31.242 INFO    DAG bundles loaded: dags-folder
+2026-12-10 08:20:31.246 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 08:20:31.300 INFO    Worker startup parse complete
+2026-12-10 08:20:31.346 INFO    ::endgroup::
+2026-12-10 08:20:31.384 INFO    run_dbt.py silver audit --run-id 21b7d636-c559-53cd-be43-5fe5c2b6c5ce --table orders
+2026-12-10 08:20:34.966 INFO    Running with dbt=1.12.7
+2026-12-10 08:20:40.677 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 08:20:41.694 INFO    1 of 9 START test not_null_orders__batch_id .................................... [RUN]
+2026-12-10 08:20:41.846 INFO    1 of 9 PASS not_null_orders__batch_id .......................................... [PASS in 0.15s]
+2026-12-10 08:20:41.851 INFO    2 of 9 START test not_null_orders__ingested_at ................................. [RUN]
+2026-12-10 08:20:41.973 INFO    2 of 9 PASS not_null_orders__ingested_at ....................................... [PASS in 0.12s]
+2026-12-10 08:20:41.975 INFO    3 of 9 START test not_null_orders__source_scn .................................. [RUN]
+2026-12-10 08:20:42.101 INFO    3 of 9 PASS not_null_orders__source_scn ........................................ [PASS in 0.12s]
+2026-12-10 08:20:42.103 INFO    4 of 9 START test not_null_orders_customer_id .................................. [RUN]
+2026-12-10 08:20:42.302 INFO    4 of 9 PASS not_null_orders_customer_id ........................................ [PASS in 0.20s]
+2026-12-10 08:20:42.304 INFO    5 of 9 START test not_null_orders_order_estimated_delivery_date ................ [RUN]
+2026-12-10 08:20:42.432 INFO    5 of 9 PASS not_null_orders_order_estimated_delivery_date ...................... [PASS in 0.13s]
+2026-12-10 08:20:42.434 INFO    6 of 9 START test not_null_orders_order_id ..................................... [RUN]
+2026-12-10 08:20:42.527 INFO    6 of 9 PASS not_null_orders_order_id ........................................... [PASS in 0.09s]
+2026-12-10 08:20:42.531 INFO    7 of 9 START test not_null_orders_order_purchase_timestamp ..................... [RUN]
+2026-12-10 08:20:42.644 INFO    7 of 9 PASS not_null_orders_order_purchase_timestamp ........................... [PASS in 0.11s]
+2026-12-10 08:20:42.650 INFO    8 of 9 START test not_null_orders_order_status ................................. [RUN]
+2026-12-10 08:20:42.803 INFO    8 of 9 PASS not_null_orders_order_status ....................................... [PASS in 0.16s]
+2026-12-10 08:20:42.805 INFO    9 of 9 START test unique_orders_order_id ....................................... [RUN]
+2026-12-10 08:20:44.270 INFO    9 of 9 PASS unique_orders_order_id ............................................. [PASS in 1.46s]
+2026-12-10 08:20:44.486 INFO    Completed successfully
+2026-12-10 08:20:44.487 INFO    Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9
+2026-12-10 08:20:47.976 INFO    Running with dbt=1.12.7
+2026-12-10 08:20:54.101 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 08:20:55.168 INFO    1 of 2 START test assert_silver_full_contract .................................. [RUN]
+2026-12-10 08:21:15.292 INFO    1 of 2 PASS assert_silver_full_contract ........................................ [PASS in 20.12s]
+2026-12-10 08:21:15.295 INFO    2 of 2 START test assert_silver_quarantine_contract ............................ [RUN]
+2026-12-10 08:21:20.978 INFO    2 of 2 FAIL 1 assert_silver_quarantine_contract ................................ [FAIL 1 in 5.68s]
+2026-12-10 08:21:21.405 ERROR   Completed with 1 error, 0 partial successes, and 0 warnings:
+2026-12-10 08:21:21.412 ERROR   [ERROR]: in test assert_silver_quarantine_contract (tests/silver/assert_silver_quarantine_contract.sql)
+2026-12-10 08:21:21.412 INFO      Got 1 result, configured to fail if != 0
+2026-12-10 08:21:21.412 ERROR   Done. PASS=1 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+2026-12-10 08:21:37.258 INFO    AUDIT_FAILURE {"contract": "assert_silver_full_contract", "checks": []}
+2026-12-10 08:21:41.445 INFO    AUDIT_FAILURE {"contract": "assert_silver_quarantine_contract", "checks": [["orders_conservation_or_threshold", 1]]}
+2026-12-10 08:21:41.452 INFO    de_worker.py:1003:<module>
+2026-12-10 08:21:41.453 INFO    de_worker.py:578:main
+2026-12-10 08:21:41.453 INFO    de_worker.py:298:dbt
+2026-12-10 08:21:55.555 ERROR   Task failed with exception
+                               -> AirflowFailException: [ERROR_CODE=SILVER_THRESHOLD] [CATEGORY=data_quality] dbt test failed: 2 of 2 FAIL 1 assert_silver_quarantine_contract ................................ [FAIL 1 in 5.68s]; [ERROR]: in test assert_silver_quarantine_contract (tests/silver/assert_silver_quarantine_contract.sql);   Got 1 result, configured to fail if != 0
+2026-12-10 08:21:55.571 INFO    ::group::Post Execute
+2026-12-10 08:22:04.072 INFO    Run failure log: ghi FAILED (silver/SILVER_THRESHOLD, run_id=21b7d636-c559-53cd-be43-5fe5c2b6c5ce)
+2026-12-10 08:22:19.132 INFO    ::endgroup::

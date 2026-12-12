@@ -1,0 +1,30 @@
+# CI MẪU — chỉ kiểm tra cấu hình, chưa có lint/test code (chưa có code).
+# Repo phải nằm trên GitHub mới chạy; nếu dùng GitLab công ty thì chuyển sang .gitlab-ci.yml cùng các bước.
+name: ci
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+jobs:
+  config-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tạo .env tạm từ mẫu
+        run: cp .env.example .env
+
+      - name: Cú pháp docker compose (mọi profile)
+        run: docker compose --profile oracle --profile resources --profile tools config --quiet
+
+      - name: Cấu hình Prometheus
+        run: >
+          docker run --rm -v "$PWD/tools/prometheus:/cfg:ro" --entrypoint promtool
+          prom/prometheus:v2.53.0 check config /cfg/prometheus.yml
+
+      - name: Không commit .env
+        run: test -z "$(git ls-files | grep -E '(^|/)\.env$')"
+
+      # TODO khi có code: lint (ruff), unittest orchestrator, dbt parse, test đầu cuối trên dữ liệu mẫu (e2e.yml).

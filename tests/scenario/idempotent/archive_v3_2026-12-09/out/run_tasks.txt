@@ -1,0 +1,15 @@
+dag_id                   | logical_date | task_id                           | state           | start_date                       | end_date                        
+=========================+==============+===================================+=================+==================================+=================================
+olist_lakehouse_pipeline |              | silver.check_pending              | success         | 2026-12-09T09:51:59.168050+00:00 | 2026-12-09T09:52:02.301692+00:00
+olist_lakehouse_pipeline |              | silver.run_incremental            | failed          | 2026-12-09T10:56:33.198249+00:00 | 2026-12-09T10:56:39.186914+00:00
+olist_lakehouse_pipeline |              | silver.verify_published           | upstream_failed | 2026-12-09T10:57:03.447731+00:00 | 2026-12-09T10:57:03.447731+00:00
+olist_lakehouse_pipeline |              | gold.check_pending                | upstream_failed | 2026-12-09T10:57:03.615042+00:00 | 2026-12-09T10:57:03.615042+00:00
+olist_lakehouse_pipeline |              | gold.build_gold                   | upstream_failed | 2026-12-09T10:57:04.734819+00:00 | 2026-12-09T10:57:04.734819+00:00
+olist_lakehouse_pipeline |              | gold.verify_published             | upstream_failed | 2026-12-09T10:57:05.853079+00:00 | 2026-12-09T10:57:05.853079+00:00
+olist_lakehouse_pipeline |              | silver.rollback_if_failed         | failed          | 2026-12-09T10:57:03.514763+00:00 | 2026-12-09T10:57:07.990541+00:00
+olist_lakehouse_pipeline |              | silver.mark_run_failed            | upstream_failed | 2026-12-09T10:57:32.589244+00:00 | 2026-12-09T10:57:32.589244+00:00
+olist_lakehouse_pipeline |              | gold.rollback_if_failed           | skipped         | 2026-12-09T10:57:32.093944+00:00 | 2026-12-09T10:57:36.478831+00:00
+olist_lakehouse_pipeline |              | gold.mark_run_failed              | skipped         | 2026-12-09T10:57:36.583734+00:00 | 2026-12-09T10:57:36.583734+00:00
+olist_lakehouse_pipeline |              | bronze.ingest_incremental_bronze  | success         | 2026-12-09T09:44:54.868675+00:00 | 2026-12-09T09:50:33.937779+00:00
+olist_lakehouse_pipeline |              | bronze.reconcile_bronze_vs_source | success         | 2026-12-09T09:50:36.981382+00:00 | 2026-12-09T09:51:58.207810+00:00
+                                                                                                                                                                   

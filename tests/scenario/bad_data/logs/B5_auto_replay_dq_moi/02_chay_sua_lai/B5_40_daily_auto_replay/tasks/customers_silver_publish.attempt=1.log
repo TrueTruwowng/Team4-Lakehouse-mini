@@ -1,0 +1,10 @@
+2026-12-11 01:26:05.320 INFO    ::group::Pre Execute
+2026-12-11 01:26:05.530 INFO    DAG bundles loaded: dags-folder
+2026-12-11 01:26:05.535 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-11 01:26:05.589 INFO    Worker startup parse complete
+2026-12-11 01:26:05.640 INFO    ::endgroup::
+2026-12-11 01:26:05.667 INFO    run_dbt.py silver publish --run-id 1c6e1b4c-fbeb-50cf-9f5a-7524369fe115 --table customers
+2026-12-11 01:26:07.812 INFO    Done. Returned value was: {'run_id': '1c6e1b4c-fbeb-50cf-9f5a-7524369fe115', 'layer': 'silver', 'step': 'publish', 'table': 'customers', 'status': 'NO_CHANGES', 'error': None}
+2026-12-11 01:26:07.812 INFO    ::group::Post Execute
+2026-12-11 01:26:07.813 INFO    Pushing xcom
+2026-12-11 01:26:07.868 INFO    ::endgroup::

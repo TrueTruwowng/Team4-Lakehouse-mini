@@ -1,0 +1,14 @@
+2026-12-10 04:36:47.817 INFO    ::group::Pre Execute
+2026-12-10 04:36:47.987 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:36:47.990 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:36:48.053 INFO    Worker startup parse complete
+2026-12-10 04:36:48.094 INFO    ::endgroup::
+2026-12-10 04:36:48.119 INFO    run_dbt.py silver write --run-id fc4bae3b-f06f-5430-aebf-45b2dbd4095f --table order_payments
+2026-12-10 04:37:01.855 INFO    Completed successfully
+2026-12-10 04:37:01.856 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 04:37:11.795 INFO    Completed successfully
+2026-12-10 04:37:11.795 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 04:37:13.087 INFO    Done. Returned value was: {'run_id': 'fc4bae3b-f06f-5430-aebf-45b2dbd4095f', 'layer': 'silver', 'step': 'write', 'table': 'order_payments', 'status': 'OK', 'error': None, 'candidate_snapshot': '2992240834571265068'}
+2026-12-10 04:37:13.087 INFO    ::group::Post Execute
+2026-12-10 04:37:13.088 INFO    Pushing xcom
+2026-12-10 04:37:13.172 INFO    ::endgroup::

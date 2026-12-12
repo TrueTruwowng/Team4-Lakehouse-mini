@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: gold_silver
+    schema: silver
+    description: Silver v3; Gold đọc snapshot cố định do run_dbt.py gold truyền vào.
+    tables:
+      - name: product_category_name_translation
+      - name: customers
+      - name: sellers
+      - name: products
+      - name: orders
+        identifier: orders
+      - name: order_items
+        identifier: order_items
+      - name: order_payments
+        identifier: order_payments
+      - name: order_reviews
+        identifier: order_reviews

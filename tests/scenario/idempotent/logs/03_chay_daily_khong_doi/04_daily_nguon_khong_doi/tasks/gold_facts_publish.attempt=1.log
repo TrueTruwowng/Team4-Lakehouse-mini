@@ -1,0 +1,10 @@
+2026-12-10 06:21:48.127 INFO    ::group::Pre Execute
+2026-12-10 06:21:48.301 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:21:48.307 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:21:48.368 INFO    Worker startup parse complete
+2026-12-10 06:21:48.416 INFO    ::endgroup::
+2026-12-10 06:21:48.439 INFO    Gold publish facts: gold_begin trả NO_CHANGES (snapshot Silver không đổi) -> bỏ qua, không gọi runner.
+2026-12-10 06:21:48.440 INFO    Done. Returned value was: {'status': 'NO_CHANGES', 'layer': 'gold', 'step': 'publish', 'skipped_runner': True, 'run_id': 'd9904c0b-2982-59ce-b6e9-320884e3c36d', 'table': 'facts'}
+2026-12-10 06:21:48.440 INFO    ::group::Post Execute
+2026-12-10 06:21:48.440 INFO    Pushing xcom
+2026-12-10 06:21:48.476 INFO    ::endgroup::

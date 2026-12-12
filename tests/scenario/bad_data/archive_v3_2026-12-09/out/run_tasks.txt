@@ -1,0 +1,15 @@
+dag_id                   | logical_date | task_id                           | state           | start_date                       | end_date                        
+=========================+==============+===================================+=================+==================================+=================================
+olist_lakehouse_pipeline |              | silver.verify_published           | upstream_failed | 2026-12-09T12:59:12.834133+00:00 | 2026-12-09T12:59:12.834133+00:00
+olist_lakehouse_pipeline |              | bronze.ingest_incremental_bronze  | success         | 2026-12-09T12:46:54.353635+00:00 | 2026-12-09T12:51:12.533647+00:00
+olist_lakehouse_pipeline |              | gold.check_pending                | upstream_failed | 2026-12-09T12:59:13.015401+00:00 | 2026-12-09T12:59:13.015401+00:00
+olist_lakehouse_pipeline |              | gold.build_gold                   | upstream_failed | 2026-12-09T12:59:14.186478+00:00 | 2026-12-09T12:59:14.186478+00:00
+olist_lakehouse_pipeline |              | gold.verify_published             | upstream_failed | 2026-12-09T12:59:15.325307+00:00 | 2026-12-09T12:59:15.325307+00:00
+olist_lakehouse_pipeline |              | gold.rollback_if_failed           | skipped         | 2026-12-09T12:59:41.951320+00:00 | 2026-12-09T12:59:42.326024+00:00
+olist_lakehouse_pipeline |              | silver.mark_run_failed            | failed          | 2026-12-09T12:59:42.380826+00:00 | 2026-12-09T12:59:42.735103+00:00
+olist_lakehouse_pipeline |              | gold.mark_run_failed              | skipped         | 2026-12-09T12:59:43.339991+00:00 | 2026-12-09T12:59:43.339991+00:00
+olist_lakehouse_pipeline |              | bronze.reconcile_bronze_vs_source | success         | 2026-12-09T12:51:13.557003+00:00 | 2026-12-09T12:52:13.482664+00:00
+olist_lakehouse_pipeline |              | silver.run_incremental            | failed          | 2026-12-09T12:58:50.027646+00:00 | 2026-12-09T12:58:51.993900+00:00
+olist_lakehouse_pipeline |              | silver.check_pending              | success         | 2026-12-09T12:52:14.457298+00:00 | 2026-12-09T12:52:16.649812+00:00
+olist_lakehouse_pipeline |              | silver.rollback_if_failed         | success         | 2026-12-09T12:59:12.888557+00:00 | 2026-12-09T12:59:41.886909+00:00
+                                                                                                                                                                   

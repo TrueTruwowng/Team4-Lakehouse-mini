@@ -1,0 +1,16 @@
+2026-12-10 16:24:42.855 INFO    ::group::Pre Execute
+2026-12-10 16:24:44.668 INFO    DAG bundles loaded: dags-folder
+2026-12-10 16:24:44.684 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 16:24:45.263 INFO    Worker startup parse complete
+2026-12-10 16:24:45.569 INFO    ::endgroup::
+2026-12-10 16:24:45.582 INFO    run_dbt.py silver status
+2026-12-10 16:24:46.073 INFO    run_dbt.py gold status
+2026-12-10 16:25:04.906 INFO    Guard OK
+  UUID của run (Bronze batch_id = Silver/Gold run_id): 07b19ea6-4216-5439-970c-174247f15028
+  Airflow run_type: manual
+  Chế độ: daily: Bronze incremental (dòng đổi từ lần trước) -> Silver tích lũy -> Gold
+  Không có run Silver/Gold nào khác đang dở (đã kiểm state Silver và Gold).
+2026-12-10 16:25:04.907 INFO    Done. Returned value was: {'run_id': '07b19ea6-4216-5439-970c-174247f15028', 'run_type': 'manual', 'effective_mode': 'daily', 'backfill_at_vn': None, 'backfill_offset': None}
+2026-12-10 16:25:04.908 INFO    ::group::Post Execute
+2026-12-10 16:25:04.909 INFO    Pushing xcom
+2026-12-10 16:25:05.157 INFO    ::endgroup::

@@ -1,0 +1,38 @@
+# ora tests/scenario/bad_data/sql/10_bronze_bad_timestamp.sql — bắt đầu 2026-12-10 13:23:13 (Asia/Ho_Chi_Minh)
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+
+
+
+1 row selected.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+
+
+
+1 row selected.
+
+
+INFO
+--------------------------------------------------------------------------------
+B1: chèn 1 customer hợp lệ + 1 order ngày 1500. SCN trước=  23441083 sau=  23441
+086
+
+
+1 row selected.
+
+# kết thúc 2026-12-10 13:23:16 (Asia/Ho_Chi_Minh)

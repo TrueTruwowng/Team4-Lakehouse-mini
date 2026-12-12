@@ -1,0 +1,5 @@
+apache-airflow-providers-apache-spark==5.3.4
+pyspark==3.5.5
+py4j==0.10.9.7
+pandas==2.2.3
+pyarrow==18.0.0

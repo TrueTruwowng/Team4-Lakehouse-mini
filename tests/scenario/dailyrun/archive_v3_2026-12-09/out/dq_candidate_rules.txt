@@ -1,0 +1,19 @@
+# 2026-12-09 16:26:05 SEAST - sql/51_dq_candidate_rules.sql (Trino, chi doc)
+   tieu_chi   |                            quy_tac                             |  tong  | vi_pham_du_lieu_goc | vi_pham_du_lieu_2026 
+--------------+----------------------------------------------------------------+--------+---------------------+----------------------
+ Completeness | 01 don khong huy/unavailable phai co >= 1 item                 | 292096 |                   8 |                    0 
+ Completeness | 02 moi don phai co >= 1 payment                                | 308277 |                   1 |                    0 
+ Completeness | 03 don shipped/delivered phai co moc ban giao                  | 258714 |                   2 |                    0 
+ Completeness | 04 don delivered phai co moc duyet                             | 239085 |                  14 |                    0 
+ Completeness | 05 customer co du zip, city, state                             | 308277 |                   0 |                    0 
+ Completeness | 06 product co danh muc (khong NULL/rong)                       |  33259 |                 610 |                    0 
+ Completeness | 07 product co danh muc nhung khong co trong bang dich          |  32649 |                  13 |                    0 
+ Completeness | 08 ngay khong co don nao (trong khoang min..max ngay mua)      |   3748 |                 580 |                 2496 
+ Validity     | 09 ngay mua khong o tuong lai va khong truoc 2016              | 308277 |                   0 |                    0 
+ Validity     | 10 payment_installments >= 1                                   | 329361 |                   2 |                    0 
+ Validity     | 11 payment_value > 0                                           | 329361 |                   9 |                    0 
+ Validity     | 12 order_id / customer_id dung dinh dang 32 ky tu hex          | 308277 |                   0 |                    0 
+ Validity     | 13 zip 5 chu so, state 2 ky tu (customers)                     | 308277 |                   0 |                    0 
+ Validity     | 14 tong payment ~ tong (price + freight) cua don (lech > 0,01) | 307501 |               12147 |                 1415 
+ Validity     | 15 don created khong duoc co moc duyet/ban giao/giao           |   4336 |                   0 |                    0 
+(15 rows)

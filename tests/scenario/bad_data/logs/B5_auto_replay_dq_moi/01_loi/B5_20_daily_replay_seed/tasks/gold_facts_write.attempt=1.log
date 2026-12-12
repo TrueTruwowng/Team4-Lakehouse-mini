@@ -1,0 +1,29 @@
+2026-12-10 16:36:45.336 INFO    ::group::Pre Execute
+2026-12-10 16:36:45.594 INFO    DAG bundles loaded: dags-folder
+2026-12-10 16:36:45.596 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 16:36:45.674 INFO    Worker startup parse complete
+2026-12-10 16:36:45.765 INFO    ::endgroup::
+2026-12-10 16:36:45.819 INFO    run_dbt.py gold write --run-id 07b19ea6-4216-5439-970c-174247f15028 --tier facts
+2026-12-10 16:36:51.551 INFO    [STEP] Gold write (facts): dựng 4 model (fct_order_items, fct_order_payments, fct_order_reviews, fct_orders) lên nhánh wap_gold_07b19ea642165439970c174247f15028 (target=wap)
+2026-12-10 16:36:55.218 INFO    Running with dbt=1.12.7
+2026-12-10 16:37:01.675 INFO    Found 31 models, 10 analyses, 305 data tests, 18 sources, 541 macros
+2026-12-10 16:37:02.719 INFO    1 of 4 START sql incremental model gold.fct_order_items ........................ [RUN]
+2026-12-10 16:37:09.170 INFO    1 of 4 OK created sql incremental model gold.fct_order_items ................... [OK in 6.44s]
+2026-12-10 16:37:09.170 INFO    2 of 4 START sql incremental model gold.fct_order_payments ..................... [RUN]
+2026-12-10 16:37:12.162 INFO    2 of 4 OK created sql incremental model gold.fct_order_payments ................ [OK in 3.00s]
+2026-12-10 16:37:12.164 INFO    3 of 4 START sql incremental model gold.fct_order_reviews ...................... [RUN]
+2026-12-10 16:37:14.726 INFO    3 of 4 OK created sql incremental model gold.fct_order_reviews ................. [OK in 2.56s]
+2026-12-10 16:37:14.733 INFO    4 of 4 START sql incremental model gold.fct_orders ............................. [RUN]
+2026-12-10 16:37:34.615 INFO    4 of 4 OK created sql incremental model gold.fct_orders ........................ [OK in 19.88s]
+2026-12-10 16:37:34.898 INFO    Completed successfully
+2026-12-10 16:37:34.898 INFO    Done. PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=4
+2026-12-10 16:37:37.302 INFO    Write gold facts [OK]: dựng 4 model lên nhánh wap_gold_07b19ea642165439970c174247f15028, snapshot ứng viên:
+    iceberg.gold.fct_order_items: snapshot=8137219723932563461 (406,539 dòng)
+    iceberg.gold.fct_order_payments: snapshot=4529305144299299035 (329,363 dòng)
+    iceberg.gold.fct_order_reviews: snapshot=4593329484087820018 (213,453 dòng)
+    iceberg.gold.fct_orders: snapshot=7199355346225168531 (309,781 dòng)
+  Lưu vết: log=tools/dbt/logs/gold/07b19ea6-4216-5439-970c-174247f15028.log | state=tools/dbt/logs/runs/state.json
+2026-12-10 16:37:37.304 INFO    Done. Returned value was: {'run_id': '07b19ea6-4216-5439-970c-174247f15028', 'layer': 'gold', 'step': 'write', 'table': 'facts', 'status': 'OK', 'error': None, 'previous_snapshots': {'fct_order_items': '6542211629071013075', 'fct_order_payments': '6922931833794941489', 'fct_order_reviews': '3508196548854729308', 'fct_orders': '6508330757187074411'}, 'candidate_snapshots': {'fct_order_items': '8137219723932563461', 'fct_order_payments': '4529305144299299035', 'fct_order_reviews': '4593329484087820018', 'fct_orders': '7199355346225168531'}, 'row_counts': {'fct_order_items': 406539, 'fct_order_payments': 329363, 'fct_order_reviews': 213453, 'fct_orders': 309781}, 'log_file': 'tools/dbt/logs/gold/07b19ea6-4216-5439-970c-174247f15028.log', 'state_file': 'tools/dbt/logs/runs/state.json'}
+2026-12-10 16:37:37.306 INFO    ::group::Post Execute
+2026-12-10 16:37:37.308 INFO    Pushing xcom
+2026-12-10 16:37:37.453 INFO    ::endgroup::

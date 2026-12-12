@@ -1,0 +1,15 @@
+dag_id                   | logical_date              | task_id                           | state   | start_date                       | end_date                        
+=========================+===========================+===================================+=========+==================================+=================================
+olist_lakehouse_pipeline | 2026-12-09T08:40:00+00:00 | gold.rollback_if_failed           | skipped | 2026-12-09T09:25:28.359166+00:00 | 2026-12-09T09:25:28.359166+00:00
+olist_lakehouse_pipeline | 2026-12-09T08:40:00+00:00 | gold.mark_run_failed              | skipped | 2026-12-09T09:25:28.533049+00:00 | 2026-12-09T09:25:28.533049+00:00
+olist_lakehouse_pipeline | 2026-12-09T08:40:00+00:00 | silver.rollback_if_failed         | skipped | 2026-12-09T09:12:23.312396+00:00 | 2026-12-09T09:12:23.312396+00:00
+olist_lakehouse_pipeline | 2026-12-09T08:40:00+00:00 | silver.mark_run_failed            | skipped | 2026-12-09T09:12:23.877492+00:00 | 2026-12-09T09:12:23.877492+00:00
+olist_lakehouse_pipeline | 2026-12-09T08:40:00+00:00 | silver.verify_published           | success | 2026-12-09T09:12:23.803193+00:00 | 2026-12-09T09:12:27.178496+00:00
+olist_lakehouse_pipeline | 2026-12-09T08:40:00+00:00 | bronze.ingest_incremental_bronze  | success | 2026-12-09T08:48:20.400695+00:00 | 2026-12-09T08:54:38.625616+00:00
+olist_lakehouse_pipeline | 2026-12-09T08:40:00+00:00 | bronze.reconcile_bronze_vs_source | success | 2026-12-09T08:54:40.133468+00:00 | 2026-12-09T08:55:50.824024+00:00
+olist_lakehouse_pipeline | 2026-12-09T08:40:00+00:00 | silver.check_pending              | success | 2026-12-09T08:55:51.320003+00:00 | 2026-12-09T08:55:53.960042+00:00
+olist_lakehouse_pipeline | 2026-12-09T08:40:00+00:00 | silver.run_incremental            | success | 2026-12-09T08:55:54.736889+00:00 | 2026-12-09T09:12:19.331125+00:00
+olist_lakehouse_pipeline | 2026-12-09T08:40:00+00:00 | gold.check_pending                | success | 2026-12-09T09:12:27.491831+00:00 | 2026-12-09T09:12:29.973972+00:00
+olist_lakehouse_pipeline | 2026-12-09T08:40:00+00:00 | gold.build_gold                   | success | 2026-12-09T09:12:31.013434+00:00 | 2026-12-09T09:25:27.593501+00:00
+olist_lakehouse_pipeline | 2026-12-09T08:40:00+00:00 | gold.verify_published             | success | 2026-12-09T09:25:29.402721+00:00 | 2026-12-09T09:25:31.898923+00:00
+                                                                                                                                                                        

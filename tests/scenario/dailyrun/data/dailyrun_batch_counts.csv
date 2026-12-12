@@ -1,0 +1,9 @@
+table_name,baseline_rows,phase0_seed_added,phase1_main_added,phase1_main_updated,total_after_main
+product_category_name_translation,71,0,0,0,71
+sellers,3101,50,0,0,3151
+products,32959,300,0,0,33259
+customers,108277,10000,190000,0,308277
+orders,108277,10000,190000,10000,308277
+order_items,126391,13960,266186,0,406537
+order_payments,113346,10819,205196,0,329361
+order_reviews,103273,0,110179,0,213452

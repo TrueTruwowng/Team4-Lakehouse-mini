@@ -1,0 +1,12 @@
+2026-12-10 07:46:33.123 INFO    ::group::Pre Execute
+2026-12-10 07:46:33.424 INFO    DAG bundles loaded: dags-folder
+2026-12-10 07:46:33.427 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 07:46:33.525 INFO    Worker startup parse complete
+2026-12-10 07:46:33.581 INFO    ::endgroup::
+2026-12-10 07:46:33.652 INFO    run_dbt.py silver audit --run-id ae9c7715-d935-53e4-b392-14c5fac96ca4 --table product_category_name_translation
+2026-12-10 07:46:35.537 INFO    Audit silver product_category_name_translation [NO_CHANGES]: đầu vào=0, chấp nhận=None, cách ly=0 (mới=None), ngưỡng dừng=0, số dòng ứng viên=None
+2026-12-10 07:46:35.537 INFO    Audit silver product_category_name_translation: không có dòng thay đổi nên không chạy test.
+2026-12-10 07:46:35.542 INFO    Done. Returned value was: {'run_id': 'ae9c7715-d935-53e4-b392-14c5fac96ca4', 'layer': 'silver', 'step': 'audit', 'table': 'product_category_name_translation', 'status': 'NO_CHANGES', 'error': None, 'candidate_snapshot': '8284972305471036990', 'checks': {'input_count': 0, 'rejected_count': 0, 'threshold_rows': 0, 'rejected_by_reason': {}}}
+2026-12-10 07:46:35.543 INFO    ::group::Post Execute
+2026-12-10 07:46:35.543 INFO    Pushing xcom
+2026-12-10 07:46:35.596 INFO    ::endgroup::

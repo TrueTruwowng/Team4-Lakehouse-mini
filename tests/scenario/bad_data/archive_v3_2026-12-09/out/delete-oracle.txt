@@ -1,0 +1,2 @@
+# 2026-12-09 20:37:58 SEAST - delete-oracle
+Session altered.2 rows deleted.1 row deleted.Commit complete.T		   N--------- ----------customers     308277orders	      3082772 rows selected.

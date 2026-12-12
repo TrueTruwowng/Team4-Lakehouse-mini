@@ -1,0 +1,23 @@
+2026-12-10 06:21:15.680 INFO    ::group::Pre Execute
+2026-12-10 06:21:15.855 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:21:15.858 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:21:15.909 INFO    Worker startup parse complete
+2026-12-10 06:21:15.952 INFO    ::endgroup::
+2026-12-10 06:21:15.953 INFO    run_dbt.py silver commit --run-id d9904c0b-2982-59ce-b6e9-320884e3c36d
+2026-12-10 06:21:16.940 INFO    Silver commit [NO_CHANGES] run_id=d9904c0b-2982-59ce-b6e9-320884e3c36d
+Bảng                                   Trước        Sau  Chênh lệch
+---------------------------------  ---------  ---------  ----------
+customers                            308.277    308.277           0
+order_items                          406.537    406.537           0
+order_payments                       329.361    329.361           0
+order_reviews                        213.452    213.452           0
+orders                               308.277    308.277           0
+product_category_name_translation         71         71           0
+products                              33.259     33.259           0
+sellers                                3.151      3.151           0
+TỔNG                               1.602.385  1.602.385           0
+2026-12-10 06:21:16.969 INFO    Freshness silver: dữ liệu phản ánh Oracle tới 2026-12-10 13:14:03 (Asia/Ho_Chi_Minh) (SCN 23440429), trễ 7 phút so với hiện tại.
+2026-12-10 06:21:27.857 INFO    Done. Returned value was: {'run_id': 'd9904c0b-2982-59ce-b6e9-320884e3c36d', 'layer': 'silver', 'step': 'commit', 'table': None, 'status': 'NO_CHANGES', 'error': None, 'checkpoint_batch_id': 'd9904c0b-2982-59ce-b6e9-320884e3c36d', 'source_scn': '23440429', 'changes': [{'table': 'customers', 'before': 308277, 'after': 308277, 'net': 0}, {'table': 'order_items', 'before': 406537, 'after': 406537, 'net': 0}, {'table': 'order_payments', 'before': 329361, 'after': 329361, 'net': 0}, {'table': 'order_reviews', 'before': 213452, 'after': 213452, 'net': 0}, {'table': 'orders', 'before': 308277, 'after': 308277, 'net': 0}, {'table': 'product_category_name_translation', 'before': 71, 'after': 71, 'net': 0}, {'table': 'products', 'before': 33259, 'after': 33259, 'net': 0}, {'table': 'sellers', 'before': 3151, 'after': 3151, 'net': 0}]}
+2026-12-10 06:21:27.857 INFO    ::group::Post Execute
+2026-12-10 06:21:27.857 INFO    Pushing xcom
+2026-12-10 06:21:27.906 INFO    ::endgroup::

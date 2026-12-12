@@ -1,0 +1,51 @@
+# ora tests/scenario/bad_data/sql/37_b5_insert_replay_test.sql — bắt đầu 2026-12-10 23:24:01
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+
+
+
+1 row selected.
+
+
+
+
+
+1 row selected.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+
+
+
+1 row selected.
+
+
+INFO
+--------------------------------------------------------------------------------
+B5: chèn 2 orders lỗi mới (S3B-RPL-1, S3B-RPL-2) + 2 order_items con. SCN trước=
+  24476902 sau=  24476905
+
+
+1 row selected.
+
+
+# kết thúc 2026-12-10 23:24:02

@@ -1,0 +1,35 @@
+2026-12-10 15:14:38.841 INFO    ::group::Pre Execute
+2026-12-10 15:14:39.525 INFO    DAG bundles loaded: dags-folder
+2026-12-10 15:14:39.551 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 15:14:39.841 INFO    Worker startup parse complete
+2026-12-10 15:14:40.057 INFO    ::endgroup::
+2026-12-10 15:14:56.778 INFO    Bronze audit [orders]: deleted_keys_ignored=1200 (bỏ qua theo D6)
+2026-12-10 15:14:56.793 INFO    Bronze delta audit OK: batch=6efca59e-8d16-5927-a070-02f295ce7811 mode=INCREMENTAL delta_rows=0
+2026-12-10 15:14:56.795 INFO    Kiểm tra Bronze đạt (10, trên 8 bảng):
+  PASS batch_succeeded — batch ở trạng thái SUCCEEDED
+  PASS contract_version — contract = olist-v6-upsert-only
+  PASS schema_frozen — có schema_snapshot + schema_hash đóng băng
+  PASS eight_tables — đủ 8 bảng trong batch
+  PASS delta_completeness — mỗi bảng: số dòng đổi ở nguồn = số dòng nhận (source_count = captured_count)
+  PASS upsert_count — mỗi bảng: số dòng upsert = số dòng nhận
+  PASS payload_equal — mỗi bảng: nội dung ghi vào Bronze khớp nguồn
+  PASS pk_valid — mỗi bảng: khóa chính không NULL, không trùng
+  PASS metadata_valid — mỗi bảng: cột kỹ thuật (_batch_id, _source_scn, _ingested_at) hợp lệ
+  PASS snapshot_batch_count — mỗi bảng: số dòng mang _batch_id của batch trong snapshot Iceberg = captured_count
+2026-12-10 15:14:56.842 INFO    Freshness bronze: dữ liệu phản ánh Oracle tới 2026-12-10 22:10:16 (Asia/Ho_Chi_Minh) (SCN 24467996), trễ 5 phút so với hiện tại.
+2026-12-10 15:14:56.844 INFO    Bronze batch 6efca59e-8d16-5927-a070-02f295ce7811 [INCREMENTAL] — số dòng theo bảng
+Bảng                                   Trước        Sau  Chênh lệch  Thêm mới  Cập nhật  Đầu vào
+---------------------------------  ---------  ---------  ----------  --------  --------  -------
+product_category_name_translation         71         71           0         0         0        0
+customers                            308.280    308.280           0         0         0        0
+sellers                                3.152      3.152           0         0         0        0
+products                              33.259     33.259           0         0         0        0
+orders                               310.982    310.982           0         0         0        0
+order_items                          406.539    406.539           0         0         0        0
+order_payments                       329.363    329.363           0         0         0        0
+order_reviews                        213.454    213.454           0         0         0        0
+TỔNG                               1.605.100  1.605.100           0         0         0        0
+2026-12-10 15:14:56.845 INFO    Done. Returned value was: {'status': 'OK', 'batch_id': '6efca59e-8d16-5927-a070-02f295ce7811', 'mode': 'INCREMENTAL', 'source_scn': 24467996, 'delta_rows': 0, 'state_rows': 1605100}
+2026-12-10 15:14:56.845 INFO    ::group::Post Execute
+2026-12-10 15:14:56.846 INFO    Pushing xcom
+2026-12-10 15:14:56.922 INFO    ::endgroup::

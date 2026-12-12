@@ -1,0 +1,11 @@
+2026-12-09 08:48:14.674 INFO    ::group::Pre Execute
+2026-12-09 08:48:15.285 INFO    DAG bundles loaded: dags-folder
+2026-12-09 08:48:15.320 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 08:48:15.638 INFO    Worker startup parse complete
+2026-12-09 08:48:15.885 INFO    ::endgroup::
+2026-12-09 08:48:15.980 INFO    Launcher: run_gold.py status
+2026-12-09 08:48:17.851 INFO    VERIFY OK: Gold run 159af9f0-3a22-4c1c-bc7b-116b98370737 SUCCEEDED, dựng từ Silver run dc29d67b-21bf-4664-92a0-a122699ff1b0.
+2026-12-09 08:48:17.859 INFO    Done. Returned value was: {'verified': True, 'message': 'Gold run 159af9f0-3a22-4c1c-bc7b-116b98370737 SUCCEEDED, dựng từ Silver run dc29d67b-21bf-4664-92a0-a122699ff1b0.'}
+2026-12-09 08:48:17.859 INFO    ::group::Post Execute
+2026-12-09 08:48:17.859 INFO    Pushing xcom
+2026-12-09 08:48:17.918 INFO    ::endgroup::

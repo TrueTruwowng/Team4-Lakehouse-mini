@@ -1,0 +1,477 @@
+# Grafana alert rules (English). Prometheus only scrapes and stores metrics; every alert rule lives here.
+# Grafana reads this file at start-up only: after editing run `docker compose restart grafana`.
+# Each rule: A = PromQL query, B = reduce to one number, C = threshold. Annotations: summary = short title,
+# description = what happened and where, action = what to do next (the message layout is in contact-points.yml).
+# Limits marked "proposed" are defaults the team should confirm.
+apiVersion: 1
+
+# Rules removed on 02/12/2026: the first ten read metrics of the old platform_health exporter (no longer in the repo);
+# silver-behind-bronze, gold-behind-silver and kpi-invalid were dropped by decision of the DataOps lead (KPI now come from Trino in Grafana).
+# Grafana does not drop rules that disappear from this file, so they are listed here to be deleted.
+deleteRules:
+  - {orgId: 1, uid: lakehouse-container-unhealthy}
+  - {orgId: 1, uid: lakehouse-celery-worker-missing}
+  - {orgId: 1, uid: lakehouse-connection-down}
+  - {orgId: 1, uid: lakehouse-health-check-stale}
+  - {orgId: 1, uid: lakehouse-postgres-connections-high}
+  - {orgId: 1, uid: lakehouse-spark-app-waiting}
+  - {orgId: 1, uid: lakehouse-spark-worker-missing}
+  - {orgId: 1, uid: lakehouse-component-down}
+  - {orgId: 1, uid: lakehouse-tool-degraded}
+  - {orgId: 1, uid: lakehouse-tool-down}
+  - {orgId: 1, uid: silver-behind-bronze}
+  - {orgId: 1, uid: gold-behind-silver}
+  - {orgId: 1, uid: kpi-invalid}
+
+groups:
+  - orgId: 1
+    name: platform
+    folder: Pipeline
+    interval: 1m
+    rules:
+      - uid: lakehouse-service-down
+        title: "Service down"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "up{job!=\"cadvisor\"}", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: lt, params: [1]}
+        for: 1m
+        noDataState: Alerting
+        execErrState: Alerting
+        labels: {severity: critical, owner: platform, alert_code: SERVICE_DOWN}
+        annotations:
+          summary: "Service down: {{ $labels.job }}"
+          description: "Prometheus cannot scrape {{ $labels.job }} at {{ $labels.instance }} (up = 0), so this service is stopped or unreachable."
+          action: "Run docker compose ps to find the stopped container, then docker compose logs <service> for the reason."
+
+      - uid: lakehouse-container-memory-near-limit
+        title: "Container near memory limit"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "max by (name) (container_memory_working_set_bytes{name=~\"lakehouse-.+\",name!=\"lakehouse-cadvisor-1\"}) / max by (name) (container_spec_memory_limit_bytes{name=~\"lakehouse-.+\"} > 0) * 100", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [90]}
+        for: 5m
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: warning, owner: platform, alert_code: CONTAINER_MEMORY_HIGH}
+        annotations:
+          summary: "Container near memory limit: {{ $labels.name }}"
+          description: "{{ $labels.name }} uses {{ humanize $values.B.Value }}% of its mem_limit (above 90% for 5 min). An OOM kill is likely."
+          action: "Raise mem_limit of this service in docker-compose.yml or reduce its load, then docker compose up -d <service>."
+
+      - uid: lakehouse-oom-event
+        title: "Container OOM kill"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "sum by (name) (increase(container_oom_events_total{name=~\"lakehouse-.+\"}[5m]))", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+        for: 0s
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: critical, owner: platform, alert_code: CONTAINER_OOM}
+        annotations:
+          summary: "OOM kill: {{ $labels.name }}"
+          description: "The kernel killed a process inside {{ $labels.name }} for lack of memory in the last 5 min."
+          action: "Read docker logs {{ $labels.name }}, then raise its mem_limit or reduce the load."
+
+      - uid: lakehouse-vm-memory-high
+        title: "Docker VM memory high"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "sum(container_memory_working_set_bytes{id=\"/\"}) / sum(machine_memory_bytes) * 100", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [90]}
+        for: 5m
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: warning, owner: platform, alert_code: DOCKER_MEMORY_HIGH}
+        annotations:
+          summary: "Docker VM memory high"
+          description: "Containers use {{ humanize $values.B.Value }}% of the memory given to Docker/WSL (above 90% for 5 min). The whole stack is at risk of OOM."
+          action: "Stop unused compose profiles or raise the WSL memory limit."
+
+      - uid: lakehouse-cpu-high
+        title: "Docker CPU high"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "sum(rate(container_cpu_usage_seconds_total{name!=\"\"}[5m])) / scalar(max(machine_cpu_cores)) * 100", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [90]}
+        for: 10m
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: warning, owner: platform, alert_code: DOCKER_CPU_HIGH}
+        annotations:
+          summary: "Docker CPU high"
+          description: "Containers use {{ humanize $values.B.Value }}% of the CPU cores given to Docker/WSL (above 90% for 10 min; proposed limit)."
+          action: "Find the busy container with docker stats or the CPU / RAM panel on the platform dashboard."
+
+      - uid: lakehouse-spark-task-failures
+        title: "Spark task failures"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 900, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "sum(increase(metrics_executor_failedTasks_total[15m]))", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+        for: 0s
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: warning, owner: platform, alert_code: SPARK_TASK_FAILED}
+        annotations:
+          summary: "Spark tasks failed"
+          description: "{{ humanize $values.B.Value }} Spark tasks failed in the last 15 min on the Thrift server (the engine behind dbt, Silver and Gold)."
+          action: "Read docker compose logs spark-thrift-1 and open the Spark UI to see which stage failed."
+
+
+  - orgId: 1
+    name: pipeline
+    folder: Pipeline
+    interval: 1m
+    rules:
+      - uid: lakehouse-job-failed
+        title: "Job failed"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "(lakehouse_job_last_status * on(job, dag_id, pipeline, task_id) group_left(category, error_code, error_message, run_id, airflow_run_id) (lakehouse_job_last_error_info == 1) unless on(job, dag_id, task_id) (lakehouse_job_last_error_info{error_code=\"INVALID_PARAMS\"} == 1)) or (lakehouse_job_last_status unless on(job, dag_id, task_id) (lakehouse_job_last_error_info == 1))", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: lt, params: [1]}
+        for: 0s
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: critical, owner: dataops, alert_code: JOB_FAILED}
+        annotations:
+          summary: "Job failed: {{ $labels.job }}"
+          description: "The latest run of {{ $labels.job }} failed at task {{ $labels.task_id }}. Runs rejected for invalid parameters are not counted."
+          action: "Look up the error code above in docs/runbook.md section 6 and follow its Xử lý column (details: panel Run lỗi và dòng lỗi on the Olist Pipeline dashboard)."
+
+
+  - orgId: 1
+    name: batch_pipeline
+    folder: Pipeline
+    interval: 1m
+    rules:
+      - uid: batch-needs-action
+        title: "Batch failed: manual action needed"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "lakehouse_job_last_error_info{category=~\"data_quality|schema|history|state|config|ingest_error\", error_code!=\"INVALID_PARAMS\"} == 1", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+        for: 0s
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: critical, owner: dataops, alert_code: BATCH_NEEDS_ACTION}
+        annotations:
+          summary: "Batch needs manual action: {{ $labels.job }}"
+          description: "{{ $labels.job }} failed at task {{ $labels.task_id }} with {{ $labels.category }} / {{ $labels.error_code }}. The error text is in the Cause line."
+          action: "Not retried automatically. Look up error code {{ $labels.error_code }} in docs/runbook.md sections 6 & 7: fix source data, run DAG olist_recovery (target_id={{ $labels.run_id }}, confirm_writer_stopped=true), then trigger mode=daily."
+
+      - uid: batch-infra-failed
+        title: "Batch failed: infrastructure"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "lakehouse_job_last_error_info{category=~\"infrastructure|transient|unknown\"} == 1", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+        for: 0s
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: critical, owner: dataops, reminder: hourly, alert_code: BATCH_INFRA_FAILED}
+        annotations:
+          summary: "Batch failed after retries: {{ $labels.job }}"
+          description: "{{ $labels.job }} failed at task {{ $labels.task_id }} after all retries ({{ $labels.category }} / {{ $labels.error_code }}). The error text is in the Cause line."
+          action: "Retries are used up. Check Spark, MinIO, PostgreSQL and Oracle (docker compose ps), restart the failed service, then clear the failed task in the same DAG run. Error code: docs/runbook.md section 6."
+
+      - uid: batch-stale
+        title: "Batch overdue"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "(time() - max by (job) (lakehouse_job_last_success_timestamp)) > on(job) (max by (job) (lakehouse_job_schedule_interval_seconds) + 1800) and on(job) (max by (job) (lakehouse_job_schedule_interval_seconds) > 0)", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+        for: 5m
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: critical, owner: dataops, reminder: hourly, alert_code: BATCH_OVERDUE}
+        annotations:
+          summary: "Batch overdue: {{ $labels.job }}"
+          description: "{{ $labels.job }} has not succeeded for longer than its schedule interval plus 30 min. DAGs without a schedule are not evaluated."
+          action: "Check that the DAG is unpaused and that the scheduler and worker are healthy."
+
+      # SLA (nhóm trưởng chốt 10/12/2026): pipeline chạy 02:00 giờ địa phương, dữ liệu Gold phải cập nhật đầy đủ trước 08:00.
+      # Giờ địa phương = .env LAKEHOUSE_TIMEZONE. PromQL không biết múi giờ nên Airflow đẩy kèm metric độ lệch
+      # lakehouse_timezone_offset_seconds (bronze_ingest_tasks.data_as_of_lines); chưa có metric thì rule không đánh giá (NoData = OK).
+      # Sau 08:00 VN (01:00 UTC), nếu Gold vẫn phản ánh Oracle trước 02:00 hôm nay thì báo. Giá trị = độ cũ (giờ).
+      # Mốc 00:00 giờ địa phương hôm nay theo epoch = floor((t + offset) / 1 ngày) * 1 ngày - offset.
+      - uid: gold-freshness-sla
+        title: "Gold data not ready by 08:00 (SLA)"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "((time() - max(lakehouse_data_as_of_timestamp{layer=\"gold\"})) / 3600) and on() (max(lakehouse_data_as_of_timestamp{layer=\"gold\"}) < scalar(floor((vector(time()) + scalar(max(lakehouse_timezone_offset_seconds))) / 86400)) * 86400 - scalar(max(lakehouse_timezone_offset_seconds)) + 7200) and on() (vector(time()) > scalar(floor((vector(time()) + scalar(max(lakehouse_timezone_offset_seconds))) / 86400)) * 86400 - scalar(max(lakehouse_timezone_offset_seconds)) + 28800)", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+        for: 0s
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: critical, owner: dataops, reminder: hourly, alert_code: GOLD_SLA_MISSED}
+        annotations:
+          summary: "Gold data not ready by 08:00 (SLA)"
+          description: "It is past 08:00 (UTC+7) and Gold still reflects Oracle data captured before today's 02:00 run ({{ humanize $values.B.Value }} hours old)."
+          action: "Open DAG olist_lakehouse_pipeline: find today's 02:00 run, fix the failed task (docs/runbook.md sections 3 and 5) and clear it in the same run."
+
+
+  - orgId: 1
+    name: data_quality
+    folder: Pipeline
+    interval: 1m
+    rules:
+      - uid: data-check-failed
+        title: "Data check failed"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "lakehouse_job_check_status", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: lt, params: [1]}
+        for: 0s
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: critical, owner: dataops, alert_code: DATA_CHECK_FAILED}
+        annotations:
+          summary: "Data check failed: {{ $labels.check }}"
+          description: "Check {{ $labels.check }} of {{ $labels.job }} (task {{ $labels.task_id }}) is FAIL in its latest run. The job may have finished but the data can be wrong."
+          action: "Open the Checks panels and the Run lỗi và dòng lỗi table on the Olist Pipeline dashboard to see details."
+
+      - uid: silver-quarantine-threshold-exceeded
+        title: "Silver quarantine threshold exceeded"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "(lakehouse_silver_new_rejected_rows > lakehouse_silver_threshold_rows and lakehouse_silver_input_rows > 0) or (lakehouse_silver_audit_status == 0)", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                # Grafana chỉ nhận gt/lt/within_range/outside_range. Truy vấn A chỉ trả chuỗi khi đã vượt ngưỡng
+                # (giá trị có thể là 0 khi audit_status == 0) nên mọi chuỗi trả về đều phải báo: gt -1.
+                - evaluator: {type: gt, params: [-1]}
+        for: 0s
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: critical, owner: dataops, alert_code: QUARANTINE_THRESHOLD}
+        annotations:
+          summary: "Silver quarantine threshold exceeded: {{ $labels.table }}"
+          description: "Silver audit for {{ $labels.table }} (run {{ $labels.run_id }}) exceeded its quarantine threshold (or failed audit). Publish was blocked before touching main."
+          action: "Inspect panel 'Run lỗi và dòng lỗi' in Grafana for run_id={{ $labels.run_id }}, fix source data in Oracle, then run DAG olist_recovery (action=silver_abandon, target_id={{ $labels.run_id }}, confirm_writer_stopped=true) and trigger mode=daily. See docs/runbook.md section 7.8."
+
+      - uid: silver-quarantine-near-threshold
+        title: "Silver quarantine near threshold (>= 80%)"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "(lakehouse_silver_new_rejected_rows / (lakehouse_silver_threshold_rows > 0)) * 100", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                # >= 80% (Grafana không có gte).
+                - evaluator: {type: gt, params: [79.999]}
+        for: 0s
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: warning, owner: dataops, alert_code: QUARANTINE_NEAR_THRESHOLD}
+        annotations:
+          summary: "Silver quarantine >= 80% of threshold: {{ $labels.table }}"
+          description: "Table {{ $labels.table }} quarantined {{ humanize $values.B.Value }}% of its allowed threshold in the latest run."
+          action: "Inspect quarantined rows on the Olist Pipeline dashboard before the next batch crosses the threshold."
+
+      - uid: pipeline-unresolved-run-blocking
+        title: "Unresolved run blocking pipeline"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "max by (layer, run_id) (lakehouse_unresolved_run)", instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+        for: 5m
+        noDataState: OK
+        execErrState: Alerting
+        labels: {severity: critical, owner: dataops, alert_code: RUN_BLOCKING}
+        annotations:
+          summary: "Unresolved {{ $labels.layer }} run blocking pipeline: {{ $labels.run_id }}"
+          description: "Run {{ $labels.run_id }} on layer {{ $labels.layer }} is unresolved and blocking subsequent runs of olist_lakehouse_pipeline."
+          action: "Either clear the failed task in the same DAG run to resume, or run DAG olist_recovery (action={{ $labels.layer }}_abandon, target_id={{ $labels.run_id }}, confirm_writer_stopped=true). See docs/runbook.md section 5."
+

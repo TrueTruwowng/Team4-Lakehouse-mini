@@ -1,0 +1,54 @@
+2026-12-10 07:21:00.338 INFO    ::group::Pre Execute
+2026-12-10 07:21:00.625 INFO    DAG bundles loaded: dags-folder
+2026-12-10 07:21:00.633 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 07:21:00.738 INFO    Worker startup parse complete
+2026-12-10 07:21:00.831 INFO    ::endgroup::
+2026-12-10 07:21:00.880 INFO    run_dbt.py silver audit --run-id c429f25b-122a-5fdd-9481-06cee4871427 --table customers
+2026-12-10 07:21:06.836 INFO    Running with dbt=1.12.7
+2026-12-10 07:21:12.712 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 07:21:14.156 INFO    1 of 9 START test not_null_customers__batch_id ................................. [RUN]
+2026-12-10 07:21:14.375 INFO    1 of 9 PASS not_null_customers__batch_id ....................................... [PASS in 0.22s]
+2026-12-10 07:21:14.378 INFO    2 of 9 START test not_null_customers__ingested_at .............................. [RUN]
+2026-12-10 07:21:14.617 INFO    2 of 9 PASS not_null_customers__ingested_at .................................... [PASS in 0.24s]
+2026-12-10 07:21:14.620 INFO    3 of 9 START test not_null_customers__source_scn ............................... [RUN]
+2026-12-10 07:21:14.770 INFO    3 of 9 PASS not_null_customers__source_scn ..................................... [PASS in 0.15s]
+2026-12-10 07:21:14.773 INFO    4 of 9 START test not_null_customers_customer_city ............................. [RUN]
+2026-12-10 07:21:14.889 INFO    4 of 9 PASS not_null_customers_customer_city ................................... [PASS in 0.11s]
+2026-12-10 07:21:14.891 INFO    5 of 9 START test not_null_customers_customer_id ............................... [RUN]
+2026-12-10 07:21:15.002 INFO    5 of 9 PASS not_null_customers_customer_id ..................................... [PASS in 0.11s]
+2026-12-10 07:21:15.005 INFO    6 of 9 START test not_null_customers_customer_state ............................ [RUN]
+2026-12-10 07:21:15.126 INFO    6 of 9 PASS not_null_customers_customer_state .................................. [PASS in 0.12s]
+2026-12-10 07:21:15.129 INFO    7 of 9 START test not_null_customers_customer_unique_id ........................ [RUN]
+2026-12-10 07:21:15.261 INFO    7 of 9 PASS not_null_customers_customer_unique_id .............................. [PASS in 0.13s]
+2026-12-10 07:21:15.264 INFO    8 of 9 START test not_null_customers_customer_zip_code_prefix .................. [RUN]
+2026-12-10 07:21:15.387 INFO    8 of 9 PASS not_null_customers_customer_zip_code_prefix ........................ [PASS in 0.12s]
+2026-12-10 07:21:15.390 INFO    9 of 9 START test unique_customers_customer_id ................................. [RUN]
+2026-12-10 07:21:17.218 INFO    9 of 9 PASS unique_customers_customer_id ....................................... [PASS in 1.83s]
+2026-12-10 07:21:17.477 INFO    Completed successfully
+2026-12-10 07:21:17.478 INFO    Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9
+2026-12-10 07:21:20.877 INFO    Running with dbt=1.12.7
+2026-12-10 07:21:27.029 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 07:21:28.413 INFO    1 of 2 START test assert_silver_full_contract .................................. [RUN]
+2026-12-10 07:21:40.666 INFO    1 of 2 PASS assert_silver_full_contract ........................................ [PASS in 12.25s]
+2026-12-10 07:21:40.668 INFO    2 of 2 START test assert_silver_quarantine_contract ............................ [RUN]
+2026-12-10 07:21:43.280 INFO    2 of 2 PASS assert_silver_quarantine_contract .................................. [PASS in 2.61s]
+2026-12-10 07:21:43.612 INFO    Completed successfully
+2026-12-10 07:21:43.612 INFO    Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+2026-12-10 07:21:46.396 INFO    Audit silver customers [OK]: đầu vào=2, chấp nhận=0, cách ly=2 (mới=2), ngưỡng dừng=1000, số dòng ứng viên=308278
+2026-12-10 07:21:46.396 INFO    Cách ly theo mã lỗi [customers]: INVALID_FORMAT=1, REQUIRED_NULL=1
+2026-12-10 07:21:46.396 INFO    Test đạt [silver customers] (11):
+  PASS assert_silver_full_contract — ứng viên khớp đúng tập kỳ vọng (payload_or_lineage), không trùng khóa chính (duplicate_pk), không lỗi cấu trúc (structural_invalid), không còn dòng mang mã lỗi trên Silver (row_quality_leak)
+  PASS assert_silver_quarantine_contract — quarantine khớp đúng tập dòng lỗi kỳ vọng (quarantine_payload_or_lineage), không trùng đầu vào, bảo toàn số dòng đầu vào = chấp nhận + cách ly, chưa vượt ngưỡng dừng (conservation_or_threshold)
+  PASS not_null_customers__batch_id
+  PASS not_null_customers__ingested_at
+  PASS not_null_customers__source_scn
+  PASS not_null_customers_customer_city
+  PASS not_null_customers_customer_id
+  PASS not_null_customers_customer_state
+  PASS not_null_customers_customer_unique_id
+  PASS not_null_customers_customer_zip_code_prefix
+  PASS unique_customers_customer_id
+2026-12-10 07:21:46.402 INFO    Done. Returned value was: {'run_id': 'c429f25b-122a-5fdd-9481-06cee4871427', 'layer': 'silver', 'step': 'audit', 'table': 'customers', 'status': 'OK', 'error': None, 'candidate_snapshot': '5055991643064893867', 'checks': {'row_count': 308278, 'input_count': 2, 'accepted_count': 0, 'rejected_count': 2, 'new_rejected_count': 2, 'previously_accepted_dead_count': 0, 'threshold_rows': 1000, 'tier': 'dim', 'rejected_by_reason': {'INVALID_FORMAT': 1, 'REQUIRED_NULL': 1}, 'warnings': {}, 'dbt_invocations': ['0ebc5483-2089-4e88-a419-509091473edb', 'bdaae7b6-b32c-40e5-bd96-58e28691fab5'], 'tests_total': 11, 'tests_passed': 11}, 'tests_passed': ['test.lakehouse.assert_silver_full_contract', 'test.lakehouse.assert_silver_quarantine_contract', 'test.lakehouse.not_null_customers__batch_id.ccd60d18e5', 'test.lakehouse.not_null_customers__ingested_at.359f5bad35', 'test.lakehouse.not_null_customers__source_scn.faeada6155', 'test.lakehouse.not_null_customers_customer_city.e83a5d624e', 'test.lakehouse.not_null_customers_customer_id.5c9bf9911d', 'test.lakehouse.not_null_customers_customer_state.b09e05e721', 'test.lakehouse.not_null_customers_customer_unique_id.2682f0775f', 'test.lakehouse.not_null_customers_customer_zip_code_prefix.6eebf797b7', 'test.lakehouse.unique_customers_customer_id.c5af1ff4b1']}
+2026-12-10 07:21:46.402 INFO    ::group::Post Execute
+2026-12-10 07:21:46.403 INFO    Pushing xcom
+2026-12-10 07:21:46.466 INFO    ::endgroup::

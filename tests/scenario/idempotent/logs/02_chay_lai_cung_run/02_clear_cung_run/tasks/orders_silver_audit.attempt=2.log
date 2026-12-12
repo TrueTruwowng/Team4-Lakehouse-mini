@@ -1,0 +1,11 @@
+2026-12-10 06:03:43.254 INFO    ::group::Pre Execute
+2026-12-10 06:03:43.431 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:03:43.434 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:03:43.487 INFO    Worker startup parse complete
+2026-12-10 06:03:43.533 INFO    ::endgroup::
+2026-12-10 06:03:43.557 INFO    run_dbt.py silver audit --run-id 6cbbab21-363a-54b2-87b0-4d4be361bd01 --table orders
+2026-12-10 06:03:44.378 INFO    Audit silver orders [ALREADY_DONE]: đầu vào=None, chấp nhận=None, cách ly=None (mới=None), ngưỡng dừng=None, số dòng ứng viên=None
+2026-12-10 06:03:53.173 INFO    Done. Returned value was: {'run_id': '6cbbab21-363a-54b2-87b0-4d4be361bd01', 'layer': 'silver', 'step': 'audit', 'table': 'orders', 'status': 'ALREADY_DONE', 'error': None}
+2026-12-10 06:03:53.173 INFO    ::group::Post Execute
+2026-12-10 06:03:53.174 INFO    Pushing xcom
+2026-12-10 06:03:53.221 INFO    ::endgroup::

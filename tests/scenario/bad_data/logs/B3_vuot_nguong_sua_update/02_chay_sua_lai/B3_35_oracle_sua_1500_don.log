@@ -1,0 +1,19 @@
+# ora tests/scenario/bad_data/sql/31_silver_fix_threshold.sql — bắt đầu 2026-12-10 15:28:42
+
+Session altered.
+
+
+1500 rows updated.
+
+
+Commit complete.
+
+
+INFO
+------------------------------------------------------------------------------
+B3-fix: 1500 đơn S3B-T đã sửa status
+
+1 row selected.
+
+
+# kết thúc 2026-12-10 15:28:44

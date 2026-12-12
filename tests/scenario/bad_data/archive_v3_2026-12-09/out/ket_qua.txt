@@ -1,0 +1,11 @@
+# 2026-12-09 16:41:07 SEAST - sql/20_run_rules.sql
++------------+-------------------------------+----------+----------+----------+----------------------------------------------------+
+|    bang    |            quy_tac            | ky_vong  | do_duoc  | ket_qua  |                      ghi_chu                       |
++------------+-------------------------------+----------+----------+----------+----------------------------------------------------+
+| customers  | blank_required (cu)           | 0        | 0        | PASS     | khong co dong nao city rong ma khong NULL          |
+| customers  | location_null_or_blank (moi)  | 3        | 3        | PASS     | zip NULL + city NULL + state rong                  |
+| customers  | state_format (moi)            | 2        | 2        | PASS     | state S1 + state rong                              |
+| customers  | zip_format (cu)               | 1        | 1        | PASS     | chi bat zip 4 chu so; zip NULL lot qua (ly do them quy tac moi) |
+| orders     | invalid_required (cu)         | 1        | 1        | PASS     | ngay 30/02 chuyen kieu thanh NULL                  |
+| orders     | purchase_out_of_range (moi)   | 2        | 2        | PASS     | nam 2099 + nam 1999 (ngay NULL khong tinh)         |
++------------+-------------------------------+----------+----------+----------+----------------------------------------------------+

@@ -1,0 +1,75 @@
+# ora tests/scenario/bad_data/sql/20_silver_bad_rows.sql — bắt đầu 2026-12-10 14:04:41
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+
+
+
+1 row selected.
+
+
+
+
+
+1 row selected.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+
+
+
+1 row selected.
+
+
+INFO
+--------------------------------------------------------------------------------
+B2: chèn 2 customers + 1 seller + 3 orders + 2 items + 2 payments + 2 reviews. S
+CN trước=  23445054 sau=  23445057
+
+
+1 row selected.
+
+
+# kết thúc 2026-12-10 14:04:43

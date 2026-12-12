@@ -1,0 +1,15 @@
+2026-12-10 03:52:29.753 INFO    ::group::Pre Execute
+2026-12-10 03:52:29.924 INFO    DAG bundles loaded: dags-folder
+2026-12-10 03:52:29.927 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 03:52:29.975 INFO    Worker startup parse complete
+2026-12-10 03:52:30.029 INFO    ::endgroup::
+2026-12-10 03:52:30.056 INFO    run_dbt.py silver audit --run-id c80191e3-3a8e-5761-af2d-53cb7182da34 --table product_category_name_translation
+2026-12-10 03:52:41.972 INFO    Completed successfully
+2026-12-10 03:52:41.972 INFO    Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=5
+2026-12-10 03:52:56.921 INFO    Completed successfully
+2026-12-10 03:52:56.923 INFO    Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+2026-12-10 03:52:59.222 INFO    Audit silver product_category_name_translation [OK]: đầu vào=71, chấp nhận=71, cách ly=0 (mới=0), ngưỡng dừng=1000, số dòng ứng viên=71
+2026-12-10 03:52:59.228 INFO    Done. Returned value was: {'run_id': 'c80191e3-3a8e-5761-af2d-53cb7182da34', 'layer': 'silver', 'step': 'audit', 'table': 'product_category_name_translation', 'status': 'OK', 'error': None, 'candidate_snapshot': '8284972305471036990', 'checks': {'row_count': 71, 'input_count': 71, 'accepted_count': 71, 'rejected_count': 0, 'new_rejected_count': 0, 'previously_accepted_dead_count': 0, 'threshold_rows': 1000, 'tier': 'dim', 'rejected_by_reason': {}, 'warnings': {}, 'dbt_invocations': ['9738d590-1b6c-40f8-bc63-194cf0f6a9e1', '64a76bc9-5a4c-4ba8-ba57-69c3b38fe932'], 'tests_total': 7, 'tests_passed': 7}}
+2026-12-10 03:52:59.229 INFO    ::group::Post Execute
+2026-12-10 03:52:59.229 INFO    Pushing xcom
+2026-12-10 03:52:59.345 INFO    ::endgroup::

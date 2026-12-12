@@ -1,0 +1,27 @@
+2026-12-10 06:39:45.677 INFO    ::group::Pre Execute
+2026-12-10 06:39:45.865 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:39:45.868 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:39:45.923 INFO    Worker startup parse complete
+2026-12-10 06:39:45.968 INFO    ::endgroup::
+2026-12-10 06:39:45.993 INFO    run_dbt.py silver audit --run-id fbb421e7-c424-5829-acde-5b680ff1f8ce --table customers
+2026-12-10 06:40:00.786 INFO    Completed successfully
+2026-12-10 06:40:00.786 INFO    Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9
+2026-12-10 06:40:32.545 INFO    Completed successfully
+2026-12-10 06:40:32.545 INFO    Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+2026-12-10 06:40:36.124 INFO    Audit silver customers [OK]: đầu vào=1, chấp nhận=1, cách ly=0 (mới=0), ngưỡng dừng=1000, số dòng ứng viên=308278
+2026-12-10 06:40:36.125 INFO    Test đạt [silver customers] (11):
+  PASS assert_silver_full_contract — ứng viên khớp đúng tập kỳ vọng (payload_or_lineage), không trùng khóa chính (duplicate_pk), không lỗi cấu trúc (structural_invalid), không còn dòng mang mã lỗi trên Silver (row_quality_leak)
+  PASS assert_silver_quarantine_contract — quarantine khớp đúng tập dòng lỗi kỳ vọng (quarantine_payload_or_lineage), không trùng đầu vào, bảo toàn số dòng đầu vào = chấp nhận + cách ly, chưa vượt ngưỡng dừng (conservation_or_threshold)
+  PASS not_null_customers__batch_id
+  PASS not_null_customers__ingested_at
+  PASS not_null_customers__source_scn
+  PASS not_null_customers_customer_city
+  PASS not_null_customers_customer_id
+  PASS not_null_customers_customer_state
+  PASS not_null_customers_customer_unique_id
+  PASS not_null_customers_customer_zip_code_prefix
+  PASS unique_customers_customer_id
+2026-12-10 06:40:36.142 INFO    Done. Returned value was: {'run_id': 'fbb421e7-c424-5829-acde-5b680ff1f8ce', 'layer': 'silver', 'step': 'audit', 'table': 'customers', 'status': 'OK', 'error': None, 'candidate_snapshot': '2044529297395447871', 'checks': {'row_count': 308278, 'input_count': 1, 'accepted_count': 1, 'rejected_count': 0, 'new_rejected_count': 0, 'previously_accepted_dead_count': 0, 'threshold_rows': 1000, 'tier': 'dim', 'rejected_by_reason': {}, 'warnings': {}, 'dbt_invocations': ['b13f361f-183d-4065-bc88-bc67fa622f0b', 'c8132a68-b4de-4920-b0e3-0e20478dafb1'], 'tests_total': 11, 'tests_passed': 11}, 'tests_passed': ['test.lakehouse.assert_silver_full_contract', 'test.lakehouse.assert_silver_quarantine_contract', 'test.lakehouse.not_null_customers__batch_id.ccd60d18e5', 'test.lakehouse.not_null_customers__ingested_at.359f5bad35', 'test.lakehouse.not_null_customers__source_scn.faeada6155', 'test.lakehouse.not_null_customers_customer_city.e83a5d624e', 'test.lakehouse.not_null_customers_customer_id.5c9bf9911d', 'test.lakehouse.not_null_customers_customer_state.b09e05e721', 'test.lakehouse.not_null_customers_customer_unique_id.2682f0775f', 'test.lakehouse.not_null_customers_customer_zip_code_prefix.6eebf797b7', 'test.lakehouse.unique_customers_customer_id.c5af1ff4b1']}
+2026-12-10 06:40:36.143 INFO    ::group::Post Execute
+2026-12-10 06:40:36.143 INFO    Pushing xcom
+2026-12-10 06:40:36.222 INFO    ::endgroup::

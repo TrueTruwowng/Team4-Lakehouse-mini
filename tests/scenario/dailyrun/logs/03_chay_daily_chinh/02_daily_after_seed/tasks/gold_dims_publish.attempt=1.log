@@ -1,0 +1,21 @@
+2026-12-10 04:47:07.091 INFO    ::group::Pre Execute
+2026-12-10 04:47:07.267 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:47:07.269 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:47:07.315 INFO    Worker startup parse complete
+2026-12-10 04:47:07.359 INFO    ::endgroup::
+2026-12-10 04:47:07.391 INFO    run_dbt.py gold publish --run-id fc4bae3b-f06f-5430-aebf-45b2dbd4095f --tier dims
+2026-12-10 04:47:11.017 INFO    Gold publish dims [OK] run_id=fc4bae3b-f06f-5430-aebf-45b2dbd4095f
+Bảng                Trước      Sau  Chênh lệch
+----------------  -------  -------  ----------
+dim_category           74       74           0
+dim_customer      108.277  118.277     +10.000
+dim_date            3.772    3.772           0
+dim_order_status        9        9           0
+dim_payment_type        6        6           0
+dim_product        32.959   33.259        +300
+dim_seller          3.101    3.151         +50
+TỔNG              148.198  158.548     +10.350
+2026-12-10 04:47:11.017 INFO    Done. Returned value was: {'run_id': 'fc4bae3b-f06f-5430-aebf-45b2dbd4095f', 'layer': 'gold', 'step': 'publish', 'table': 'dims', 'status': 'OK', 'error': None, 'snapshots': {'dim_category': '2629925683202135362', 'dim_customer': '8732268351410072920', 'dim_date': '447588035428312760', 'dim_order_status': '7873619020259817116', 'dim_payment_type': '2215298786968597142', 'dim_product': '6595535376410076197', 'dim_seller': '7199417967712291366'}, 'detail': {'dim_category': 'published', 'dim_customer': 'published', 'dim_date': 'published', 'dim_order_status': 'published', 'dim_payment_type': 'published', 'dim_product': 'published', 'dim_seller': 'published'}, 'changes': [{'table': 'dim_category', 'before': 74, 'after': 74, 'net': 0}, {'table': 'dim_customer', 'before': 108277, 'after': 118277, 'net': 10000}, {'table': 'dim_date', 'before': 3772, 'after': 3772, 'net': 0}, {'table': 'dim_order_status', 'before': 9, 'after': 9, 'net': 0}, {'table': 'dim_payment_type', 'before': 6, 'after': 6, 'net': 0}, {'table': 'dim_product', 'before': 32959, 'after': 33259, 'net': 300}, {'table': 'dim_seller', 'before': 3101, 'after': 3151, 'net': 50}]}
+2026-12-10 04:47:11.018 INFO    ::group::Post Execute
+2026-12-10 04:47:11.018 INFO    Pushing xcom
+2026-12-10 04:47:11.074 INFO    ::endgroup::

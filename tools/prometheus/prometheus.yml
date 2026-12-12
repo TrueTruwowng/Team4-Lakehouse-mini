@@ -1,0 +1,77 @@
+# Prometheus chỉ scrape và lưu số liệu. Mọi quy tắc cảnh báo nằm trong Grafana (grafana/provisioning/alerting).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    scheme: https
+    tls_config:
+      insecure_skip_verify: true
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Số liệu cấp cụm MinIO, lấy qua cổng chung nginx.
+  - job_name: minio-cluster
+    scheme: https
+    tls_config:
+      insecure_skip_verify: true
+    metrics_path: /minio/v2/metrics/cluster
+    static_configs:
+      - targets: ["minio:9000"]
+
+  # Số liệu từng node MinIO.
+  - job_name: minio-node
+    scheme: https
+    tls_config:
+      insecure_skip_verify: true
+    metrics_path: /minio/v2/metrics/node
+    static_configs:
+      - targets: ["minio1:9000", "minio2:9000", "minio3:9000", "minio4:9000"]
+
+  # Số liệu do script điều phối và bộ DQ đẩy lên. honor_labels giữ nhãn job do script đặt.
+  - job_name: pushgateway
+    honor_labels: true
+    scheme: https
+    tls_config:
+      insecure_skip_verify: true
+    static_configs:
+      - targets: ["pushgateway-tls-proxy:9443"]
+
+  # Spark Thrift Server (engine của dbt): số liệu driver và executor.
+  - job_name: spark-driver
+    metrics_path: /metrics/prometheus
+    static_configs:
+      - targets: ["spark-thrift-1:4040"]
+
+  - job_name: spark-executors
+    metrics_path: /metrics/executors/prometheus
+    static_configs:
+      - targets: ["spark-thrift-1:4040"]
+
+  - job_name: grafana
+    scheme: https
+    tls_config:
+      insecure_skip_verify: true
+    static_configs:
+      - targets: ["grafana:3000"]
+
+  # Trino metrics use HTTPS and a dedicated password-authenticated monitoring user.
+  - job_name: trino
+    scheme: https
+    metrics_path: /metrics
+    basic_auth:
+      username: prometheus
+      password_file: /etc/prometheus/secrets/password
+    tls_config:
+      # Trino's local lab certificate is self-signed and does not include the Docker DNS name.
+      insecure_skip_verify: true
+    static_configs:
+      - targets: ["trino:8443"]
+
+  # cAdvisor (CPU/RAM từng container) chỉ chạy khi bật profile `resources`. Khi không bật, target này DOWN;
+  # rule cảnh báo "Dịch vụ chết" đã loại job cadvisor (up{job!="cadvisor"}) nên không báo giả.
+  - job_name: cadvisor
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["cadvisor:8080"]

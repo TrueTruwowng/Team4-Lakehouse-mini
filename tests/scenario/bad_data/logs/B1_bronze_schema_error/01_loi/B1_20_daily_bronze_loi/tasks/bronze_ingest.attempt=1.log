@@ -1,0 +1,207 @@
+2026-12-10 06:23:28.946 INFO    ::group::Pre Execute
+2026-12-10 06:23:29.177 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:23:29.180 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:23:29.340 INFO    Worker startup parse complete
+2026-12-10 06:23:29.384 INFO    ::endgroup::
+2026-12-10 06:23:39.077 INFO    Command: spark-submit --master spark://spark-master-1:7077 --deploy-mode client --name olist-bronze-incremental --py-files /tmp/olist_bronze_ingest_82.zip /opt/airflow/spark-jobs/ingest_olist.py incremental --batch-id fd885b1c-eb5c-5cae-8775-e20abf62277f
+2026-12-10 06:23:44.740 INFO    	com.oracle.database.jdbc#ojdbc11;23.26.3.0.0 from central in [default]
+2026-12-10 06:23:44.740 INFO    	org.apache.iceberg#iceberg-aws-bundle;1.8.1 from central in [default]
+2026-12-10 06:23:44.740 INFO    	org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.8.1 from central in [default]
+2026-12-10 06:23:44.740 INFO    	org.checkerframework#checker-qual;3.55.1 from central in [default]
+2026-12-10 06:23:44.741 INFO    	org.postgresql#postgresql;42.7.14 from central in [default]
+2026-12-10 06:23:45.353 WARNING 26/12/10 06:23:45 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-10 06:23:48.292 INFO    26/12/10 06:23:48 INFO SparkContext: Running Spark version 3.5.5
+2026-12-10 06:23:48.292 INFO    26/12/10 06:23:48 INFO SparkContext: OS info Linux, 5.15.167.4-microsoft-standard-WSL2, amd64
+2026-12-10 06:23:48.330 INFO    26/12/10 06:23:48 INFO SparkContext: Java version 17.0.21.1
+2026-12-10 06:23:48.361 INFO    26/12/10 06:23:48 INFO ResourceUtils: ==============================================================
+2026-12-10 06:23:48.362 INFO    26/12/10 06:23:48 INFO ResourceUtils: No custom resources configured for spark.driver.
+2026-12-10 06:23:48.362 INFO    26/12/10 06:23:48 INFO ResourceUtils: ==============================================================
+2026-12-10 06:23:48.363 INFO    26/12/10 06:23:48 INFO SparkContext: Submitted application: olist-oracle-bronze-incremental
+2026-12-10 06:23:48.467 INFO    26/12/10 06:23:48 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 512, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+2026-12-10 06:23:48.479 INFO    26/12/10 06:23:48 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+2026-12-10 06:23:48.481 INFO    26/12/10 06:23:48 INFO ResourceProfileManager: Added ResourceProfile id: 0
+2026-12-10 06:23:48.611 INFO    26/12/10 06:23:48 INFO SecurityManager: Changing view acls to: airflow
+2026-12-10 06:23:48.612 INFO    26/12/10 06:23:48 INFO SecurityManager: Changing modify acls to: airflow
+2026-12-10 06:23:48.620 INFO    26/12/10 06:23:48 INFO SecurityManager: Changing view acls groups to: 
+2026-12-10 06:23:48.620 INFO    26/12/10 06:23:48 INFO SecurityManager: Changing modify acls groups to: 
+2026-12-10 06:23:48.621 INFO    26/12/10 06:23:48 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: airflow; groups with view permissions: EMPTY; users with modify permissions: airflow; groups with modify permissions: EMPTY
+2026-12-10 06:23:49.135 INFO    26/12/10 06:23:49 INFO Utils: Successfully started service 'sparkDriver' on port 46475.
+2026-12-10 06:23:49.233 INFO    26/12/10 06:23:49 INFO SparkEnv: Registering MapOutputTracker
+2026-12-10 06:23:49.268 INFO    26/12/10 06:23:49 INFO SparkEnv: Registering BlockManagerMaster
+2026-12-10 06:23:49.345 INFO    26/12/10 06:23:49 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+2026-12-10 06:23:49.346 INFO    26/12/10 06:23:49 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+2026-12-10 06:23:49.352 INFO    26/12/10 06:23:49 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+2026-12-10 06:23:49.433 INFO    26/12/10 06:23:49 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-68909b56-8cbe-48d6-8d43-48044905818c
+2026-12-10 06:23:49.454 INFO    26/12/10 06:23:49 INFO MemoryStore: MemoryStore started with capacity 117.0 MiB
+2026-12-10 06:23:49.479 INFO    26/12/10 06:23:49 INFO SparkEnv: Registering OutputCommitCoordinator
+2026-12-10 06:23:49.766 INFO    26/12/10 06:23:49 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+2026-12-10 06:23:49.850 INFO    26/12/10 06:23:49 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+2026-12-10 06:23:49.897 INFO    26/12/10 06:23:49 INFO SparkContext: Added JAR file:///opt/airflow/ivy/jars/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar at spark://337f64a4233a:46475/jars/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar with timestamp 1796883828280
+2026-12-10 06:23:49.897 INFO    26/12/10 06:23:49 INFO SparkContext: Added JAR file:///opt/airflow/ivy/jars/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar at spark://337f64a4233a:46475/jars/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar with timestamp 1796883828280
+2026-12-10 06:23:49.897 INFO    26/12/10 06:23:49 INFO SparkContext: Added JAR file:///opt/airflow/ivy/jars/org.postgresql_postgresql-42.7.14.jar at spark://337f64a4233a:46475/jars/org.postgresql_postgresql-42.7.14.jar with timestamp 1796883828280
+2026-12-10 06:23:49.898 INFO    26/12/10 06:23:49 INFO SparkContext: Added JAR file:///opt/airflow/ivy/jars/com.oracle.database.jdbc_ojdbc11-23.26.3.0.0.jar at spark://337f64a4233a:46475/jars/com.oracle.database.jdbc_ojdbc11-23.26.3.0.0.jar with timestamp 1796883828280
+2026-12-10 06:23:49.898 INFO    26/12/10 06:23:49 INFO SparkContext: Added JAR file:///opt/airflow/ivy/jars/org.checkerframework_checker-qual-3.55.1.jar at spark://337f64a4233a:46475/jars/org.checkerframework_checker-qual-3.55.1.jar with timestamp 1796883828280
+2026-12-10 06:23:49.932 INFO    26/12/10 06:23:49 INFO SparkContext: Added file file:///tmp/olist_bronze_ingest_82.zip at spark://337f64a4233a:46475/files/olist_bronze_ingest_82.zip with timestamp 1796883828280
+2026-12-10 06:23:49.933 INFO    26/12/10 06:23:49 INFO Utils: Copying /tmp/olist_bronze_ingest_82.zip to /tmp/spark-347531ec-22db-4532-95b5-7bfe7e43b6fe/userFiles-88c4da66-e427-4d4e-90d5-e221d607a9fc/olist_bronze_ingest_82.zip
+2026-12-10 06:23:49.945 INFO    26/12/10 06:23:49 INFO SparkContext: Added file file:///opt/airflow/ivy/jars/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar at spark://337f64a4233a:46475/files/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar with timestamp 1796883828280
+2026-12-10 06:23:49.946 INFO    26/12/10 06:23:49 INFO Utils: Copying /opt/airflow/ivy/jars/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar to /tmp/spark-347531ec-22db-4532-95b5-7bfe7e43b6fe/userFiles-88c4da66-e427-4d4e-90d5-e221d607a9fc/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar
+2026-12-10 06:23:50.159 INFO    26/12/10 06:23:50 INFO SparkContext: Added file file:///opt/airflow/ivy/jars/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar at spark://337f64a4233a:46475/files/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar with timestamp 1796883828280
+2026-12-10 06:23:50.159 INFO    26/12/10 06:23:50 INFO Utils: Copying /opt/airflow/ivy/jars/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar to /tmp/spark-347531ec-22db-4532-95b5-7bfe7e43b6fe/userFiles-88c4da66-e427-4d4e-90d5-e221d607a9fc/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar
+2026-12-10 06:23:51.580 INFO    26/12/10 06:23:51 INFO SparkContext: Added file file:///opt/airflow/ivy/jars/org.postgresql_postgresql-42.7.14.jar at spark://337f64a4233a:46475/files/org.postgresql_postgresql-42.7.14.jar with timestamp 1796883828280
+2026-12-10 06:23:51.580 INFO    26/12/10 06:23:51 INFO Utils: Copying /opt/airflow/ivy/jars/org.postgresql_postgresql-42.7.14.jar to /tmp/spark-347531ec-22db-4532-95b5-7bfe7e43b6fe/userFiles-88c4da66-e427-4d4e-90d5-e221d607a9fc/org.postgresql_postgresql-42.7.14.jar
+2026-12-10 06:23:51.598 INFO    26/12/10 06:23:51 INFO SparkContext: Added file file:///opt/airflow/ivy/jars/com.oracle.database.jdbc_ojdbc11-23.26.3.0.0.jar at spark://337f64a4233a:46475/files/com.oracle.database.jdbc_ojdbc11-23.26.3.0.0.jar with timestamp 1796883828280
+2026-12-10 06:23:51.598 INFO    26/12/10 06:23:51 INFO Utils: Copying /opt/airflow/ivy/jars/com.oracle.database.jdbc_ojdbc11-23.26.3.0.0.jar to /tmp/spark-347531ec-22db-4532-95b5-7bfe7e43b6fe/userFiles-88c4da66-e427-4d4e-90d5-e221d607a9fc/com.oracle.database.jdbc_ojdbc11-23.26.3.0.0.jar
+2026-12-10 06:23:51.700 INFO    26/12/10 06:23:51 INFO SparkContext: Added file file:///opt/airflow/ivy/jars/org.checkerframework_checker-qual-3.55.1.jar at spark://337f64a4233a:46475/files/org.checkerframework_checker-qual-3.55.1.jar with timestamp 1796883828280
+2026-12-10 06:23:51.700 INFO    26/12/10 06:23:51 INFO Utils: Copying /opt/airflow/ivy/jars/org.checkerframework_checker-qual-3.55.1.jar to /tmp/spark-347531ec-22db-4532-95b5-7bfe7e43b6fe/userFiles-88c4da66-e427-4d4e-90d5-e221d607a9fc/org.checkerframework_checker-qual-3.55.1.jar
+2026-12-10 06:23:51.925 INFO    26/12/10 06:23:51 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master-1:7077...
+2026-12-10 06:23:51.978 INFO    26/12/10 06:23:51 INFO TransportClientFactory: Successfully created connection to spark-master-1/172.26.0.3:7077 after 30 ms (0 ms spent in bootstraps)
+2026-12-10 06:23:52.276 INFO    26/12/10 06:23:52 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261210062352-0003
+2026-12-10 06:23:52.284 INFO    26/12/10 06:23:52 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33373.
+2026-12-10 06:23:52.284 INFO    26/12/10 06:23:52 INFO NettyBlockTransferService: Server created on 337f64a4233a:33373
+2026-12-10 06:23:52.286 INFO    26/12/10 06:23:52 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+2026-12-10 06:23:52.294 INFO    26/12/10 06:23:52 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 337f64a4233a, 33373, None)
+2026-12-10 06:23:52.296 INFO    26/12/10 06:23:52 INFO BlockManagerMasterEndpoint: Registering block manager 337f64a4233a:33373 with 117.0 MiB RAM, BlockManagerId(driver, 337f64a4233a, 33373, None)
+2026-12-10 06:23:52.299 INFO    26/12/10 06:23:52 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 337f64a4233a, 33373, None)
+2026-12-10 06:23:52.300 INFO    26/12/10 06:23:52 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 337f64a4233a, 33373, None)
+2026-12-10 06:23:52.358 INFO    26/12/10 06:23:52 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261210062352-0003/0 on worker-20261210055628-172.26.0.15-45859 (172.26.0.15:45859) with 1 core(s)
+2026-12-10 06:23:52.360 INFO    26/12/10 06:23:52 INFO StandaloneSchedulerBackend: Granted executor ID app-20261210062352-0003/0 on hostPort 172.26.0.15:45859 with 1 core(s), 512.0 MiB RAM
+2026-12-10 06:23:52.360 INFO    26/12/10 06:23:52 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261210062352-0003/1 on worker-20261210055628-172.26.0.5-40775 (172.26.0.5:40775) with 1 core(s)
+2026-12-10 06:23:52.360 INFO    26/12/10 06:23:52 INFO StandaloneSchedulerBackend: Granted executor ID app-20261210062352-0003/1 on hostPort 172.26.0.5:40775 with 1 core(s), 512.0 MiB RAM
+2026-12-10 06:23:52.934 INFO    26/12/10 06:23:52 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261210062352-0003/0 is now RUNNING
+2026-12-10 06:23:52.957 INFO    26/12/10 06:23:52 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+2026-12-10 06:23:53.026 INFO    26/12/10 06:23:53 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261210062352-0003/1 is now RUNNING
+2026-12-10 06:23:58.668 INFO    {"at": "2026-12-10T06:23:58.668141+00:00", "job": "olist_oracle_bronze", "event": "run_started", "batch_id": "fd885b1c-eb5c-5cae-8775-e20abf62277f", "run_id": "fce79d01-7edd-4338-9b3b-92e279369d1d", "mode": "INCREMENTAL", "source_scn": 23441113, "scn_from": 23440429, "lookback_scn": null, "baseline_batch_id": "c80191e3-3a8e-5761-af2d-53cb7182da34", "source_profile": "olist", "contract_version": "olist-v6-upsert-only"}
+2026-12-10 06:24:43.788 WARNING 26/12/10 06:24:43 WARN CacheManager: Asked to cache already cached data.
+2026-12-10 06:24:58.131 INFO    {"at": "2026-12-10T06:24:58.130710+00:00", "job": "olist_oracle_bronze", "event": "table_checked", "batch_id": "fd885b1c-eb5c-5cae-8775-e20abf62277f", "run_id": "fce79d01-7edd-4338-9b3b-92e279369d1d", "mode": "INCREMENTAL", "table": "product_category_name_translation", "scn_from": 23440429, "lookback_scn": null, "source_scn": 23441113, "source_count": 0, "captured_count": 0, "deleted_keys_ignored": 0, "snapshot_id": 8965663336822551374, "result_kind": "DATA", "target_count": 71, "changes": {"upsert_count": 0, "delta_count": 0, "deleted_keys_ignored": 0, "required_null_warnings": 0, "delta_operations_valid": true, "before_count": 71}, "seconds": 55.26}
+2026-12-10 06:25:46.249 WARNING 26/12/10 06:25:46 WARN S3FileIO: Unclosed S3FileIO instance created by:
+2026-12-10 06:25:46.249 INFO    	org.apache.iceberg.aws.s3.S3FileIO.initialize(S3FileIO.java:371)
+2026-12-10 06:25:46.249 INFO    	org.apache.iceberg.CatalogUtil.loadFileIO(CatalogUtil.java:369)
+2026-12-10 06:25:46.249 INFO    	org.apache.iceberg.jdbc.JdbcCatalog.initialize(JdbcCatalog.java:132)
+2026-12-10 06:25:46.249 INFO    	org.apache.iceberg.CatalogUtil.loadCatalog(CatalogUtil.java:274)
+2026-12-10 06:25:46.250 INFO    	org.apache.iceberg.CatalogUtil.buildIcebergCatalog(CatalogUtil.java:328)
+2026-12-10 06:25:46.250 INFO    	org.apache.iceberg.spark.SparkCatalog.buildIcebergCatalog(SparkCatalog.java:153)
+2026-12-10 06:25:46.250 INFO    	org.apache.iceberg.spark.SparkCatalog.initialize(SparkCatalog.java:752)
+2026-12-10 06:25:46.250 INFO    	org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:65)
+2026-12-10 06:25:46.250 INFO    	org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:54)
+2026-12-10 06:25:46.250 INFO    	scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:86)
+2026-12-10 06:25:46.250 INFO    	org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:54)
+2026-12-10 06:25:46.250 INFO    	org.apache.spark.sql.connector.catalog.CatalogManager.currentCatalog(CatalogManager.scala:135)
+2026-12-10 06:25:46.250 INFO    	org.apache.spark.sql.connector.catalog.CatalogManager.currentNamespace(CatalogManager.scala:94)
+2026-12-10 06:25:46.250 INFO    	org.apache.spark.sql.catalyst.optimizer.ReplaceCurrentLike.apply(finishAnalysis.scala:143)
+2026-12-10 06:25:46.250 INFO    	org.apache.spark.sql.catalyst.optimizer.ReplaceCurrentLike.apply(finishAnalysis.scala:140)
+2026-12-10 06:25:46.250 INFO    	org.apache.spark.sql.catalyst.optimizer.Optimizer$FinishAnalysis$.$anonfun$apply$1(Optimizer.scala:296)
+2026-12-10 06:25:46.250 INFO    	scala.collection.LinearSeqOptimized.foldLeft(LinearSeqOptimized.scala:126)
+2026-12-10 06:25:46.251 INFO    	scala.collection.LinearSeqOptimized.foldLeft$(LinearSeqOptimized.scala:122)
+2026-12-10 06:25:46.251 INFO    	scala.collection.immutable.List.foldLeft(List.scala:91)
+2026-12-10 06:25:46.251 INFO    	org.apache.spark.sql.catalyst.optimizer.Optimizer$FinishAnalysis$.apply(Optimizer.scala:296)
+2026-12-10 06:25:46.251 INFO    	org.apache.spark.sql.catalyst.optimizer.Optimizer$FinishAnalysis$.apply(Optimizer.scala:276)
+2026-12-10 06:25:46.251 INFO    	org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:222)
+2026-12-10 06:25:46.251 INFO    	scala.collection.IndexedSeqOptimized.foldLeft(IndexedSeqOptimized.scala:60)
+2026-12-10 06:25:46.251 INFO    	scala.collection.IndexedSeqOptimized.foldLeft$(IndexedSeqOptimized.scala:68)
+2026-12-10 06:25:46.251 INFO    	scala.collection.mutable.WrappedArray.foldLeft(WrappedArray.scala:38)
+2026-12-10 06:25:46.251 INFO    	org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:219)
+2026-12-10 06:25:46.251 INFO    	org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:211)
+2026-12-10 06:25:46.251 INFO    	scala.collection.immutable.List.foreach(List.scala:431)
+2026-12-10 06:25:46.251 INFO    	org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:211)
+2026-12-10 06:25:46.252 INFO    	org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:182)
+2026-12-10 06:25:46.252 INFO    	org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+2026-12-10 06:25:46.252 INFO    	org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:182)
+2026-12-10 06:25:46.252 INFO    	org.apache.spark.sql.execution.QueryExecution.$anonfun$optimizedPlan$1(QueryExecution.scala:152)
+2026-12-10 06:25:46.252 INFO    	org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:138)
+2026-12-10 06:25:46.252 INFO    	org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:219)
+2026-12-10 06:25:46.252 INFO    	org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+2026-12-10 06:25:46.252 INFO    	org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:219)
+2026-12-10 06:25:46.252 INFO    	org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+2026-12-10 06:25:46.253 INFO    	org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:218)
+2026-12-10 06:25:46.253 INFO    	org.apache.spark.sql.execution.QueryExecution.optimizedPlan$lzycompute(QueryExecution.scala:148)
+2026-12-10 06:25:46.253 INFO    	org.apache.spark.sql.execution.QueryExecution.optimizedPlan(QueryExecution.scala:144)
+2026-12-10 06:25:46.253 INFO    	org.apache.spark.sql.execution.columnar.InMemoryRelation$.apply(InMemoryRelation.scala:335)
+2026-12-10 06:25:46.253 INFO    	org.apache.spark.sql.execution.CacheManager.$anonfun$cacheQuery$2(CacheManager.scala:127)
+2026-12-10 06:25:46.253 INFO    	org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+2026-12-10 06:25:46.253 INFO    	org.apache.spark.sql.execution.CacheManager.cacheQuery(CacheManager.scala:122)
+2026-12-10 06:25:46.253 INFO    	org.apache.spark.sql.execution.CacheManager.cacheQuery(CacheManager.scala:93)
+2026-12-10 06:25:46.253 INFO    	org.apache.spark.sql.Dataset.persist(Dataset.scala:3797)
+2026-12-10 06:25:46.253 INFO    	java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+2026-12-10 06:25:46.254 INFO    	java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+2026-12-10 06:25:46.254 INFO    	java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+2026-12-10 06:25:46.254 INFO    	java.base/java.lang.reflect.Method.invoke(Unknown Source)
+2026-12-10 06:25:46.254 INFO    	py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+2026-12-10 06:25:46.254 INFO    	py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+2026-12-10 06:25:46.254 INFO    	py4j.Gateway.invoke(Gateway.java:282)
+2026-12-10 06:25:46.254 INFO    	py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+2026-12-10 06:25:46.254 INFO    	py4j.commands.CallCommand.execute(CallCommand.java:79)
+2026-12-10 06:25:46.255 INFO    	py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+2026-12-10 06:25:46.255 INFO    	py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+2026-12-10 06:25:46.255 INFO    	java.base/java.lang.Thread.run(Unknown Source)
+2026-12-10 06:25:46.255 WARNING 26/12/10 06:25:46 WARN S3FileIO: Unclosed S3FileIO instance created by:
+2026-12-10 06:25:46.255 INFO    	org.apache.iceberg.aws.s3.S3FileIO.initialize(S3FileIO.java:371)
+2026-12-10 06:25:46.255 INFO    	org.apache.iceberg.CatalogUtil.loadFileIO(CatalogUtil.java:369)
+2026-12-10 06:25:46.255 INFO    	org.apache.iceberg.jdbc.JdbcCatalog.initialize(JdbcCatalog.java:132)
+2026-12-10 06:25:46.259 INFO    	org.apache.iceberg.CatalogUtil.loadCatalog(CatalogUtil.java:274)
+2026-12-10 06:25:46.260 INFO    	org.apache.iceberg.CatalogUtil.buildIcebergCatalog(CatalogUtil.java:328)
+2026-12-10 06:25:46.260 INFO    	org.apache.iceberg.spark.SparkCatalog.buildIcebergCatalog(SparkCatalog.java:153)
+2026-12-10 06:25:46.260 INFO    	org.apache.iceberg.spark.SparkCatalog.initialize(SparkCatalog.java:752)
+2026-12-10 06:25:46.260 INFO    	org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:65)
+2026-12-10 06:25:46.260 INFO    	org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:54)
+2026-12-10 06:25:46.260 INFO    	scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:86)
+2026-12-10 06:25:46.261 INFO    	org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:54)
+2026-12-10 06:25:46.261 INFO    	org.apache.spark.sql.connector.catalog.CatalogManager.currentCatalog(CatalogManager.scala:135)
+2026-12-10 06:25:46.261 INFO    	org.apache.spark.sql.connector.catalog.CatalogManager.currentNamespace(CatalogManager.scala:94)
+2026-12-10 06:25:46.261 INFO    	org.apache.spark.sql.catalyst.optimizer.ReplaceCurrentLike.apply(finishAnalysis.scala:143)
+2026-12-10 06:25:46.261 INFO    	org.apache.spark.sql.catalyst.optimizer.ReplaceCurrentLike.apply(finishAnalysis.scala:140)
+2026-12-10 06:25:46.261 INFO    	org.apache.spark.sql.catalyst.optimizer.Optimizer$FinishAnalysis$.$anonfun$apply$1(Optimizer.scala:296)
+2026-12-10 06:25:46.262 INFO    	scala.collection.LinearSeqOptimized.foldLeft(LinearSeqOptimized.scala:126)
+2026-12-10 06:25:46.262 INFO    	scala.collection.LinearSeqOptimized.foldLeft$(LinearSeqOptimized.scala:122)
+2026-12-10 06:25:46.262 INFO    	scala.collection.immutable.List.foldLeft(List.scala:91)
+2026-12-10 06:25:46.262 INFO    	org.apache.spark.sql.catalyst.optimizer.Optimizer$FinishAnalysis$.apply(Optimizer.scala:296)
+2026-12-10 06:25:46.262 INFO    	org.apache.spark.sql.catalyst.optimizer.Optimizer$FinishAnalysis$.apply(Optimizer.scala:276)
+2026-12-10 06:25:46.262 INFO    	org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:222)
+2026-12-10 06:25:46.262 INFO    	scala.collection.IndexedSeqOptimized.foldLeft(IndexedSeqOptimized.scala:60)
+2026-12-10 06:25:46.262 INFO    	scala.collection.IndexedSeqOptimized.foldLeft$(IndexedSeqOptimized.scala:68)
+2026-12-10 06:25:46.262 INFO    	scala.collection.mutable.WrappedArray.foldLeft(WrappedArray.scala:38)
+2026-12-10 06:25:46.263 INFO    	org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:219)
+2026-12-10 06:25:46.263 INFO    	org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:211)
+2026-12-10 06:25:46.263 INFO    	scala.collection.immutable.List.foreach(List.scala:431)
+2026-12-10 06:25:46.263 INFO    	org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:211)
+2026-12-10 06:25:46.263 INFO    	org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:182)
+2026-12-10 06:25:46.263 INFO    	org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+2026-12-10 06:25:46.263 INFO    	org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:182)
+2026-12-10 06:25:46.264 INFO    	org.apache.spark.sql.execution.QueryExecution.$anonfun$optimizedPlan$1(QueryExecution.scala:152)
+2026-12-10 06:25:46.264 INFO    	org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:138)
+2026-12-10 06:25:46.264 INFO    	org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:219)
+2026-12-10 06:25:46.264 INFO    	org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+2026-12-10 06:25:46.264 INFO    	org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:219)
+2026-12-10 06:25:46.264 INFO    	org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+2026-12-10 06:25:46.264 INFO    	org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:218)
+2026-12-10 06:25:46.265 INFO    	org.apache.spark.sql.execution.QueryExecution.optimizedPlan$lzycompute(QueryExecution.scala:148)
+2026-12-10 06:25:46.265 INFO    	org.apache.spark.sql.execution.QueryExecution.optimizedPlan(QueryExecution.scala:144)
+2026-12-10 06:25:46.265 INFO    	org.apache.spark.sql.execution.columnar.InMemoryRelation$.apply(InMemoryRelation.scala:335)
+2026-12-10 06:25:46.265 INFO    	org.apache.spark.sql.execution.CacheManager.$anonfun$cacheQuery$2(CacheManager.scala:127)
+2026-12-10 06:25:46.265 INFO    	org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+2026-12-10 06:25:46.265 INFO    	org.apache.spark.sql.execution.CacheManager.cacheQuery(CacheManager.scala:122)
+2026-12-10 06:25:46.265 INFO    	org.apache.spark.sql.execution.CacheManager.cacheQuery(CacheManager.scala:93)
+2026-12-10 06:25:46.266 INFO    	org.apache.spark.sql.Dataset.persist(Dataset.scala:3797)
+2026-12-10 06:25:46.266 INFO    	java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+2026-12-10 06:25:46.266 INFO    	java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+2026-12-10 06:25:46.266 INFO    	java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+2026-12-10 06:25:46.266 INFO    	java.base/java.lang.reflect.Method.invoke(Unknown Source)
+2026-12-10 06:25:46.266 INFO    	py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+2026-12-10 06:25:46.266 INFO    	py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+2026-12-10 06:25:46.266 INFO    	py4j.Gateway.invoke(Gateway.java:282)
+2026-12-10 06:25:46.266 INFO    	py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+2026-12-10 06:25:46.267 INFO    	py4j.commands.CallCommand.execute(CallCommand.java:79)
+2026-12-10 06:25:46.267 INFO    	py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+2026-12-10 06:25:46.267 INFO    	py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+2026-12-10 06:25:46.267 INFO    	java.base/java.lang.Thread.run(Unknown Source)
+2026-12-10 06:25:51.667 INFO    {"at": "2026-12-10T06:25:51.666596+00:00", "job": "olist_oracle_bronze", "event": "table_checked", "batch_id": "fd885b1c-eb5c-5cae-8775-e20abf62277f", "run_id": "fce79d01-7edd-4338-9b3b-92e279369d1d", "mode": "INCREMENTAL", "table": "customers", "scn_from": 23440429, "lookback_scn": null, "source_scn": 23441113, "source_count": 1, "captured_count": 1, "deleted_keys_ignored": 0, "snapshot_id": 3713002650589685134, "result_kind": "DATA", "target_count": 308278, "changes": {"upsert_count": 1, "delta_count": 1, "deleted_keys_ignored": 0, "required_null_warnings": 0, "delta_operations_valid": true, "before_count": 308277}, "seconds": 52.51}
+2026-12-10 06:25:56.578 WARNING 26/12/10 06:25:56 WARN CacheManager: Asked to cache already cached data.
+2026-12-10 06:26:02.660 INFO    {"at": "2026-12-10T06:26:02.660083+00:00", "job": "olist_oracle_bronze", "event": "table_checked", "batch_id": "fd885b1c-eb5c-5cae-8775-e20abf62277f", "run_id": "fce79d01-7edd-4338-9b3b-92e279369d1d", "mode": "INCREMENTAL", "table": "sellers", "scn_from": 23440429, "lookback_scn": null, "source_scn": 23441113, "source_count": 0, "captured_count": 0, "deleted_keys_ignored": 0, "snapshot_id": 5085715873905085850, "result_kind": "DATA", "target_count": 3151, "changes": {"upsert_count": 0, "delta_count": 0, "deleted_keys_ignored": 0, "required_null_warnings": 0, "delta_operations_valid": true, "before_count": 3151}, "seconds": 10.898}
+2026-12-10 06:26:06.483 WARNING 26/12/10 06:26:06 WARN CacheManager: Asked to cache already cached data.
+2026-12-10 06:26:15.951 INFO    {"at": "2026-12-10T06:26:15.943638+00:00", "job": "olist_oracle_bronze", "event": "table_checked", "batch_id": "fd885b1c-eb5c-5cae-8775-e20abf62277f", "run_id": "fce79d01-7edd-4338-9b3b-92e279369d1d", "mode": "INCREMENTAL", "table": "products", "scn_from": 23440429, "lookback_scn": null, "source_scn": 23441113, "source_count": 0, "captured_count": 0, "deleted_keys_ignored": 0, "snapshot_id": 3859279564147348535, "result_kind": "DATA", "target_count": 33259, "changes": {"upsert_count": 0, "delta_count": 0, "deleted_keys_ignored": 0, "required_null_warnings": 0, "delta_operations_valid": true, "before_count": 33259}, "seconds": 13.145}
+2026-12-10 06:26:22.561 INFO    {"at": "2026-12-10T06:26:22.561354+00:00", "job": "olist_oracle_bronze", "event": "schema_error_row", "batch_id": "fd885b1c-eb5c-5cae-8775-e20abf62277f", "run_id": "fce79d01-7edd-4338-9b3b-92e279369d1d", "table": "orders", "row_index": 1, "record_pk": {"order_id": "S3B-O1-ts1500"}, "schema_errors": ["TIMESTAMP_OUT_OF_SCHEMA_RANGE:order_purchase_timestamp", "TIMESTAMP_OUT_OF_SCHEMA_RANGE:order_estimated_delivery_date"], "row": {"order_id": "S3B-O1-ts1500", "customer_id": "S3B-K1-ok", "order_status": "created", "order_purchase_timestamp": "1500-01-10 00:00:00", "order_approved_at": null, "order_delivered_carrier_date": null, "order_delivered_customer_date": null, "order_estimated_delivery_date": "1500-02-10 00:00:00"}}
+2026-12-10 06:26:22.563 INFO    {"at": "2026-12-10T06:26:22.561454+00:00", "job": "olist_oracle_bronze", "event": "schema_errors_summary", "batch_id": "fd885b1c-eb5c-5cae-8775-e20abf62277f", "run_id": "fce79d01-7edd-4338-9b3b-92e279369d1d", "table": "orders", "total_error_rows": 1, "logged_rows": 1, "truncated": false}
+2026-12-10 06:26:22.578 INFO    {"at": "2026-12-10T06:26:22.577634+00:00", "job": "olist_oracle_bronze", "event": "job_failed", "batch_id": "fd885b1c-eb5c-5cae-8775-e20abf62277f", "run_id": "fce79d01-7edd-4338-9b3b-92e279369d1d", "table": "orders", "phase_unknown": false, "error": {"code": "BRONZE_SCHEMA_ERROR", "message": "Phát hiện 1 dòng lỗi schema/định dạng khi ingest bảng orders (đã ghi 1 dòng vào log)."}}
+2026-12-10 06:26:24.278 ERROR   Task failed with exception
+                               -> AirflowFailException: [ERROR_CODE=BRONZE_SCHEMA_ERROR] [CATEGORY=schema] Phát hiện 1 dòng lỗi schema/định dạng khi ingest bảng orders (đã ghi 1 dòng vào log).
+2026-12-10 06:26:24.343 INFO    ::group::Post Execute
+2026-12-10 06:26:44.560 INFO    Run failure log: ghi FAILED (bronze/BRONZE_SCHEMA_ERROR, run_id=fd885b1c-eb5c-5cae-8775-e20abf62277f)

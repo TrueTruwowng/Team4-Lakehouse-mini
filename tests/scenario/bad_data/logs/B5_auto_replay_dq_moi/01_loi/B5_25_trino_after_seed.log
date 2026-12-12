@@ -1,0 +1,20 @@
+# trino tests/scenario/bad_data/sql/39_b5_check_trino.sql — bắt đầu 2026-12-10 23:43:42
+     section     | table_name  |                 record_pk                  |  reason_code  |                reason_detail                 | status  | retry_count |        first_failed_at         | resolved_at | resolved_run_id 
+-----------------+-------------+--------------------------------------------+---------------+----------------------------------------------+---------+-------------+--------------------------------+-------------+-----------------
+ 1_quarantine_b5 | order_items | {"order_id":"S3B-RPL-1","order_item_id":1} | ORPHAN_FK     | order_id->orders.order_id                    | PENDING |           0 | 2026-12-10 16:31:14.806539 UTC | NULL        | NULL            
+ 1_quarantine_b5 | order_items | {"order_id":"S3B-RPL-2","order_item_id":1} | ORPHAN_FK     | order_id->orders.order_id                    | PENDING |           0 | 2026-12-10 16:31:14.806539 UTC | NULL        | NULL            
+ 1_quarantine_b5 | orders      | {"order_id":"S3B-RPL-1"}                   | REQUIRED_NULL | order_delivered_customer_date_when_delivered | DEAD    |           0 | 2026-12-10 16:31:14.806539 UTC | NULL        | NULL            
+ 1_quarantine_b5 | orders      | {"order_id":"S3B-RPL-2"}                   | INVALID_DATE  | order_timestamp_sequence                     | DEAD    |           0 | 2026-12-10 16:31:14.806539 UTC | NULL        | NULL            
+(4 rows)
+     section     | orders_bronze | items_bronze 
+-----------------+---------------+--------------
+ 2_bronze_counts |             2 |            2 
+(1 row)
+ section | tbl | order_id | order_status | extra 
+---------+-----+----------+--------------+-------
+(0 rows)
+ section | tbl | order_id | extra 
+---------+-----+----------+-------
+(0 rows)
+
+# kết thúc 2026-12-10 23:44:03

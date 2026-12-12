@@ -1,0 +1,3 @@
+2026-12-09 10:50:50.294 INFO    ::group::Pre Execute
+2026-12-09 10:51:05.276 INFO    ::endgroup::
+2026-12-09 10:51:05.276 ERROR   Could not reach the Execution API server. Verify the `[core] execution_api_server_url` (or `[api] base_url`) setting points at a reachable Airflow API server.

@@ -1,0 +1,2 @@
+order_id,customer_id,order_status,order_purchase_timestamp,order_approved_at,order_delivered_carrier_date,order_delivered_customer_date,order_estimated_delivery_date
+S3B-O1-ts1500,S3B-K1-ok,created,1500-01-01 00:00:00.000000,,,,1500-02-01 00:00:00.000000

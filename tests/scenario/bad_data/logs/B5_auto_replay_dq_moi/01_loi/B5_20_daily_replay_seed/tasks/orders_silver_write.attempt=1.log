@@ -1,0 +1,30 @@
+2026-12-10 16:31:18.412 INFO    ::group::Pre Execute
+2026-12-10 16:31:18.609 INFO    DAG bundles loaded: dags-folder
+2026-12-10 16:31:18.611 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 16:31:18.667 INFO    Worker startup parse complete
+2026-12-10 16:31:18.714 INFO    ::endgroup::
+2026-12-10 16:31:18.745 INFO    run_dbt.py silver write --run-id 07b19ea6-4216-5439-970c-174247f15028 --table orders
+2026-12-10 16:31:20.499 INFO    [STEP] Silver write: ghi dòng sạch vào iceberg.silver.orders (nhánh wap_silver_07b19ea642165439970c174247f15028, target=wap)
+2026-12-10 16:31:23.010 INFO    Running with dbt=1.12.7
+2026-12-10 16:31:28.899 INFO    Found 31 models, 10 analyses, 305 data tests, 18 sources, 541 macros
+2026-12-10 16:31:30.273 INFO    1 of 1 START sql incremental model silver.orders ............................... [RUN]
+2026-12-10 16:31:39.590 INFO    1 of 1 OK created sql incremental model silver.orders .......................... [OK in 9.31s]
+2026-12-10 16:31:39.866 INFO    Completed successfully
+2026-12-10 16:31:39.867 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 16:31:40.355 INFO    [STEP] Silver quarantine: ghi dòng lỗi bảng orders vào iceberg.silver_quarantine.rejected_records (main, target=dev)
+2026-12-10 16:31:42.162 INFO    Running with dbt=1.12.7
+2026-12-10 16:31:47.850 INFO    Found 31 models, 10 analyses, 305 data tests, 18 sources, 541 macros
+2026-12-10 16:31:48.888 INFO    1 of 1 START sql incremental model silver_quarantine.rejected_records .......... [RUN]
+2026-12-10 16:31:53.492 INFO    1 of 1 OK created sql incremental model silver_quarantine.rejected_records ..... [OK in 4.60s]
+2026-12-10 16:31:53.823 INFO    Completed successfully
+2026-12-10 16:31:53.823 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 16:31:56.005 INFO    Write silver orders [OK]: ghi lên nhánh wap_silver_07b19ea642165439970c174247f15028, snapshot ứng viên 8488386276397564150 (trước: 5145427397321153698); đầu vào 2 dòng thay đổi (dòng sạch lên nhánh, dòng lỗi vào quarantine).
+  Đích Silver (WAP): iceberg.silver.orders | trước=309781 -> sau=309781 (chênh lệch +0)
+  Đích Quarantine (main): iceberg.silver_quarantine.rejected_records | vào quarantine=2 dòng (INVALID_DATE=1, REQUIRED_NULL=1)
+    - [DEAD] REQUIRED_NULL | pk={"order_id":"S3B-RPL-1"} | order_delivered_customer_date_when_delivered
+    - [DEAD] INVALID_DATE | pk={"order_id":"S3B-RPL-2"} | order_timestamp_sequence
+  Lưu vết: log=tools/dbt/logs/silver/07b19ea6-4216-5439-970c-174247f15028.log | state=tools/dbt/logs/runs/state.json
+2026-12-10 16:31:56.005 INFO    Done. Returned value was: {'run_id': '07b19ea6-4216-5439-970c-174247f15028', 'layer': 'silver', 'step': 'write', 'table': 'orders', 'status': 'OK', 'error': None, 'previous_snapshot': '5145427397321153698', 'candidate_snapshot': '8488386276397564150', 'write_stats': {'target_table': 'iceberg.silver.orders', 'quarantine_table': 'iceberg.silver_quarantine.rejected_records', 'before_rows': 309781, 'after_rows': 309781, 'net_rows': 0, 'quarantine_rows': 2, 'quarantine_by_reason': {'REQUIRED_NULL': 1, 'INVALID_DATE': 1}, 'quarantine_samples': [{'record_pk': '{"order_id":"S3B-RPL-1"}', 'reason_code': 'REQUIRED_NULL', 'reason_detail': 'order_delivered_customer_date_when_delivered', 'status': 'DEAD'}, {'record_pk': '{"order_id":"S3B-RPL-2"}', 'reason_code': 'INVALID_DATE', 'reason_detail': 'order_timestamp_sequence', 'status': 'DEAD'}]}, 'log_file': 'tools/dbt/logs/silver/07b19ea6-4216-5439-970c-174247f15028.log', 'state_file': 'tools/dbt/logs/runs/state.json'}
+2026-12-10 16:31:56.006 INFO    ::group::Post Execute
+2026-12-10 16:31:56.006 INFO    Pushing xcom
+2026-12-10 16:31:56.056 INFO    ::endgroup::

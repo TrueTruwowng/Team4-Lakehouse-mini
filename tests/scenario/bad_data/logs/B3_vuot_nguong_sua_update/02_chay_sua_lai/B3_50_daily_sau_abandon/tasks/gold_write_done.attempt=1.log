@@ -1,0 +1,7 @@
+2026-12-10 08:52:59.613 INFO    ::group::Pre Execute
+2026-12-10 08:53:03.086 INFO    DAG bundles loaded: dags-folder
+2026-12-10 08:53:03.198 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 08:53:04.584 INFO    Worker startup parse complete
+2026-12-10 08:53:04.977 INFO    ::endgroup::
+2026-12-10 08:53:04.980 INFO    ::group::Post Execute
+2026-12-10 08:53:05.099 INFO    ::endgroup::

@@ -1,0 +1,29 @@
+2026-12-10 08:57:15.620 INFO    ::group::Pre Execute
+2026-12-10 08:57:15.823 INFO    DAG bundles loaded: dags-folder
+2026-12-10 08:57:15.826 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 08:57:15.885 INFO    Worker startup parse complete
+2026-12-10 08:57:15.997 INFO    ::endgroup::
+2026-12-10 08:57:16.070 INFO    run_dbt.py gold publish --run-id 0139af72-4407-584c-9013-820eab9c7c4c --tier dims
+2026-12-10 08:57:21.844 INFO    Publish gold dims: main của từng bảng
+    dim_category: 4760409739006362329 -> 1413715136683142965
+    dim_customer: 1885073805213135007 -> 6463345774004300018
+    dim_date: 6376522904317108246 -> 585915653549985119
+    dim_order_status: 4405623787420276504 -> 5432010337615938900
+    dim_payment_type: 5738800563201692772 -> 7531825718191957895
+    dim_product: 3111220677888537166 -> 3832799892328290249
+    dim_seller: 2027907760430701330 -> 2809645193238127372
+2026-12-10 08:57:21.845 INFO    Gold publish dims [OK] run_id=0139af72-4407-584c-9013-820eab9c7c4c
+Bảng                Trước      Sau  Chênh lệch
+----------------  -------  -------  ----------
+dim_category           74       74           0
+dim_customer      308.279  308.279           0
+dim_date            3.772    3.772           0
+dim_order_status        9        9           0
+dim_payment_type        6        6           0
+dim_product        33.259   33.259           0
+dim_seller          3.151    3.151           0
+TỔNG              348.550  348.550           0
+2026-12-10 08:57:21.845 INFO    Done. Returned value was: {'run_id': '0139af72-4407-584c-9013-820eab9c7c4c', 'layer': 'gold', 'step': 'publish', 'table': 'dims', 'status': 'OK', 'error': None, 'snapshots': {'dim_category': '1413715136683142965', 'dim_customer': '6463345774004300018', 'dim_date': '585915653549985119', 'dim_order_status': '5432010337615938900', 'dim_payment_type': '7531825718191957895', 'dim_product': '3832799892328290249', 'dim_seller': '2809645193238127372'}, 'previous_snapshots': {'dim_category': '4760409739006362329', 'dim_customer': '1885073805213135007', 'dim_date': '6376522904317108246', 'dim_order_status': '4405623787420276504', 'dim_payment_type': '5738800563201692772', 'dim_product': '3111220677888537166', 'dim_seller': '2027907760430701330'}, 'detail': {'dim_category': 'published', 'dim_customer': 'published', 'dim_date': 'published', 'dim_order_status': 'published', 'dim_payment_type': 'published', 'dim_product': 'published', 'dim_seller': 'published'}, 'changes': [{'table': 'dim_category', 'before': 74, 'after': 74, 'net': 0}, {'table': 'dim_customer', 'before': 308279, 'after': 308279, 'net': 0}, {'table': 'dim_date', 'before': 3772, 'after': 3772, 'net': 0}, {'table': 'dim_order_status', 'before': 9, 'after': 9, 'net': 0}, {'table': 'dim_payment_type', 'before': 6, 'after': 6, 'net': 0}, {'table': 'dim_product', 'before': 33259, 'after': 33259, 'net': 0}, {'table': 'dim_seller', 'before': 3151, 'after': 3151, 'net': 0}]}
+2026-12-10 08:57:21.845 INFO    ::group::Post Execute
+2026-12-10 08:57:21.846 INFO    Pushing xcom
+2026-12-10 08:57:22.153 INFO    ::endgroup::

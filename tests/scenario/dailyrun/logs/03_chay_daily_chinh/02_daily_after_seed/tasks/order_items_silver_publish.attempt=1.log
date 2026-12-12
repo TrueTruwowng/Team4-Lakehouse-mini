@@ -1,0 +1,15 @@
+2026-12-10 04:41:50.181 INFO    ::group::Pre Execute
+2026-12-10 04:41:50.382 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:41:50.385 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:41:50.456 INFO    Worker startup parse complete
+2026-12-10 04:41:50.497 INFO    ::endgroup::
+2026-12-10 04:41:50.521 INFO    run_dbt.py silver publish --run-id fc4bae3b-f06f-5430-aebf-45b2dbd4095f --table order_items
+2026-12-10 04:41:53.054 INFO    Silver publish order_items [OK] run_id=fc4bae3b-f06f-5430-aebf-45b2dbd4095f
+Bảng           Trước      Sau  Chênh lệch  Thêm mới  Cập nhật  Đầu vào  Chấp nhận  Cách ly
+-----------  -------  -------  ----------  --------  --------  -------  ---------  -------
+order_items  126.391  140.351     +13.960    13.960         0   13.960     13.960        0
+TỔNG         126.391  140.351     +13.960    13.960         0   13.960     13.960        0
+2026-12-10 04:41:53.055 INFO    Done. Returned value was: {'run_id': 'fc4bae3b-f06f-5430-aebf-45b2dbd4095f', 'layer': 'silver', 'step': 'publish', 'table': 'order_items', 'status': 'OK', 'error': None, 'snapshot_id': '571994582815836286', 'resolved_quarantine_rows': 0, 'changes': [{'table': 'order_items', 'before': 126391, 'after': 140351, 'net': 13960, 'input': 13960, 'accepted': 13960, 'rejected': 0, 'threshold_rows': 1000, 'inserted': 13960, 'updated': 0}]}
+2026-12-10 04:41:53.055 INFO    ::group::Post Execute
+2026-12-10 04:41:53.055 INFO    Pushing xcom
+2026-12-10 04:41:53.108 INFO    ::endgroup::

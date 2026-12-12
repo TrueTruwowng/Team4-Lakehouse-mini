@@ -1,0 +1,51 @@
+# Bronze do job Spark nạp (tools/spark/jobs/), dbt chỉ đọc như source và kiểm thử.
+# MẪU: vài test làm khuôn; bổ sung theo bảng DQ của nhóm.
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: orders_csv
+        description: Đơn hàng từ CSV, giữ nguyên giá trị gốc dạng chuỗi, có batch_id và ingested_at.
+        columns:
+          - name: batch_id
+            data_tests:
+              - not_null:
+                  config:
+                    meta: {dimension: completeness}
+          - name: ingested_at
+            data_tests:
+              - not_null:
+                  config:
+                    meta: {dimension: completeness}
+          - name: order_id
+            data_tests:
+              # Bronze giữ bản gốc nên chỉ cảnh báo; dòng thiếu khóa sẽ bị loại ở Silver.
+              - not_null:
+                  config:
+                    severity: warn
+                    meta: {dimension: completeness}
+      - name: orders_oracle
+        description: Đơn hàng từ Oracle (chỉ có khi bật profile oracle).
+
+  - name: bronze_olist
+    schema: bronze_olist
+    description: Trạng thái Olist Bronze v6, chỉ UPSERT, không có soft-delete; đọc 8 snapshot đã công bố qua tham số.
+    tables:
+      - name: product_category_name_translation
+        description: Bản dịch danh mục; khóa product_category_name.
+      - name: customers
+        description: Khách hàng theo customer_id; customer_unique_id được phép lặp.
+      - name: sellers
+        description: Người bán theo seller_id; ZIP/city/state giữ theo nguồn.
+      - name: products
+        description: Sản phẩm theo product_id; giữ NULL, số 0 và chính tả tên cột nguồn.
+      - name: orders
+        description: Đơn hàng theo order_id; giữ đầy đủ trạng thái và timestamp nguồn.
+      - name: order_items
+        description: Dòng hàng theo khóa ghép order_id/order_item_id.
+      - name: order_payments
+        description: Khoản thanh toán theo khóa ghép order_id/payment_sequential.
+      - name: order_reviews
+        description: Review theo khóa ghép review_id/order_id; review_id được phép lặp giữa các đơn.

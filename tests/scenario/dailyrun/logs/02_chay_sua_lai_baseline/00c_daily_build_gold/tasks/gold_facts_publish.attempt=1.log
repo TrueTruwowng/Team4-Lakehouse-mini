@@ -1,0 +1,18 @@
+2026-12-10 04:24:49.312 INFO    ::group::Pre Execute
+2026-12-10 04:24:51.370 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:24:51.373 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:24:51.577 INFO    Worker startup parse complete
+2026-12-10 04:24:51.677 INFO    ::endgroup::
+2026-12-10 04:24:51.718 INFO    run_dbt.py gold publish --run-id 2634d9f1-eb15-5940-90b3-456ecedd1a16 --tier facts
+2026-12-10 04:24:57.837 INFO    Gold publish facts [OK] run_id=2634d9f1-eb15-5940-90b3-456ecedd1a16
+Bảng                Trước      Sau  Chênh lệch
+------------------  -----  -------  ----------
+fct_order_items         -  126.391           -
+fct_order_payments      -  113.346           -
+fct_order_reviews       -  103.273           -
+fct_orders              -  108.277           -
+TỔNG                       451.287            
+2026-12-10 04:24:57.837 INFO    Done. Returned value was: {'run_id': '2634d9f1-eb15-5940-90b3-456ecedd1a16', 'layer': 'gold', 'step': 'publish', 'table': 'facts', 'status': 'OK', 'error': None, 'snapshots': {'fct_order_items': '4863872418649196831', 'fct_order_payments': '5525019054917136972', 'fct_order_reviews': '1079576183164101075', 'fct_orders': '4620045593934821145'}, 'detail': {'fct_order_items': 'published', 'fct_order_payments': 'published', 'fct_order_reviews': 'published', 'fct_orders': 'published'}, 'changes': [{'table': 'fct_order_items', 'before': None, 'after': 126391, 'net': None}, {'table': 'fct_order_payments', 'before': None, 'after': 113346, 'net': None}, {'table': 'fct_order_reviews', 'before': None, 'after': 103273, 'net': None}, {'table': 'fct_orders', 'before': None, 'after': 108277, 'net': None}]}
+2026-12-10 04:24:57.837 INFO    ::group::Post Execute
+2026-12-10 04:24:57.838 INFO    Pushing xcom
+2026-12-10 04:24:57.937 INFO    ::endgroup::

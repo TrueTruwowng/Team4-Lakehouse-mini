@@ -1,0 +1,39 @@
+# ora tests/scenario/bad_data/sql/35_b4_insert_over_threshold.sql — bắt đầu 2026-12-10 21:52:09
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+
+
+
+1 row selected.
+
+
+1200 rows created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+
+
+
+1 row selected.
+
+
+INFO
+--------------------------------------------------------------------------------
+B4: chèn 1200 đơn sai + 1 đơn sạch S3B-D-ok-keep. SCN trước=  24463924 sau=  244
+63947
+
+
+1 row selected.
+
+
+# kết thúc 2026-12-10 21:52:11

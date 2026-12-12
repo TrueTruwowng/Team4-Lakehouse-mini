@@ -1,0 +1,23 @@
+2026-12-10 16:41:54.808 INFO    ::group::Pre Execute
+2026-12-10 16:41:55.017 INFO    DAG bundles loaded: dags-folder
+2026-12-10 16:41:55.019 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 16:41:55.077 INFO    Worker startup parse complete
+2026-12-10 16:41:55.275 INFO    ::endgroup::
+2026-12-10 16:41:55.368 INFO    run_dbt.py gold publish --run-id 07b19ea6-4216-5439-970c-174247f15028 --tier facts
+2026-12-10 16:41:58.810 INFO    Publish gold facts: main của từng bảng
+    fct_order_items: 6542211629071013075 -> 8137219723932563461
+    fct_order_payments: 6922931833794941489 -> 4529305144299299035
+    fct_order_reviews: 3508196548854729308 -> 4593329484087820018
+    fct_orders: 6508330757187074411 -> 7199355346225168531
+2026-12-10 16:41:58.811 INFO    Gold publish facts [OK] run_id=07b19ea6-4216-5439-970c-174247f15028
+Bảng                    Trước        Sau  Chênh lệch
+------------------  ---------  ---------  ----------
+fct_order_items       406.539    406.539           0
+fct_order_payments    329.363    329.363           0
+fct_order_reviews     213.453    213.453           0
+fct_orders            309.781    309.781           0
+TỔNG                1.259.136  1.259.136           0
+2026-12-10 16:41:58.811 INFO    Done. Returned value was: {'run_id': '07b19ea6-4216-5439-970c-174247f15028', 'layer': 'gold', 'step': 'publish', 'table': 'facts', 'status': 'OK', 'error': None, 'snapshots': {'fct_order_items': '8137219723932563461', 'fct_order_payments': '4529305144299299035', 'fct_order_reviews': '4593329484087820018', 'fct_orders': '7199355346225168531'}, 'previous_snapshots': {'fct_order_items': '6542211629071013075', 'fct_order_payments': '6922931833794941489', 'fct_order_reviews': '3508196548854729308', 'fct_orders': '6508330757187074411'}, 'detail': {'fct_order_items': 'published', 'fct_order_payments': 'published', 'fct_order_reviews': 'published', 'fct_orders': 'published'}, 'changes': [{'table': 'fct_order_items', 'before': 406539, 'after': 406539, 'net': 0}, {'table': 'fct_order_payments', 'before': 329363, 'after': 329363, 'net': 0}, {'table': 'fct_order_reviews', 'before': 213453, 'after': 213453, 'net': 0}, {'table': 'fct_orders', 'before': 309781, 'after': 309781, 'net': 0}]}
+2026-12-10 16:41:58.811 INFO    ::group::Post Execute
+2026-12-10 16:41:58.811 INFO    Pushing xcom
+2026-12-10 16:41:58.862 INFO    ::endgroup::

@@ -1,0 +1,27 @@
+# 2026-12-09 14:50:36 SEAST - run.sh load-seed
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+
+
+
+1 row selected.
+
+
+10000 rows created.
+
+
+10000 rows created.
+
+INSERT INTO olist.order_items (order_id, order_item_id, product_id, seller_id, shipping_limit_date, price, freight_value)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (OLIST.SYS_C008783) violated - parent key not
+found
+Help: https://docs.oracle.com/error-help/db/ora-02291/
+
+

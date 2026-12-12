@@ -1,0 +1,20 @@
+2026-12-10 06:43:04.051 INFO    ::group::Pre Execute
+2026-12-10 06:43:04.262 INFO    DAG bundles loaded: dags-folder
+2026-12-10 06:43:04.269 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 06:43:04.335 INFO    Worker startup parse complete
+2026-12-10 06:43:04.394 INFO    ::endgroup::
+2026-12-10 06:43:04.437 INFO    run_dbt.py gold write --run-id fbb421e7-c424-5829-acde-5b680ff1f8ce --tier dims
+2026-12-10 06:43:36.579 INFO    Completed successfully
+2026-12-10 06:43:36.579 INFO    Done. PASS=7 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=7
+2026-12-10 06:43:39.423 INFO    Write gold dims [OK]: dựng 7 model lên nhánh wap_gold_fbb421e7c4245829acde5b680ff1f8ce, snapshot ứng viên:
+    dim_category: 8235688692838690176
+    dim_customer: 2449974372063987294
+    dim_date: 5378128134531490042
+    dim_order_status: 9085169158816699775
+    dim_payment_type: 4335916463818100016
+    dim_product: 6323341782931762439
+    dim_seller: 4148167355687259901
+2026-12-10 06:43:39.424 INFO    Done. Returned value was: {'run_id': 'fbb421e7-c424-5829-acde-5b680ff1f8ce', 'layer': 'gold', 'step': 'write', 'table': 'dims', 'status': 'OK', 'error': None, 'candidate_snapshots': {'dim_category': '8235688692838690176', 'dim_customer': '2449974372063987294', 'dim_date': '5378128134531490042', 'dim_order_status': '9085169158816699775', 'dim_payment_type': '4335916463818100016', 'dim_product': '6323341782931762439', 'dim_seller': '4148167355687259901'}}
+2026-12-10 06:43:39.424 INFO    ::group::Post Execute
+2026-12-10 06:43:39.425 INFO    Pushing xcom
+2026-12-10 06:43:39.482 INFO    ::endgroup::

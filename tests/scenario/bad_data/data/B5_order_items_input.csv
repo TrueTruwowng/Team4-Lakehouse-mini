@@ -1,0 +1,3 @@
+"order_id","order_item_id","product_id","seller_id","shipping_limit_date","price","freight_value"
+"S3B-RPL-1","1","8474d936fee23f0c45620cc2022871cc","2528513dd95219a6013d4d05176e391a","2026-12-13 00:00:00.000000","120.00","15.00"
+"S3B-RPL-2","1","8474d936fee23f0c45620cc2022871cc","2528513dd95219a6013d4d05176e391a","2026-12-13 00:00:00.000000","80.00","12.00"

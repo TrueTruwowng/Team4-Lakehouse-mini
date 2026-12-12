@@ -1,0 +1,11 @@
+2026-12-10 08:30:31.716 INFO    ::group::Pre Execute
+2026-12-10 08:30:31.943 INFO    DAG bundles loaded: dags-folder
+2026-12-10 08:30:31.946 INFO    Filling up the DagBag from /opt/airflow/dags/4_recovery/olist_recovery.py
+2026-12-10 08:30:31.982 INFO    Worker startup parse complete
+2026-12-10 08:30:32.017 INFO    ::endgroup::
+2026-12-10 08:31:02.257 INFO    Run failure log: ghi ABANDONED (silver/SILVER_ABANDONED, run_id=21b7d636-c559-53cd-be43-5fe5c2b6c5ce)
+2026-12-10 08:31:02.266 INFO    Recovery finalized: action=silver_abandon target_id=21b7d636-c559-53cd-be43-5fe5c2b6c5ce
+2026-12-10 08:31:02.267 INFO    Done. Returned value was: {'action': 'silver_abandon', 'target_id': '21b7d636-c559-53cd-be43-5fe5c2b6c5ce', 'recorded': True}
+2026-12-10 08:31:02.267 INFO    ::group::Post Execute
+2026-12-10 08:31:02.267 INFO    Pushing xcom
+2026-12-10 08:31:02.337 INFO    ::endgroup::

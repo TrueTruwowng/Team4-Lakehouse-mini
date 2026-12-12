@@ -1,0 +1,13 @@
+2026-12-10 04:10:00.437 INFO    ::group::Pre Execute
+2026-12-10 04:10:01.175 INFO    DAG bundles loaded: dags-folder
+2026-12-10 04:10:01.178 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 04:10:01.257 INFO    Worker startup parse complete
+2026-12-10 04:10:01.343 INFO    ::endgroup::
+2026-12-10 04:10:01.393 INFO    run_dbt.py gold write --run-id c80191e3-3a8e-5761-af2d-53cb7182da34 --tier dims
+2026-12-10 04:10:05.550 INFO    de_worker.py:927:<module>
+2026-12-10 04:10:05.550 INFO    de_worker.py:125:main
+2026-12-10 04:10:27.891 ERROR   Task failed with exception
+                               -> AirflowException: [ERROR_CODE=GOLD_INFRA] [CATEGORY=infrastructure] Invalid WAP branch
+2026-12-10 04:10:27.903 INFO    ::group::Post Execute
+2026-12-10 04:10:36.944 INFO    Run failure log: ghi FAILED (gold/GOLD_INFRA, run_id=c80191e3-3a8e-5761-af2d-53cb7182da34)
+2026-12-10 04:10:48.844 INFO    ::endgroup::

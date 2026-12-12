@@ -1,0 +1,10 @@
+2026-12-10 08:27:46.327 INFO    ::group::Pre Execute
+2026-12-10 08:27:46.706 INFO    DAG bundles loaded: dags-folder
+2026-12-10 08:27:46.709 INFO    Filling up the DagBag from /opt/airflow/dags/4_recovery/olist_recovery.py
+2026-12-10 08:27:46.790 INFO    Worker startup parse complete
+2026-12-10 08:27:46.838 INFO    ::endgroup::
+2026-12-10 08:27:46.919 INFO    Chẩn đoán hoàn tất (healthy=False, recommendations=1).
+2026-12-10 08:27:46.919 INFO    Done. Returned value was: {'action': 'diagnose', 'status': 'OK', 'healthy': False, 'recommendations': [{'layer': 'silver', 'action': 'silver_abandon', 'reason': 'Run silver 21b7d636-c559-53cd-be43-5fe5c2b6c5ce lỗi trước publish (phase=WRITE, status=RUNNING). Dùng silver_abandon để đánh DEAD quarantine và mở chặn (lượt sau chạy tích lũy không cần Full).', 'priority': 30, 'target_id': '21b7d636-c559-53cd-be43-5fe5c2b6c5ce', 'confirm_writer_stopped': True}]}
+2026-12-10 08:27:46.920 INFO    ::group::Post Execute
+2026-12-10 08:27:46.920 INFO    Pushing xcom
+2026-12-10 08:27:47.001 INFO    ::endgroup::

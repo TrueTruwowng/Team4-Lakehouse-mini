@@ -1,0 +1,32 @@
+# 2026-12-09 16:04:05 SEAST - sql/50_dq_trino.sql (Trino, sau pipeline)
+
+WARNING: Number of stages in the query (56) exceeds the soft limit (50). If the query contains multiple aggregates with DISTINCT over different columns, please set the 'distinct_aggregations_strategy' session property to 'single_step'. If the query contains WITH clauses that are referenced more than once, please create temporary table(s) for the queries in those clauses.
+   tieu_chi   |                                              kiem_tra                                               |   tong   | vi_pham | trang_thai 
+--------------+-----------------------------------------------------------------------------------------------------+----------+---------+------------
+ Completeness | gold.fact_orders: order_id, customer_id, order_date_sk khong NULL                                   |   308277 |       0 | PASS       
+ Completeness | silver.customers: customer_id, customer_unique_id khong NULL                                        |   308277 |       0 | PASS       
+ Completeness | silver.order_items: order_id, order_item_id, product_id, seller_id, price, freight_value khong NULL |   406537 |       0 | PASS       
+ Completeness | silver.order_payments: order_id, payment_sequential, payment_type, payment_value khong NULL         |   329361 |       0 | PASS       
+ Completeness | silver.orders: don delivered phai co ngay giao khach                                                |   239085 |       8 | FAIL       
+ Completeness | silver.orders: order_id, customer_id, order_status, order_purchase_timestamp khong NULL             |   308277 |       0 | PASS       
+ Uniqueness   | gold.dim_products va dim_sellers: khoa khong trung                                                  |    36410 |       0 | PASS       
+ Uniqueness   | gold.fact_orders: order_id khong trung                                                              |   308277 |       0 | PASS       
+ Uniqueness   | silver.customers: customer_id khong trung                                                           |   308277 |       0 | PASS       
+ Uniqueness   | silver.order_items: (order_id, order_item_id) khong trung                                           |   406537 |       0 | PASS       
+ Uniqueness   | silver.order_payments: (order_id, payment_sequential) khong trung                                   |   329361 |       0 | PASS       
+ Uniqueness   | silver.orders: order_id khong trung                                                                 |   308277 |       0 | PASS       
+ Validity     | gold.fact_order_items: order_id ton tai trong fact_orders                                           |   406537 |       0 | PASS       
+ Validity     | gold.fact_order_items: product_id ton tai trong dim_products                                        |   406537 |       0 | PASS       
+ Validity     | gold.fact_order_items: seller_id ton tai trong dim_sellers                                          |   406537 |       0 | PASS       
+ Validity     | gold.fact_order_payments: order_id ton tai trong fact_orders                                        |   329361 |       0 | PASS       
+ Validity     | gold.fact_orders: customer_id ton tai trong dim_customers                                           |   308277 |       0 | PASS       
+ Validity     | silver.order_items: price >= 0 va freight_value >= 0                                                |   406537 |       0 | PASS       
+ Validity     | silver.order_payments: payment_value >= 0                                                           |   329361 |       0 | PASS       
+ Validity     | silver.order_reviews: review_score trong 1..5                                                       |   213452 |       0 | PASS       
+ Validity     | silver.orders: order_status thuoc 8 gia tri hop le                                                  |   308277 |       0 | PASS       
+ Validity     | silver.orders: thu tu moc thoi gian (mua <= duyet <= ban giao <= giao khach)                        |   308277 |    1381 | FAIL       
+ Consistency  | SUM(freight_value) silver.order_items = gold.fact_order_items                                       |  8511186 |       0 | PASS       
+ Consistency  | SUM(payment_value) silver.order_payments = gold.fact_order_payments                                 | 65495512 |       0 | PASS       
+ Consistency  | SUM(price) silver.order_items = SUM(price) gold.fact_order_items                                    | 56887205 |       0 | PASS       
+ Consistency  | So don theo trang thai: Silver = Gold (so trang thai bi lech)                                       |        8 |       0 | PASS       
+(26 rows)

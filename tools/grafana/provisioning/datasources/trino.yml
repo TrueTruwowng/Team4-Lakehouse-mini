@@ -1,0 +1,20 @@
+apiVersion: 1
+
+# Datasource Trino (plugin trino-datasource, ghim bản trong docker-compose.yml) cho dashboard Business Questions.
+# Dùng user chỉ đọc trino_analyst (tools/trino/etc/access-control/rules.json: chỉ SELECT). Mật khẩu lấy từ biến môi trường
+# TRINO_ANALYST_PASSWORD của container Grafana, không ghi vào file này. Trino chạy HTTPS với chứng chỉ tự ký của lab nên
+# bỏ kiểm tra chứng chỉ (tlsSkipVerify); không dùng cho môi trường thật.
+datasources:
+  - name: Trino
+    uid: trino
+    type: trino-datasource
+    access: proxy
+    url: https://trino:8443
+    basicAuth: true
+    basicAuthUser: trino_analyst
+    isDefault: false
+    editable: false
+    jsonData:
+      tlsSkipVerify: true
+    secureJsonData:
+      basicAuthPassword: ${TRINO_ANALYST_PASSWORD}

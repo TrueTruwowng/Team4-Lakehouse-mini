@@ -1,0 +1,38 @@
+2026-12-10 15:01:25.903 INFO    ::group::Pre Execute
+2026-12-10 15:01:26.076 INFO    DAG bundles loaded: dags-folder
+2026-12-10 15:01:26.079 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-10 15:01:26.129 INFO    Worker startup parse complete
+2026-12-10 15:01:26.179 INFO    ::endgroup::
+2026-12-10 15:01:26.209 INFO    run_dbt.py silver write --run-id fba5cfc4-0e07-568d-b381-c6ecaa91d611 --table orders
+2026-12-10 15:01:28.081 INFO    [STEP] Silver write: ghi dòng sạch vào iceberg.silver.orders (nhánh wap_silver_fba5cfc40e07568db381c6ecaa91d611, target=wap)
+2026-12-10 15:01:30.551 INFO    Running with dbt=1.12.7
+2026-12-10 15:01:36.621 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 15:01:39.087 INFO    1 of 1 START sql incremental model silver.orders ............................... [RUN]
+2026-12-10 15:01:49.164 INFO    1 of 1 OK created sql incremental model silver.orders .......................... [OK in 10.07s]
+2026-12-10 15:01:49.532 INFO    Completed successfully
+2026-12-10 15:01:49.533 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 15:01:50.047 INFO    [STEP] Silver quarantine: ghi dòng lỗi bảng orders vào iceberg.silver_quarantine.rejected_records (main, target=dev)
+2026-12-10 15:01:51.911 INFO    Running with dbt=1.12.7
+2026-12-10 15:01:58.507 INFO    Found 31 models, 10 analyses, 304 data tests, 18 sources, 539 macros
+2026-12-10 15:02:00.961 INFO    1 of 1 START sql incremental model silver_quarantine.rejected_records .......... [RUN]
+2026-12-10 15:02:06.095 INFO    1 of 1 OK created sql incremental model silver_quarantine.rejected_records ..... [OK in 5.13s]
+2026-12-10 15:02:06.542 INFO    Completed successfully
+2026-12-10 15:02:06.543 INFO    Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+2026-12-10 15:02:11.140 INFO    Write silver orders [OK]: ghi lên nhánh wap_silver_fba5cfc40e07568db381c6ecaa91d611, snapshot ứng viên 994350778293135992 (trước: 5861767562713387049); đầu vào 1201 dòng thay đổi (dòng sạch lên nhánh, dòng lỗi vào quarantine).
+  Đích Silver (WAP): iceberg.silver.orders | trước=309780 -> sau=309781 (chênh lệch +1)
+  Đích Quarantine (main): iceberg.silver_quarantine.rejected_records | vào quarantine=1200 dòng (INVALID_ORDER_STATUS=1200)
+    - [DEAD] INVALID_ORDER_STATUS | pk={"order_id":"S3B-D00001"} | order_status
+    - [DEAD] INVALID_ORDER_STATUS | pk={"order_id":"S3B-D00002"} | order_status
+    - [DEAD] INVALID_ORDER_STATUS | pk={"order_id":"S3B-D00003"} | order_status
+    - [DEAD] INVALID_ORDER_STATUS | pk={"order_id":"S3B-D00004"} | order_status
+    - [DEAD] INVALID_ORDER_STATUS | pk={"order_id":"S3B-D00005"} | order_status
+    - [DEAD] INVALID_ORDER_STATUS | pk={"order_id":"S3B-D00006"} | order_status
+    - [DEAD] INVALID_ORDER_STATUS | pk={"order_id":"S3B-D00007"} | order_status
+    - [DEAD] INVALID_ORDER_STATUS | pk={"order_id":"S3B-D00008"} | order_status
+    - [DEAD] INVALID_ORDER_STATUS | pk={"order_id":"S3B-D00009"} | order_status
+    - [DEAD] INVALID_ORDER_STATUS | pk={"order_id":"S3B-D00010"} | order_status
+  Lưu vết: log=tools/dbt/logs/silver/fba5cfc4-0e07-568d-b381-c6ecaa91d611.log | state=tools/dbt/logs/runs/state.json
+2026-12-10 15:02:11.140 INFO    Done. Returned value was: {'run_id': 'fba5cfc4-0e07-568d-b381-c6ecaa91d611', 'layer': 'silver', 'step': 'write', 'table': 'orders', 'status': 'OK', 'error': None, 'previous_snapshot': '5861767562713387049', 'candidate_snapshot': '994350778293135992', 'write_stats': {'target_table': 'iceberg.silver.orders', 'quarantine_table': 'iceberg.silver_quarantine.rejected_records', 'before_rows': 309780, 'after_rows': 309781, 'net_rows': 1, 'quarantine_rows': 1200, 'quarantine_by_reason': {'INVALID_ORDER_STATUS': 1200}, 'quarantine_samples': [{'record_pk': '{"order_id":"S3B-D00001"}', 'reason_code': 'INVALID_ORDER_STATUS', 'reason_detail': 'order_status', 'status': 'DEAD'}, {'record_pk': '{"order_id":"S3B-D00002"}', 'reason_code': 'INVALID_ORDER_STATUS', 'reason_detail': 'order_status', 'status': 'DEAD'}, {'record_pk': '{"order_id":"S3B-D00003"}', 'reason_code': 'INVALID_ORDER_STATUS', 'reason_detail': 'order_status', 'status': 'DEAD'}, {'record_pk': '{"order_id":"S3B-D00004"}', 'reason_code': 'INVALID_ORDER_STATUS', 'reason_detail': 'order_status', 'status': 'DEAD'}, {'record_pk': '{"order_id":"S3B-D00005"}', 'reason_code': 'INVALID_ORDER_STATUS', 'reason_detail': 'order_status', 'status': 'DEAD'}, {'record_pk': '{"order_id":"S3B-D00006"}', 'reason_code': 'INVALID_ORDER_STATUS', 'reason_detail': 'order_status', 'status': 'DEAD'}, {'record_pk': '{"order_id":"S3B-D00007"}', 'reason_code': 'INVALID_ORDER_STATUS', 'reason_detail': 'order_status', 'status': 'DEAD'}, {'record_pk': '{"order_id":"S3B-D00008"}', 'reason_code': 'INVALID_ORDER_STATUS', 'reason_detail': 'order_status', 'status': 'DEAD'}, {'record_pk': '{"order_id":"S3B-D00009"}', 'reason_code': 'INVALID_ORDER_STATUS', 'reason_detail': 'order_status', 'status': 'DEAD'}, {'record_pk': '{"order_id":"S3B-D00010"}', 'reason_code': 'INVALID_ORDER_STATUS', 'reason_detail': 'order_status', 'status': 'DEAD'}]}, 'log_file': 'tools/dbt/logs/silver/fba5cfc4-0e07-568d-b381-c6ecaa91d611.log', 'state_file': 'tools/dbt/logs/runs/state.json'}
+2026-12-10 15:02:11.141 INFO    ::group::Post Execute
+2026-12-10 15:02:11.141 INFO    Pushing xcom
+2026-12-10 15:02:11.202 INFO    ::endgroup::

@@ -1,0 +1,38 @@
+# trino tests/scenario/bad_data/sql/40_check_trino.sql — bắt đầu 2026-12-10 13:28:02 (Asia/Ho_Chi_Minh)
+          layer          | n 
+-------------------------+---
+ bronze.customers        | 1 
+ silver.customers        | 0 
+ silver.sellers          | 0 
+ silver.orders           | 0 
+ silver.order_items      | 0 
+ silver.order_payments   | 0 
+ gold.fct_order_payments | 0 
+ gold.dim_seller         | 0 
+ gold.dim_customer       | 0 
+ bronze.orders           | 0 
+ silver.order_reviews    | 0 
+ gold.fct_orders         | 0 
+(12 rows)
+ run | table_name | record_pk | reason_code | reason_detail | status | resolved_by_run | abandon_dead | rejected_by 
+-----+------------+-----------+-------------+---------------+--------+-----------------+--------------+-------------
+(0 rows)
+ run | table_name | reason_code | status | abandon_dead | n 
+-----+------------+-------------+--------+--------------+---
+(0 rows)
+   run    | layer  |   status   | mode  | error_kind |                                     error_message                                     |           updated_at           
+----------+--------+------------+-------+------------+---------------------------------------------------------------------------------------+--------------------------------
+ fd885b1c | bronze | FAILED     | daily | schema     | Phát hiện 1 dòng lỗi schema/định dạng khi ingest bảng orders (đã ghi 1 dòng vào log). | 2026-12-10 06:26:44.000000 UTC 
+ d9904c0b | gold   | NO_CHANGES | daily |            |                                                                                       | 2026-12-10 06:21:51.000000 UTC 
+ d9904c0b | silver | NO_CHANGES | daily |            |                                                                                       | 2026-12-10 06:21:16.000000 UTC 
+ d9904c0b | bronze | SUCCEEDED  | daily |            |                                                                                       | 2026-12-10 06:19:28.000000 UTC 
+ 6cbbab21 | gold   | SUCCEEDED  | daily |            |                                                                                       | 2026-12-10 06:08:40.000000 UTC 
+ 6cbbab21 | silver | SUCCEEDED  | daily |            |                                                                                       | 2026-12-10 06:06:29.000000 UTC 
+ 6cbbab21 | bronze | SUCCEEDED  | daily |            |                                                                                       | 2026-12-10 06:01:02.000000 UTC 
+ fc4bae3b | gold   | SUCCEEDED  | daily |            |                                                                                       | 2026-12-10 04:47:24.000000 UTC 
+ fc4bae3b | silver | SUCCEEDED  | daily |            |                                                                                       | 2026-12-10 04:42:01.000000 UTC 
+ fc4bae3b | bronze | SUCCEEDED  | daily |            |                                                                                       | 2026-12-10 04:33:45.000000 UTC 
+ 2634d9f1 | gold   | SUCCEEDED  | daily |            |                                                                                       | 2026-12-10 04:25:05.000000 UTC 
+ 2634d9f1 | silver | NO_CHANGES | daily |            |                                                                                       | 2026-12-10 04:18:49.000000 UTC 
+(12 rows)
+# kết thúc 2026-12-10 13:28:32 (Asia/Ho_Chi_Minh)

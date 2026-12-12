@@ -1,0 +1,73 @@
+2026-12-09 08:23:14.798 INFO    ::group::Pre Execute
+2026-12-09 08:23:15.154 INFO    DAG bundles loaded: dags-folder
+2026-12-09 08:23:15.156 INFO    Filling up the DagBag from /opt/airflow/dags/0_full/olist_lakehouse_pipeline.py
+2026-12-09 08:23:15.198 INFO    Worker startup parse complete
+2026-12-09 08:23:15.248 INFO    ::endgroup::
+2026-12-09 08:23:15.249 INFO    Launcher: run_silver.py status
+2026-12-09 08:23:16.040 INFO    Silver action: incremental 
+2026-12-09 08:23:16.041 INFO    Launcher: run_silver.py incremental
+2026-12-09 08:23:16.838 INFO    {"at": "2026-12-09T08:23:16.837949+00:00", "event": "INCREMENTAL_STARTED", "run_id": "dc29d67b-21bf-4664-92a0-a122699ff1b0", "batch_id": "af20bc76-dbd1-4381-a790-22d9283ea4ae", "scn_from": "20145850", "source_scn": "20211827", "retry_of": null}
+2026-12-09 08:25:39.033 INFO    Silver input: product_category_name_translation, stored=71, live=71, deleted=0
+2026-12-09 08:25:43.819 INFO    Silver Full input: product_category_name_translation, rows=71, missing_translations=0
+2026-12-09 08:25:53.835 INFO    Silver input: customers, stored=308277, live=308277, deleted=0
+2026-12-09 08:25:56.799 INFO    Silver Full input: customers, rows=308277, missing_translations=0
+2026-12-09 08:25:57.923 INFO    Silver input: sellers, stored=3151, live=3151, deleted=0
+2026-12-09 08:25:58.188 INFO    Silver Full input: sellers, rows=3151, missing_translations=0
+2026-12-09 08:25:58.517 INFO    Silver input: products, stored=33259, live=33259, deleted=0
+2026-12-09 08:26:01.613 INFO    Silver Full input: products, rows=33259, missing_translations=13
+2026-12-09 08:26:01.614 INFO    Silver Full products: category_null=610, zero_measurement_rows=3
+2026-12-09 08:26:01.615 INFO    Silver Full warning: products giữ nguyên các dòng thiếu bản dịch hoặc số đo bằng 0.
+2026-12-09 08:26:05.633 INFO    Silver input: orders, stored=308277, live=308277, deleted=0
+2026-12-09 08:26:15.647 INFO    Silver Full input: orders, rows=308277, missing_translations=0
+2026-12-09 08:26:15.648 INFO    Silver Full quality: orders, {"approved_null":9555,"carrier_null":49329,"delivered_null":69194,"time_order_warnings":166}
+2026-12-09 08:26:25.675 INFO    Silver input: order_items, stored=406537, live=406537, deleted=0
+2026-12-09 08:26:36.710 INFO    Silver Full input: order_items, rows=406537, missing_translations=0
+2026-12-09 08:26:36.711 INFO    Silver Full quality: order_items, {"zero_price":0,"zero_freight":393}
+2026-12-09 08:26:38.995 INFO    Silver input: order_payments, stored=329361, live=329361, deleted=0
+2026-12-09 08:26:42.714 INFO    Silver Full input: order_payments, rows=329361, missing_translations=0
+2026-12-09 08:26:42.715 INFO    Silver Full quality: order_payments, {"not_defined_warning":3,"zero_installments":2,"zero_payment_value":9}
+2026-12-09 08:26:44.734 INFO    Silver input: order_reviews, stored=213452, live=213452, deleted=0
+2026-12-09 08:26:48.989 INFO    Silver Full input: order_reviews, rows=213452, missing_translations=0
+2026-12-09 08:26:48.990 INFO    Silver Full quality: order_reviews, {"title_null":190327,"message_null":159721,"answer_null":11119,"answer_before_creation_warning":0,"repeated_review_id_rows":814}
+2026-12-09 08:26:49.301 INFO    1 of 1 START hook: lakehouse.on-run-start.0 .................................... [RUN]
+2026-12-09 08:26:49.374 INFO    1 of 1 OK hook: lakehouse.on-run-start.0 ....................................... [OK in 80.50s]
+2026-12-09 08:27:10.359 INFO    1 of 12 START sql table model silver.customers ................................. [RUN]
+2026-12-09 08:27:34.319 INFO    1 of 12 OK created sql table model silver.customers ............................ [OK in 23.93s]
+2026-12-09 08:27:34.330 INFO    2 of 12 START sql incremental model silver.order_items_base .................... [RUN]
+2026-12-09 08:28:05.408 INFO    2 of 12 OK created sql incremental model silver.order_items_base ............... [OK in 31.08s]
+2026-12-09 08:28:05.462 INFO    3 of 12 START sql incremental model silver.order_payments_base ................. [RUN]
+2026-12-09 08:28:33.764 INFO    3 of 12 OK created sql incremental model silver.order_payments_base ............ [OK in 28.35s]
+2026-12-09 08:28:33.765 INFO    4 of 12 START sql incremental model silver.order_reviews_base .................. [RUN]
+2026-12-09 08:28:59.004 INFO    4 of 12 OK created sql incremental model silver.order_reviews_base ............. [OK in 25.24s]
+2026-12-09 08:28:59.007 INFO    5 of 12 START sql incremental model silver.orders_base ......................... [RUN]
+2026-12-09 08:29:24.964 INFO    5 of 12 OK created sql incremental model silver.orders_base .................... [OK in 25.95s]
+2026-12-09 08:29:24.967 INFO    6 of 12 START sql table model silver.product_category_name_translation ......... [RUN]
+2026-12-09 08:29:46.442 INFO    6 of 12 OK created sql table model silver.product_category_name_translation .... [OK in 21.47s]
+2026-12-09 08:29:46.446 INFO    7 of 12 START sql table model silver.products .................................. [RUN]
+2026-12-09 08:30:08.063 INFO    7 of 12 OK created sql table model silver.products ............................. [OK in 21.61s]
+2026-12-09 08:30:08.104 INFO    8 of 12 START sql table model silver.sellers ................................... [RUN]
+2026-12-09 08:30:29.403 INFO    8 of 12 OK created sql table model silver.sellers .............................. [OK in 21.33s]
+2026-12-09 08:30:29.407 INFO    9 of 12 START sql view model silver.order_items ................................ [RUN]
+2026-12-09 08:30:50.998 INFO    9 of 12 OK created sql view model silver.order_items ........................... [OK in 21.58s]
+2026-12-09 08:30:51.001 INFO    10 of 12 START sql view model silver.order_payments ............................ [RUN]
+2026-12-09 08:31:12.000 INFO    10 of 12 OK created sql view model silver.order_payments ....................... [OK in 20.99s]
+2026-12-09 08:31:12.001 INFO    11 of 12 START sql view model silver.order_reviews ............................. [RUN]
+2026-12-09 08:31:33.007 INFO    11 of 12 OK created sql view model silver.order_reviews ........................ [OK in 21.00s]
+2026-12-09 08:31:33.010 INFO    12 of 12 START sql view model silver.orders .................................... [RUN]
+2026-12-09 08:31:53.854 INFO    12 of 12 OK created sql view model silver.orders ............................... [OK in 20.84s]
+2026-12-09 08:31:54.878 INFO    Completed successfully
+2026-12-09 08:31:54.884 INFO    Done. PASS=13 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=13
+2026-12-09 08:34:45.916 INFO    1 of 1 START hook: lakehouse.on-run-start.0 .................................... [RUN]
+2026-12-09 08:34:45.971 INFO    1 of 1 OK hook: lakehouse.on-run-start.0 ....................................... [OK in 0.12s]
+2026-12-09 08:35:06.665 INFO    1 of 2 START test assert_silver_base_contract .................................. [RUN]
+2026-12-09 08:35:48.490 INFO    1 of 2 PASS assert_silver_base_contract ........................................ [PASS in 41.82s]
+2026-12-09 08:35:48.492 INFO    2 of 2 START test assert_silver_full_contract .................................. [RUN]
+2026-12-09 08:37:03.756 INFO    2 of 2 PASS assert_silver_full_contract ........................................ [PASS in 75.23s]
+2026-12-09 08:37:04.053 INFO    Completed successfully
+2026-12-09 08:37:04.056 INFO    Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=3
+2026-12-09 08:37:51.490 INFO    {"at": "2026-12-09T08:37:51.489241+00:00", "event": "INCREMENTAL_SUCCEEDED", "run_id": "dc29d67b-21bf-4664-92a0-a122699ff1b0", "batch_id": "af20bc76-dbd1-4381-a790-22d9283ea4ae", "source_scn": "20211827"}
+2026-12-09 08:37:53.304 INFO    SILVER OK: {'status': 'SUCCEEDED', 'run_id': 'dc29d67b-21bf-4664-92a0-a122699ff1b0', 'bronze_batch_id': 'af20bc76-dbd1-4381-a790-22d9283ea4ae'} (incremental)
+2026-12-09 08:37:53.566 INFO    Done. Returned value was: {'status': 'SUCCEEDED', 'run_id': 'dc29d67b-21bf-4664-92a0-a122699ff1b0', 'bronze_batch_id': 'af20bc76-dbd1-4381-a790-22d9283ea4ae'}
+2026-12-09 08:37:53.703 INFO    ::group::Post Execute
+2026-12-09 08:37:53.965 INFO    Pushing xcom
+2026-12-09 08:37:55.713 INFO    ::endgroup::
