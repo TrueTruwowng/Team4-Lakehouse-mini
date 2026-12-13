@@ -79,7 +79,7 @@ policies:
     group_by: [grafana_folder, alertname]
     group_wait: 30s
     group_interval: 5m
-    repeat_interval: 168h
+    repeat_interval: 4h
     routes:
       # Rules labelled reminder=hourly (batch failed after retries, batch overdue) repeat every hour while still firing.
       # Grafana has no "stop after N reminders": they repeat until the alert resolves.
